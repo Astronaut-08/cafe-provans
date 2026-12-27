@@ -9,6 +9,7 @@ services:
       - ./nginx/conf.d:/etc/nginx/conf.d  # Папка з вашими .conf файлами
     depends_on:
       - backend
+      - frontend
     networks:
       - app-network
   # 1. База даних: PostgreSQL 17 з підтримкою pgvector з коробки
