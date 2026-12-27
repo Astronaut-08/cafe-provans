@@ -3,10 +3,12 @@ import { setupListeners } from '@reduxjs/toolkit/query'
 import { baseApi } from '../api/baseApi'
 import authReducer, { AUTH_KEY, readTokens, tokensSynced } from '../features/auth/authSlice'
 import locationReducer, { LOCATION_KEY } from '../features/location/locationSlice'
+import cartReducer from '../features/cart/cartSlice'
 
 export const store = configureStore({
   reducer: {
     auth: authReducer,
+    cart: cartReducer,
     location: locationReducer,
     [baseApi.reducerPath]: baseApi.reducer,
   },
