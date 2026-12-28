@@ -1,18 +1,15 @@
 .header {
-  background: var(--cream);
+  position: relative;
   border-bottom: 1px solid var(--line);
+  background: var(--cream);
 }
 
 .inner {
-  box-sizing: border-box;
-  max-width: 1440px;
-  min-height: 95px;
-  margin: 0 auto;
-  padding: 0 64px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 24px;
+  min-height: 95px;
 }
 
 .brand {
@@ -59,7 +56,6 @@
   color: var(--green);
 }
 
-/* NavLink сам ставить aria-current на активне посилання */
 .link[aria-current='page'] {
   border-bottom-color: var(--green);
   color: var(--green);
@@ -70,38 +66,6 @@
   display: flex;
   align-items: center;
   gap: 24px;
-}
-
-.select {
-  position: relative;
-}
-
-.select::after {
-  content: '';
-  position: absolute;
-  top: 19px;
-  right: 39px;
-  width: 4px;
-  height: 4px;
-  border: solid var(--green);
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
-  pointer-events: none;
-}
-
-.select select {
-  appearance: none;
-  width: 138px;
-  height: 45px;
-  padding: 0 24px 0 12px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--sand);
-  font: 600 13px var(--sans);
-  color: var(--green);
-  text-align: center;
-  text-align-last: center;
-  cursor: pointer;
 }
 
 .cart {
@@ -119,11 +83,8 @@
   white-space: nowrap;
 }
 
-.cartIcon {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
+.cart:hover {
+  background: var(--green-hover);
 }
 
 .badge {
@@ -136,48 +97,110 @@
   font-size: 12px;
 }
 
-/* Вузькі екрани: меню переходить у другий рядок */
-@media (max-width: 1100px) {
-  .inner {
-    flex-wrap: wrap;
-    padding: 12px 16px;
-    row-gap: 8px;
-  }
-
-  .nav {
-    order: 1; /* після логотипа й кнопок */
-    width: 100%;
-    justify-content: center;
-  }
+.burger,
+.cartMobile {
+  display: none;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1100px) {
   .info {
     display: none;
   }
 
-  .logo {
-    font-size: 28px;
+  .inner {
+    gap: 16px;
   }
 
   .nav {
-    gap: 18px;
+    gap: 20px;
   }
 
   .actions {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .inner {
+    min-height: 77px;
+  }
+
+  .logo {
+    font-size: 34px;
+  }
+
+  .actions {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 40px;
+    padding: 0 0 0 2px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .burger span {
+    width: 18px;
+    height: 1.5px;
+    background: var(--green-dark);
+  }
+
+  .cartMobile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 40px;
+    border-radius: 6px;
+    background: var(--sage);
+    color: var(--green-dark);
+  }
+
+  .cartMobile span {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    display: grid;
+    place-items: center;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: var(--green-dark);
+    color: #fff;
+    font-size: 10px;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    flex-direction: column;
     gap: 8px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--cream);
   }
 
-  .select select {
-    width: 108px;
+  .open {
+    display: flex;
   }
 
-  .select::after {
-    right: 14px;
-  }
-
-  .cart {
-    gap: 6px;
-    padding: 0 10px;
+  .link,
+  .link[aria-current='page'] {
+    padding: 11px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--sand);
+    text-align: center;
   }
 }

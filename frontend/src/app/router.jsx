@@ -7,6 +7,7 @@ import HomePage from '../pages/HomePage'
 import LoginPage from '../pages/LoginPage'
 import MenuPage from '../pages/MenuPage'
 import NotFoundPage from '../pages/NotFoundPage'
+import OffersPage from '../pages/OffersPage'
 
 export const router = createBrowserRouter([
   {
@@ -14,7 +15,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'menu', element: <MenuPage /> },
-      { path: 'offers', element: <h1>Пропозиції</h1> },
+      { path: 'offers', element: <OffersPage /> },
       { path: 'about', element: <h1>Про нас</h1> },
       { path: 'checkout', element: <h1>Кошик</h1> },
       { path: 'login', element: <LoginPage /> },

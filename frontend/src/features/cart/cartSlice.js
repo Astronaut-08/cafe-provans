@@ -1,21 +1,26 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { locationSelected } from '../location/locationSlice'
 
+const MAX_QUANTITY = 50 // стільки ж приймає бекенд
+
+// У кошику бувають страви ('dish') і набори ('promo'), їхні id можуть збігатися
+export const cartKey = (type, id) => `${type}:${id}`
+
 const cartSlice = createSlice({
   name: 'cart',
-  initialState: { items: [] }, // { id, name, price, quantity }
+  initialState: { items: [] }, // { key, type, id, name, price, quantity }
   reducers: {
-    // dispatch(itemAdded(dish)), де dish це страва з меню
-    itemAdded: (state, { payload: { id, name, price } }) => {
-      const item = state.items.find((i) => i.id === id)
-      if (item) item.quantity += 1
-      else state.items.push({ id, name, price, quantity: 1 })
+    itemAdded: (state, { payload: { type = 'dish', id, name, price } }) => {
+      const key = cartKey(type, id)
+      const item = state.items.find((i) => i.key === key)
+      if (!item) state.items.push({ key, type, id, name, price, quantity: 1 })
+      else if (item.quantity < MAX_QUANTITY) item.quantity += 1
     },
-    itemRemoved: (state, { payload: id }) => {
-      const item = state.items.find((i) => i.id === id)
+    itemRemoved: (state, { payload: key }) => {
+      const item = state.items.find((i) => i.key === key)
       if (!item) return
       item.quantity -= 1
-      if (item.quantity === 0) state.items = state.items.filter((i) => i.id !== id)
+      if (item.quantity === 0) state.items = state.items.filter((i) => i.key !== key)
     },
   },
   // Ціни й наявність страв у кожному закладі свої, тому при зміні міста кошик очищається
@@ -33,3 +38,5 @@ export const selectCartCount = (state) =>
   state.cart.items.reduce((sum, i) => sum + i.quantity, 0)
 export const selectCartTotal = (state) =>
   state.cart.items.reduce((sum, i) => sum + i.price * i.quantity, 0)
+export const selectQuantity = (key) => (state) =>
+  state.cart.items.find((i) => i.key === key)?.quantity ?? 0

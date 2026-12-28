@@ -1,19 +1,14 @@
-import { useDispatch } from 'react-redux'
-import { locationSelected } from '../../../features/location/locationSlice'
-import { useSelectedLocation } from '../../../features/location/useSelectedLocation'
+import CitySelect from './CitySelect'
+import styles from './CitySelectorBar.module.css'
 
+// Лише для телефона: на десктопі вибір міста живе в шапці
 export default function CitySelectorBar() {
-  const dispatch = useDispatch()
-  const { location, locations } = useSelectedLocation()
-
   return (
-    <select
-      value={location?.id ?? ''}
-      onChange={(e) => dispatch(locationSelected(Number(e.target.value)))}
-    >
-      {locations.map((l) => (
-        <option key={l.id} value={l.id}>{l.city ?? l.name}</option>
-      ))}
-    </select>
+    <div className={styles.bar}>
+      <div className={`container ${styles.inner}`}>
+        <span>Ваше місто</span>
+        <CitySelect wide />
+      </div>
+    </div>
   )
 }

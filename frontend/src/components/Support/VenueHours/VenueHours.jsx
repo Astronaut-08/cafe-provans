@@ -1,20 +1,16 @@
 import { useSelectedLocation } from '../../../features/location/useSelectedLocation'
+import { formatHours } from '../../../utils/format'
+import styles from './VenueHours.module.css'
 
-const hhmm = (time) => time.slice(0, 5) // "10:00:00" -> "10:00"
-
+// Рядок "Кафе · місто / години" на телефоні (на десктопі це є в шапці)
 export default function VenueHours() {
-  const { location, isLoading, isError } = useSelectedLocation()
-
-  if (isLoading) return <p>Завантаження…</p>
-  if (isError || !location) return <p>Не вдалося завантажити години роботи.</p>
-
-  const { city, name, opening_time, closing_time, is_open_now } = location
+  const { location } = useSelectedLocation()
+  const hours = formatHours(location)
 
   return (
-    <div>
-      <h3>{city ?? name}</h3>
-      {opening_time && closing_time && <p>{hhmm(opening_time)}–{hhmm(closing_time)}</p>}
-      {is_open_now !== null && <p>{is_open_now ? 'Зараз відчинено' : 'Зараз зачинено'}</p>}
+    <div className={styles.row}>
+      <p className={styles.city}>Кафе{location?.city && ` · ${location.city}`}</p>
+      {hours && <p>{hours} щодня</p>}
     </div>
   )
 }

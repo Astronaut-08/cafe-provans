@@ -1,0 +1,20 @@
+.row {
+  display: none;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 24px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.city {
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  color: var(--green);
+}
+
+@media (max-width: 900px) {
+  .row {
+    display: flex;
+  }
+}

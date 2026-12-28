@@ -1,0 +1,159 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 264px) minmax(0, 1fr);
+  min-height: 307px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  background: var(--sand);
+  color: var(--muted);
+}
+
+.media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  padding: 26px 23px;
+}
+
+.title {
+  font-size: 28px;
+}
+
+.description {
+  padding-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.meta {
+  padding-top: 14px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.buy {
+  display: grid;
+  gap: 14px;
+  padding-top: 14px;
+}
+
+.price {
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.old {
+  margin-left: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.button {
+  min-height: 42px;
+}
+
+/* Головна пропозиція: на всю ширину */
+.featured {
+  grid-template-columns: minmax(0, 652fr) minmax(0, 660fr);
+  min-height: 390px;
+  border: 0;
+  background: var(--sage);
+}
+
+.featured .body {
+  align-self: center;
+  padding: 40px;
+}
+
+.featured .title {
+  font-size: 42px;
+  color: var(--green-dark);
+}
+
+.featured .description {
+  padding-top: 20px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.featured .meta {
+  padding-top: 24px;
+}
+
+.featured .buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+}
+
+.featured .price {
+  font-size: 32px;
+}
+
+.featured .button {
+  min-width: 175px;
+  min-height: 50px;
+}
+
+@media (max-width: 1100px) {
+  .card {
+    grid-template-columns: 1fr;
+    grid-template-rows: 220px auto;
+  }
+
+  .featured {
+    grid-template-rows: 300px auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .card,
+  .featured {
+    grid-template-rows: 220px auto;
+  }
+
+  .body,
+  .featured .body {
+    padding: 22px 19px 19px;
+  }
+
+  .title,
+  .featured .title {
+    font-size: 28px;
+  }
+
+  .featured .description {
+    padding-top: 14px;
+    font-size: 13px;
+  }
+
+  .featured .buy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featured .price {
+    font-size: 28px;
+  }
+
+  .button,
+  .featured .button {
+    min-height: 48px;
+  }
+}

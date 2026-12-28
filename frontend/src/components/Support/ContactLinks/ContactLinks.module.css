@@ -1,0 +1,11 @@
+.links {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+}
+
+.links a {
+  color: var(--green-dark);
+  text-decoration: none;
+}
