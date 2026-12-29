@@ -18,6 +18,10 @@
   border-bottom: 1px solid var(--line);
 }
 
+.footer a:hover {
+  text-decoration: underline;
+}
+
 .logo {
   font-family: var(--serif);
   font-size: 36px;
@@ -59,7 +63,7 @@
 
 @media (max-width: 900px) {
   .footer {
-    padding: 24px 0 96px;
+    padding: 24px 0 162px; /* під кнопкою чату й панеллю кошика */
     background: transparent;
   }
 
@@ -74,5 +78,9 @@
 
   .bottom {
     padding-top: 12px;
+  }
+
+  .minimal .bottom p:first-child {
+    display: block;
   }
 }

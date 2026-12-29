@@ -9,3 +9,7 @@
   color: var(--green-dark);
   text-decoration: none;
 }
+
+.links a:hover {
+  text-decoration: underline;
+}

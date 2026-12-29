@@ -1,0 +1,75 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120px 0 64px;
+  text-align: center;
+}
+
+.code {
+  font-family: var(--serif);
+  font-size: 164px;
+  line-height: 1;
+  color: #7d8265;
+}
+
+/* .box у селекторі, щоб перебити колір із глобального .eyebrow */
+.box .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 20px;
+  color: var(--green);
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: '';
+  width: 24px;
+  border-top: 1px solid currentColor;
+}
+
+.box h1 {
+  padding-top: 17px;
+  font-size: 46px;
+}
+
+.text {
+  max-width: 440px;
+  padding-top: 14px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  padding-top: 28px;
+}
+
+@media (max-width: 900px) {
+  .box {
+    padding: 72px 0 40px;
+  }
+
+  .code {
+    font-size: 112px;
+  }
+
+  .box h1 {
+    padding-top: 20px;
+    font-size: 32px;
+  }
+
+  .text {
+    padding-top: 18px;
+    font-size: 13px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-self: stretch;
+    gap: 10px;
+    padding-top: 26px;
+  }
+}

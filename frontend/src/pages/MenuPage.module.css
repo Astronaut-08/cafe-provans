@@ -118,6 +118,34 @@
   white-space: nowrap;
 }
 
+.unavailable {
+  display: grid;
+  gap: 20px;
+  padding-top: 40px;
+}
+
+.ask {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 8px;
+  background: var(--sand);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ask svg {
+  flex: none;
+  color: var(--green);
+}
+
+.ask h3 {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -193,6 +221,19 @@
   .grid {
     gap: 15px;
     padding-top: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .unavailable {
+    gap: 16px;
+    padding-top: 24px;
+  }
+
+  .ask {
+    align-items: flex-start;
+    padding: 16px;
+    font-size: 12px;
   }
 }
 

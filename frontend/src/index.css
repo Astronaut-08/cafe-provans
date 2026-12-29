@@ -102,7 +102,7 @@ select {
 }
 
 .btn-primary:hover {
-  background: var(--green-hover);
+  background: var(--green-dark);
 }
 
 .btn-outline {
@@ -112,6 +112,7 @@ select {
 }
 
 .btn-outline:hover {
+  border-color: var(--green);
   background: var(--sand);
 }
 

@@ -56,7 +56,8 @@
     font-size: 13px;
   }
 
-  .desktop {
+  .desktop,
+  .desktopOnly {
     display: none;
   }
 

@@ -20,6 +20,8 @@ export default function MenuPage() {
     `${d.name} ${d.description ?? ''}`.toLocaleLowerCase('uk').includes(query),
   )
   const tabs = [{ id: null, name: 'Усе меню' }, ...categories]
+  // Порожнє меню й помилка завантаження виглядають однаково
+  const isUnavailable = !isLoading && (isError || dishes.length === 0)
 
   return (
     <div className="container">
@@ -27,32 +29,50 @@ export default function MenuPage() {
 
       <MenuIntro
         crumb="Меню"
+        hideCrumbsOnMobile={isUnavailable}
         title="Меню для вашого настрою"
         mobileTitle="Що вам до смаку?"
-        subtitle="Від піци з печі до чогось солодкого. Обирайте своє."
-        mobileSubtitle="Піца з печі, улюблений wok чи десерт. Обирайте — ми приготуємо."
+        subtitle={isUnavailable ? 'Актуальне меню Provans.' : 'Від піци з печі до чогось солодкого. Обирайте своє.'}
+        mobileSubtitle={isUnavailable ? undefined : 'Піца з печі, улюблений wok чи десерт. Обирайте — ми приготуємо.'}
       >
-        <label className={styles.search}>
-          <Icon name="search" />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Знайти страву чи інгредієнт"
-            aria-label="Пошук у меню"
-          />
-        </label>
+        {!isUnavailable && (
+          <label className={styles.search}>
+            <Icon name="search" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Знайти страву чи інгредієнт"
+              aria-label="Пошук у меню"
+            />
+          </label>
+        )}
       </MenuIntro>
 
-      <div className={styles.info}>
-        <p><Icon name="shopping-bag" /> Замовляйте на самовивіз або доставку</p>
-        <p>Адресу, вартість і час уточнимо під час оформлення</p>
-      </div>
+      {!isUnavailable && (
+        <div className={styles.info}>
+          <p><Icon name="shopping-bag" /> Замовляйте на самовивіз або доставку</p>
+          <p>Адресу, вартість і час уточнимо під час оформлення</p>
+        </div>
+      )}
 
       {isLoading ? (
         <p className={styles.status}>Завантажуємо меню…</p>
-      ) : isError || dishes.length === 0 ? (
-        <div className={styles.status}><MenuEmptyState onRetry={refetch} /></div>
+      ) : isUnavailable ? (
+        <section className={styles.unavailable}>
+          <div className={styles.head}>
+            <h2>Усе меню</h2>
+            <p>Оновлюємо меню</p>
+          </div>
+          <MenuEmptyState onRetry={refetch} />
+          <div className={styles.ask}>
+            <Icon name="sparkles" />
+            <div>
+              <h3>Є запитання про Provans?</h3>
+              <p>AI-офіціант підкаже графік роботи та відповість на загальні запитання про заклад.</p>
+            </div>
+          </div>
+        </section>
       ) : (
         <div className={styles.layout}>
           <aside>

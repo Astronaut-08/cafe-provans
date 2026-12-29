@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useMatches } from 'react-router-dom'
 import { useSelectedLocation } from '../../../features/location/useSelectedLocation'
+import { useDishes } from '../../../features/menu/useDishes'
 import { formatHours, parseInstagram, telHref } from '../../../utils/format'
 import ContactLinks from '../../Support/ContactLinks/ContactLinks'
 import styles from './SiteFooter.module.css'
@@ -9,8 +10,15 @@ export default function SiteFooter() {
   const hours = formatHours(location)
   const instagram = parseInstagram(location?.instagram)
 
+  // На 404 і коли меню порожнє: посилання веде на головну, а примітки про ціни немає
+  const { pathname } = useLocation()
+  const matches = useMatches()
+  const { dishes, isLoading } = useDishes()
+  const isMinimal =
+    matches.some((m) => m.handle?.notFound) || (pathname === '/menu' && !isLoading && dishes.length === 0)
+
   return (
-    <footer className={styles.footer}>
+    <footer className={`${styles.footer} ${isMinimal ? styles.minimal : ''}`}>
       <div className="container">
         <div className={styles.columns}>
           <div>
@@ -31,14 +39,16 @@ export default function SiteFooter() {
               </p>
             )}
           </div>
-          <Link to="/menu" className={styles.menuLink}>Меню та замовлення ↗</Link>
+          <Link to={isMinimal ? '/' : '/menu'} className={styles.menuLink}>
+            {isMinimal ? 'На головну' : 'Меню та замовлення'} ↗
+          </Link>
         </div>
 
         <ContactLinks className={styles.mobileContacts} />
 
         <div className={styles.bottom}>
           <p>© Provans{location?.city && ` · ${location.city}`}</p>
-          <p>Меню, ціни та пропозиції ілюстративні.</p>
+          {!isMinimal && <p>Меню, ціни та пропозиції ілюстративні.</p>}
         </div>
       </div>
     </footer>

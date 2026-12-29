@@ -22,6 +22,10 @@ const cartSlice = createSlice({
       item.quantity -= 1
       if (item.quantity === 0) state.items = state.items.filter((i) => i.key !== key)
     },
+    // Прибрати весь рядок (кнопка × у кошику)
+    itemDeleted: (state, { payload: key }) => {
+      state.items = state.items.filter((i) => i.key !== key)
+    },
   },
   // Ціни й наявність страв у кожному закладі свої, тому при зміні міста кошик очищається
   extraReducers: (builder) => {
@@ -31,7 +35,7 @@ const cartSlice = createSlice({
   },
 })
 
-export const { itemAdded, itemRemoved } = cartSlice.actions
+export const { itemAdded, itemRemoved, itemDeleted } = cartSlice.actions
 export default cartSlice.reducer
 
 export const selectCartCount = (state) =>

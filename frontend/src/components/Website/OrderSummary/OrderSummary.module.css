@@ -1,0 +1,141 @@
+.summary {
+  display: flex;
+  flex-direction: column;
+  padding: 27px 27px 26px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.summary h2 {
+  font-size: 32px;
+}
+
+.rows {
+  display: grid;
+  gap: 17px;
+  margin: 0;
+  padding: 24px 0 19px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rows dt {
+  color: var(--muted);
+}
+
+.rows dd {
+  margin: 0;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.rows .muted {
+  color: var(--muted);
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 19px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.total strong {
+  white-space: nowrap;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.hint {
+  padding-top: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.submit {
+  order: 1;
+  width: 100%;
+  margin-top: 22px;
+}
+
+.fine {
+  order: 2;
+  padding-top: 22px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.consent {
+  order: 3;
+  padding-top: 20px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--green);
+}
+
+.error {
+  padding-top: 6px;
+  font-size: 12px;
+  color: #a3432f;
+}
+
+.sent {
+  order: 4;
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--sand);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .summary {
+    padding: 19px 17px 18px;
+  }
+
+  .summary h2 {
+    font-size: 28px;
+  }
+
+  /* На телефоні згода стоїть перед кнопкою */
+  .consent {
+    order: 0;
+  }
+
+  .submit {
+    margin-top: 16px;
+  }
+
+  .fine {
+    padding-top: 16px;
+    font-size: 11px;
+  }
+}

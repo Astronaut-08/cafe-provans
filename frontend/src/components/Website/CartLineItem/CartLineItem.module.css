@@ -1,0 +1,135 @@
+.item {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto minmax(76px, auto) 28px;
+  grid-template-areas: 'media info stepper price delete';
+  align-items: center;
+  column-gap: 18px;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.item:first-child {
+  padding-top: 8px;
+}
+
+.media {
+  grid-area: media;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 86px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--sand);
+  color: var(--muted);
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info {
+  grid-area: info;
+}
+
+.info h3 {
+  font-size: 24px;
+}
+
+.info p {
+  padding-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stepper {
+  grid-area: stepper;
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  font-size: 13px;
+  color: var(--green-dark);
+}
+
+.stepper:hover,
+.stepper:focus-within {
+  border-color: var(--green);
+}
+
+.stepper button,
+.delete {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.stepper button {
+  width: 32px;
+  height: 100%;
+}
+
+.stepper span {
+  min-width: 18px;
+  text-align: center;
+}
+
+.price {
+  grid-area: price;
+  white-space: nowrap;
+  text-align: right;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.delete {
+  grid-area: delete;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--muted);
+}
+
+.delete:hover {
+  background: var(--sand);
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .item {
+    grid-template-columns: 78px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'media info delete'
+      'stepper stepper price';
+    column-gap: 14px;
+    row-gap: 12px;
+    padding: 16px 0;
+  }
+
+  .media {
+    width: 78px;
+    height: 72px;
+  }
+
+  .info h3 {
+    font-size: 20px;
+  }
+
+  .info p {
+    padding-top: 2px;
+    font-size: 11px;
+  }
+
+  .stepper {
+    width: max-content;
+  }
+}

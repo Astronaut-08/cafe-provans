@@ -1,0 +1,11 @@
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #8b957a;
+  border-radius: 50%;
+  background: #5a6848;
+  font-size: 13px;
+}

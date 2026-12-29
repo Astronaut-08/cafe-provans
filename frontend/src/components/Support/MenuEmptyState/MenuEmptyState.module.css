@@ -19,8 +19,8 @@
 .icon {
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   background: var(--sage);
   color: var(--green);
@@ -31,4 +31,29 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
+}
+
+.box h2 {
+  font-size: 36px;
+}
+
+@media (max-width: 900px) {
+  .box {
+    padding: 27px 19px;
+  }
+
+  .box h2 {
+    font-size: 28px;
+  }
+
+  .box > p {
+    font-size: 13px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-self: stretch;
+    gap: 10px;
+    padding-top: 6px;
+  }
 }

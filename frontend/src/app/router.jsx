@@ -3,6 +3,7 @@ import RequireAuth from '../features/auth/RequireAuth'
 import AdminLayout from '../layouts/AdminLayout'
 import PublicLayout from '../layouts/PublicLayout'
 import ChangePasswordPage from '../pages/ChangePasswordPage'
+import CheckoutPage from '../pages/CheckoutPage'
 import HomePage from '../pages/HomePage'
 import LoginPage from '../pages/LoginPage'
 import MenuPage from '../pages/MenuPage'
@@ -17,9 +18,9 @@ export const router = createBrowserRouter([
       { path: 'menu', element: <MenuPage /> },
       { path: 'offers', element: <OffersPage /> },
       { path: 'about', element: <h1>Про нас</h1> },
-      { path: 'checkout', element: <h1>Кошик</h1> },
+      { path: 'checkout', element: <CheckoutPage /> },
       { path: 'login', element: <LoginPage /> },
-      { path: '*', element: <NotFoundPage /> },
+      { path: '*', element: <NotFoundPage />, handle: { notFound: true } },
     ],
   },
   {
