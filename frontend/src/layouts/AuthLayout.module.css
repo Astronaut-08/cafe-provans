@@ -1,0 +1,74 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 48px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1.2;
+  color: var(--green-dark);
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.main {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 40px 20px;
+}
+
+.footer {
+  padding: 20px 20px 72px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Картка форми */
+.main > * {
+  width: min(480px, 100%);
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 16px 20px;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .main {
+    place-items: start stretch;
+    padding-top: 24px;
+  }
+
+  .footer {
+    padding-bottom: 24px;
+  }
+}

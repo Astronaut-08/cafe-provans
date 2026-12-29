@@ -1,10 +1,12 @@
 import { useSelector } from 'react-redux'
-import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import { Navigate, Outlet, useLocation, useOutletContext } from 'react-router-dom'
 import { useGetMeQuery } from './authApi'
 
 // Це лише зручність інтерфейсу. Справжній захист: require_roles на бекенді.
 export default function RequireAuth({ roles }) {
   const location = useLocation()
+  // Передаємо далі контекст батьківського лейауту, інакше вкладені сторінки його не отримають
+  const context = useOutletContext()
   const token = useSelector((state) => state.auth.accessToken)
   const { data: user, isError, refetch } = useGetMeQuery(undefined, { skip: !token })
 
@@ -25,5 +27,5 @@ export default function RequireAuth({ roles }) {
   if (roles && user.role !== 'admin' && !roles.includes(user.role)) {
     return <p>Недостатньо прав.</p>
   }
-  return <Outlet />
+  return <Outlet context={context} />
 }

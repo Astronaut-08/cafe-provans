@@ -1,8 +1,12 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { createBrowserRouter } from 'react-router-dom'
 import RequireAuth from '../features/auth/RequireAuth'
 import AdminLayout from '../layouts/AdminLayout'
 import PublicLayout from '../layouts/PublicLayout'
 import ChangePasswordPage from '../pages/ChangePasswordPage'
+import AdminHomePage from '../pages/admin/AdminHomePage'
+import AdminMenuPage from '../pages/admin/MenuPage'
+import OrdersPage from '../pages/admin/OrdersPage'
+import SectionPage from '../pages/admin/SectionPage'
 import CheckoutPage from '../pages/CheckoutPage'
 import HomePage from '../pages/HomePage'
 import LoginPage from '../pages/LoginPage'
@@ -19,10 +23,11 @@ export const router = createBrowserRouter([
       { path: 'offers', element: <OffersPage /> },
       { path: 'about', element: <h1>Про нас</h1> },
       { path: 'checkout', element: <CheckoutPage /> },
-      { path: 'login', element: <LoginPage /> },
       { path: '*', element: <NotFoundPage />, handle: { notFound: true } },
     ],
   },
+  // Вхід має власну шапку, без навігації сайту
+  { path: 'login', element: <LoginPage /> },
   {
     element: <RequireAuth />,
     children: [{ path: 'change-password', element: <ChangePasswordPage /> }],
@@ -34,15 +39,37 @@ export const router = createBrowserRouter([
       {
         element: <AdminLayout />,
         children: [
-          { index: true, element: <Navigate to="orders" replace /> },
-          { path: 'orders', element: <h1>Замовлення</h1> },
+          { index: true, element: <AdminHomePage /> },
+          { path: 'orders', element: <OrdersPage /> },
           {
             element: <RequireAuth roles={['waiter']} />,
-            children: [{ path: 'menu', element: <h1>Наявність страв</h1> }],
+            children: [
+              { path: 'menu', element: <AdminMenuPage /> },
+            ],
           },
           {
             element: <RequireAuth roles={['admin']} />,
-            children: [{ path: 'users', element: <h1>Персонал</h1> }],
+            children: [
+              {
+                path: 'offers',
+                element: <SectionPage title="Пропозиції" text="Редагування акцій і наборів ще не готове: спершу потрібні ендпоінти на бекенді." />,
+              },
+              {
+                path: 'ai',
+                element: <SectionPage title="AI-офіціант" text="AI-офіціант ще не підключений." />,
+              },
+              {
+                path: 'settings',
+                element: (
+                  <SectionPage
+                    title="Налаштування"
+                    text="Налаштування закладу й доставки ще в роботі."
+                    link={{ to: '/admin/users', label: 'Персонал' }}
+                  />
+                ),
+              },
+              { path: 'users', element: <SectionPage title="Персонал" text="Сторінка керування працівниками ще в роботі." /> },
+            ],
           },
         ],
       },

@@ -1,0 +1,15 @@
+.notice {
+  padding: 11px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.info {
+  background: var(--sage);
+  color: var(--green-dark);
+}
+
+.error {
+  background: #f7ecdc;
+  color: #8a3a22;
+}

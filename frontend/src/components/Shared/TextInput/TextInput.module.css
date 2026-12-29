@@ -1,0 +1,64 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.wrap {
+  position: relative;
+}
+
+.wrap input,
+.wrap select,
+.wrap textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.wrap select {
+  appearance: none;
+  padding-right: 34px;
+  background: var(--paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%234c5b35' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E")
+    no-repeat right 13px center;
+}
+
+.wrap textarea {
+  min-height: 76px;
+  padding-block: 12px;
+  resize: vertical;
+}
+
+.wrap input:hover,
+.wrap select:hover,
+.wrap textarea:hover {
+  border-color: var(--green);
+}
+
+.wrap .withTrailing {
+  padding-right: 46px;
+}
+
+.wrap [aria-invalid='true'] {
+  border-color: #a3432f;
+}
+
+.error {
+  font-size: 12px;
+  color: #a3432f;
+}

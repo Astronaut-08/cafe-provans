@@ -1,0 +1,28 @@
+.payment {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.head h3 {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.payment p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.payment button {
+  min-height: 40px;
+  font-size: 13px;
+}

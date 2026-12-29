@@ -1,0 +1,3991 @@
+diff --git a/frontend/public/icons.svg b/frontend/public/icons.svg
+index c6ba72e..3ed8055 100644
+--- a/frontend/public/icons.svg
++++ b/frontend/public/icons.svg
+@@ -69,4 +69,52 @@
+   <symbol id="flame" viewBox="0 0 22 22">
+     <path d="M11 2.75C11.6112 5.19455 12.8336 7.18074 14.6671 8.70858C16.5007 10.2364 17.4174 11.9171 17.4174 13.7505C17.4174 15.4523 16.7413 17.0845 15.5378 18.2879C14.3343 19.4913 12.702 20.1674 11 20.1674C9.29804 20.1674 7.66575 19.4913 6.46225 18.2879C5.25876 17.0845 4.58264 15.4523 4.58264 13.7505C4.58264 12.7587 4.90433 11.7937 5.49941 11.0003C5.49941 11.6082 5.74088 12.1911 6.1707 12.6209C6.60052 13.0507 7.18348 13.2921 7.79134 13.2921C8.3992 13.2921 8.98216 13.0507 9.41198 12.6209C9.8418 12.1911 10.0833 11.6082 10.0833 11.0003C10.0833 9.16694 8.70811 8.25023 8.70811 6.41682C8.70811 5.19455 9.47209 3.97227 11 2.75Z" stroke-width="1.6" stroke-linecap="round"/>
+   </symbol>
++
++  <symbol id="dashboard" viewBox="0 0 24 24">
++    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></g>
++  </symbol>
++
++  <symbol id="clipboard" viewBox="0 0 24 24">
++    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/></g>
++  </symbol>
++
++  <symbol id="tag" viewBox="0 0 24 24">
++    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><path d="M7.5 7.5h.01"/></g>
++  </symbol>
++
++  <symbol id="settings" viewBox="0 0 24 24">
++    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></g>
++  </symbol>
++
++  <symbol id="calendar" viewBox="0 0 24 24">
++    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/></g>
++  </symbol>
++
++  <symbol id="image" viewBox="0 0 24 24">
++    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></g>
++  </symbol>
++
++  <symbol id="inbox" viewBox="0 0 24 24">
++    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></g>
++  </symbol>
++
++  <symbol id="pot" viewBox="0 0 24 24">
++    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M4 8l16-4M8.9 6.8l-.5-1.8a2 2 0 0 1 1.5-2.4l1.9-.5a2 2 0 0 1 2.4 1.5l.5 1.8"/></g>
++  </symbol>
++
++  <symbol id="warning" viewBox="0 0 24 24">
++    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3M12 9v4M12 17h.01"/></g>
++  </symbol>
++
++  <symbol id="arrow-left" viewBox="0 0 24 24">
++    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></g>
++  </symbol>
++
++  <symbol id="logout" viewBox="0 0 24 24">
++    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></g>
++  </symbol>
++
++  <symbol id="eye-off" viewBox="0 0 24 24">
++    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c7 0 10 8 10 8a18 18 0 0 1-2.2 3.3M6.6 6.6C3.6 8.6 2 12 2 12s3 8 10 8a10 10 0 0 0 5.4-1.6M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></g>
++  </symbol>
+ </svg>
+diff --git a/frontend/src/api/baseApi.js b/frontend/src/api/baseApi.js
+index 7ab89b1..07c3a20 100644
+--- a/frontend/src/api/baseApi.js
++++ b/frontend/src/api/baseApi.js
+@@ -71,6 +71,6 @@ async function baseQueryWithReauth(args, api, extra) {
+ export const baseApi = createApi({
+   reducerPath: 'api',
+   baseQuery: baseQueryWithReauth,
+-  tagTypes: ['Me', 'Location', 'Menu', 'Order', 'User'],
++  tagTypes: ['Me', 'Location', 'Menu', 'Order', 'User', 'Dish'],
+   endpoints: () => ({}),
+ })
+diff --git a/frontend/src/app/router.jsx b/frontend/src/app/router.jsx
+index fd0a081..f6057d2 100644
+--- a/frontend/src/app/router.jsx
++++ b/frontend/src/app/router.jsx
+@@ -1,8 +1,12 @@
+-import { createBrowserRouter, Navigate } from 'react-router-dom'
++import { createBrowserRouter } from 'react-router-dom'
+ import RequireAuth from '../features/auth/RequireAuth'
+ import AdminLayout from '../layouts/AdminLayout'
+ import PublicLayout from '../layouts/PublicLayout'
+ import ChangePasswordPage from '../pages/ChangePasswordPage'
++import AdminHomePage from '../pages/admin/AdminHomePage'
++import AdminMenuPage from '../pages/admin/MenuPage'
++import OrdersPage from '../pages/admin/OrdersPage'
++import SectionPage from '../pages/admin/SectionPage'
+ import CheckoutPage from '../pages/CheckoutPage'
+ import HomePage from '../pages/HomePage'
+ import LoginPage from '../pages/LoginPage'
+@@ -19,10 +23,11 @@ export const router = createBrowserRouter([
+       { path: 'offers', element: <OffersPage /> },
+       { path: 'about', element: <h1>Про нас</h1> },
+       { path: 'checkout', element: <CheckoutPage /> },
+-      { path: 'login', element: <LoginPage /> },
+       { path: '*', element: <NotFoundPage />, handle: { notFound: true } },
+     ],
+   },
++  // Вхід має власну шапку, без навігації сайту
++  { path: 'login', element: <LoginPage /> },
+   {
+     element: <RequireAuth />,
+     children: [{ path: 'change-password', element: <ChangePasswordPage /> }],
+@@ -34,15 +39,37 @@ export const router = createBrowserRouter([
+       {
+         element: <AdminLayout />,
+         children: [
+-          { index: true, element: <Navigate to="orders" replace /> },
+-          { path: 'orders', element: <h1>Замовлення</h1> },
++          { index: true, element: <AdminHomePage /> },
++          { path: 'orders', element: <OrdersPage /> },
+           {
+             element: <RequireAuth roles={['waiter']} />,
+-            children: [{ path: 'menu', element: <h1>Наявність страв</h1> }],
++            children: [
++              { path: 'menu', element: <AdminMenuPage /> },
++            ],
+           },
+           {
+             element: <RequireAuth roles={['admin']} />,
+-            children: [{ path: 'users', element: <h1>Персонал</h1> }],
++            children: [
++              {
++                path: 'offers',
++                element: <SectionPage title="Пропозиції" text="Редагування акцій і наборів ще не готове: спершу потрібні ендпоінти на бекенді." />,
++              },
++              {
++                path: 'ai',
++                element: <SectionPage title="AI-офіціант" text="AI-офіціант ще не підключений." />,
++              },
++              {
++                path: 'settings',
++                element: (
++                  <SectionPage
++                    title="Налаштування"
++                    text="Налаштування закладу й доставки ще в роботі."
++                    link={{ to: '/admin/users', label: 'Персонал' }}
++                  />
++                ),
++              },
++              { path: 'users', element: <SectionPage title="Персонал" text="Сторінка керування працівниками ще в роботі." /> },
++            ],
+           },
+         ],
+       },
+diff --git a/frontend/src/components/Admin/AdminMenuRow/AdminMenuRow.jsx b/frontend/src/components/Admin/AdminMenuRow/AdminMenuRow.jsx
+index e69de29..360337e 100644
+--- a/frontend/src/components/Admin/AdminMenuRow/AdminMenuRow.jsx
++++ b/frontend/src/components/Admin/AdminMenuRow/AdminMenuRow.jsx
+@@ -0,0 +1,49 @@
++import { Link } from 'react-router-dom'
++import { formatPrice } from '../../../utils/format'
++import Icon from '../../Shared/Icon/Icon'
++import StatusBadge from '../../Shared/StatusBadge/StatusBadge'
++import styles from './AdminMenuRow.module.css'
++
++export function MenuTableHead() {
++  return (
++    <div className={`${styles.row} ${styles.head}`} aria-hidden="true">
++      <span>Страва / категорія</span>
++      <span>Міста</span>
++      <span>Ціна</span>
++      <span>Наявність</span>
++    </div>
++  )
++}
++
++export default function AdminMenuRow({ dish, category, cities, price, isAvailable, to, isSelected, onClick }) {
++  const meta = [category, dish.weight && `${dish.weight} г`, dish.diameter && `${dish.diameter} см`]
++
++  return (
++    <li>
++      <Link
++        to={to}
++        preventScrollReset
++        onClick={onClick}
++        className={`${styles.row} ${isSelected ? styles.selected : ''}`}
++        aria-current={isSelected ? 'true' : undefined}
++      >
++        <span className={styles.dish}>
++          <span className={styles.media}>
++            {dish.image_url ? <img src={dish.image_url} alt="" loading="lazy" /> : <Icon name="utensils" size={20} />}
++          </span>
++          <span className={styles.title}>
++            <strong>{dish.name}</strong>
++            <small>{meta.filter(Boolean).join(' · ')}</small>
++          </span>
++        </span>
++        <span className={styles.cities}>
++          {cities.length > 0 ? cities.map((city) => <span key={city}>{city}</span>) : '—'}
++        </span>
++        <span className={styles.price}>{formatPrice(price)}</span>
++        <span className={styles.state}>
++          <StatusBadge tone={isAvailable ? 'success' : 'warning'}>{isAvailable ? 'Доступна' : 'Немає'}</StatusBadge>
++        </span>
++      </Link>
++    </li>
++  )
++}
+diff --git a/frontend/src/components/Admin/AdminMenuRow/AdminMenuRow.module.css b/frontend/src/components/Admin/AdminMenuRow/AdminMenuRow.module.css
+index e69de29..9751858 100644
+--- a/frontend/src/components/Admin/AdminMenuRow/AdminMenuRow.module.css
++++ b/frontend/src/components/Admin/AdminMenuRow/AdminMenuRow.module.css
+@@ -0,0 +1,115 @@
++.row {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) 130px 66px 90px;
++  align-items: center;
++  gap: 12px;
++  min-height: 94px;
++  padding: 12px 13px;
++  border-bottom: 1px solid var(--line);
++  background: var(--paper);
++  font-size: 13px;
++  color: var(--ink);
++  text-decoration: none;
++}
++
++a.row:hover {
++  background: #f3f2e8;
++}
++
++a.row.selected {
++  background: var(--sage);
++}
++
++.head {
++  min-height: 40px;
++  padding-block: 8px;
++  background: #f0eee2;
++  font-size: 11px;
++  color: var(--muted);
++}
++
++.dish {
++  display: flex;
++  align-items: center;
++  gap: 14px;
++  min-width: 0;
++}
++
++.media {
++  display: grid;
++  flex: none;
++  place-items: center;
++  width: 58px;
++  height: 58px;
++  overflow: hidden;
++  border-radius: 6px;
++  background: var(--sand);
++  color: var(--muted);
++}
++
++.media img {
++  width: 100%;
++  height: 100%;
++  object-fit: cover;
++}
++
++.title {
++  display: flex;
++  flex-direction: column;
++  gap: 4px;
++  min-width: 0;
++  overflow-wrap: anywhere;
++}
++
++.title strong {
++  font-weight: 600;
++}
++
++.title small,
++.cities {
++  font-size: 11px;
++  color: var(--muted);
++}
++
++.cities {
++  display: flex;
++  flex-direction: column;
++  color: var(--green-dark);
++}
++
++.price {
++  white-space: nowrap;
++}
++
++@container (max-width: 520px) {
++  .head {
++    display: none;
++  }
++
++  .row {
++    grid-template-columns: minmax(0, 1fr) auto auto;
++    grid-template-areas:
++      'dish dish dish'
++      'cities price state';
++    row-gap: 8px;
++  }
++
++  .dish {
++    grid-area: dish;
++  }
++
++  .cities {
++    grid-area: cities;
++    flex-direction: row;
++    flex-wrap: wrap;
++    gap: 0 8px;
++  }
++
++  .price {
++    grid-area: price;
++  }
++
++  .state {
++    grid-area: state;
++  }
++}
+diff --git a/frontend/src/components/Admin/AdminOrderRow/AdminOrderRow.jsx b/frontend/src/components/Admin/AdminOrderRow/AdminOrderRow.jsx
+index e69de29..d1fce0d 100644
+--- a/frontend/src/components/Admin/AdminOrderRow/AdminOrderRow.jsx
++++ b/frontend/src/components/Admin/AdminOrderRow/AdminOrderRow.jsx
+@@ -0,0 +1,51 @@
++import { Link } from 'react-router-dom'
++import { formatDate, formatTime, toDateInput } from '../../../features/orders/dates'
++import { useNow } from '../../../hooks/useNow'
++import { FULFILLMENT, ORDER_STATUS, PAYMENT_STATUS } from '../../../features/orders/labels'
++import { formatPrice } from '../../../utils/format'
++import StatusBadge from '../../Shared/StatusBadge/StatusBadge'
++import styles from './AdminOrderRow.module.css'
++
++export function OrderTableHead() {
++  return (
++    <div className={`${styles.row} ${styles.head}`} aria-hidden="true">
++      <span>№ / час</span>
++      <span>Гість / отримання</span>
++      <span>Виконання</span>
++      <span>Оплата</span>
++      <span>Разом</span>
++    </div>
++  )
++}
++
++export default function AdminOrderRow({ order, to, isSelected, onClick }) {
++  const status = ORDER_STATUS[order.status]
++  // Для не сьогоднішніх замовлень показуємо ще й дату
++  const now = useNow()
++  const created = new Date(order.created_at)
++  const isToday = toDateInput(created) === toDateInput(now)
++
++  return (
++    <li>
++      <Link
++        to={to}
++        preventScrollReset
++        onClick={onClick}
++        className={`${styles.row} ${isSelected ? styles.selected : ''}`}
++        aria-current={isSelected ? 'true' : undefined}
++      >
++        <span className={styles.number}>
++          <strong>{order.order_number}</strong>
++          <small>{!isToday && `${formatDate(order.created_at)} · `}{formatTime(order.created_at)}</small>
++        </span>
++        <span className={styles.guest}>
++          {order.customer_name ?? order.customer_phone}
++          <small>{FULFILLMENT[order.fulfillment_type]}</small>
++        </span>
++        <span className={styles.status}><StatusBadge tone={status.tone}>{status.label}</StatusBadge></span>
++        <span className={styles.payment}>{PAYMENT_STATUS[order.payment_status]}</span>
++        <span className={styles.total}>{formatPrice(order.total_price)}</span>
++      </Link>
++    </li>
++  )
++}
+diff --git a/frontend/src/components/Admin/AdminOrderRow/AdminOrderRow.module.css b/frontend/src/components/Admin/AdminOrderRow/AdminOrderRow.module.css
+index e69de29..9aa00f7 100644
+--- a/frontend/src/components/Admin/AdminOrderRow/AdminOrderRow.module.css
++++ b/frontend/src/components/Admin/AdminOrderRow/AdminOrderRow.module.css
+@@ -0,0 +1,99 @@
++.row {
++  display: grid;
++  grid-template-columns: 96px minmax(0, 1fr) 118px 100px 80px;
++  align-items: center;
++  gap: 12px;
++  min-height: 74px;
++  padding: 8px 12px;
++  border-bottom: 1px solid var(--line);
++  background: var(--paper);
++  font-size: 12px;
++  color: var(--ink);
++  text-decoration: none;
++}
++
++a.row:hover {
++  background: #f3f2e8;
++}
++
++a.row.selected {
++  background: var(--sage);
++}
++
++.head {
++  min-height: 40px;
++  background: transparent;
++  font-size: 11px;
++  color: var(--muted);
++}
++
++.head span:last-child,
++.total {
++  text-align: right;
++}
++
++.number,
++.guest {
++  display: flex;
++  flex-direction: column;
++  gap: 4px;
++  min-width: 0;
++}
++
++.number strong {
++  font-size: 13px;
++  font-weight: 600;
++}
++
++.number small,
++.guest small,
++.payment {
++  font-size: 11px;
++  color: var(--muted);
++}
++
++.guest {
++  overflow-wrap: anywhere;
++}
++
++.total {
++  white-space: nowrap;
++  font-size: 13px;
++  font-weight: 500;
++}
++
++/* Вузька колонка: два ряди замість п'яти стовпчиків */
++@container (max-width: 560px) {
++  .head {
++    display: none;
++  }
++
++  .row {
++    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
++    grid-template-areas:
++      'number guest total'
++      'status payment payment';
++    row-gap: 8px;
++  }
++
++  .number {
++    grid-area: number;
++  }
++
++  .guest {
++    grid-area: guest;
++  }
++
++  .status {
++    grid-area: status;
++  }
++
++  .payment {
++    grid-area: payment;
++    text-align: right;
++  }
++
++  .total {
++    grid-area: total;
++  }
++}
+diff --git a/frontend/src/components/Admin/AdminSearch/AdminSearch.jsx b/frontend/src/components/Admin/AdminSearch/AdminSearch.jsx
+index e69de29..44217e0 100644
+--- a/frontend/src/components/Admin/AdminSearch/AdminSearch.jsx
++++ b/frontend/src/components/Admin/AdminSearch/AdminSearch.jsx
+@@ -0,0 +1,11 @@
++import Icon from '../../Shared/Icon/Icon'
++import styles from './AdminSearch.module.css'
++
++export default function AdminSearch({ label, className = '', ...props }) {
++  return (
++    <label className={`${styles.search} ${className}`}>
++      <Icon name="search" size={16} />
++      <input type="search" name="search" aria-label={label} placeholder={label} {...props} />
++    </label>
++  )
++}
+diff --git a/frontend/src/components/Admin/AdminSearch/AdminSearch.module.css b/frontend/src/components/Admin/AdminSearch/AdminSearch.module.css
+index e69de29..de69b4b 100644
+--- a/frontend/src/components/Admin/AdminSearch/AdminSearch.module.css
++++ b/frontend/src/components/Admin/AdminSearch/AdminSearch.module.css
+@@ -0,0 +1,31 @@
++.search {
++  display: flex;
++  align-items: center;
++  gap: 10px;
++  min-height: 40px;
++  padding: 0 12px;
++  border: 1px solid var(--line);
++  border-radius: 6px;
++  background: var(--paper);
++  color: var(--muted);
++}
++
++.search:hover,
++.search:focus-within {
++  border-color: var(--green);
++}
++
++.search:has(input:focus-visible) {
++  outline: 2px solid var(--green);
++  outline-offset: 2px;
++}
++
++.search input {
++  flex: 1;
++  min-width: 0;
++  border: 0;
++  outline: 0;
++  background: none;
++  font-size: 12px;
++  color: var(--ink);
++}
+diff --git a/frontend/src/components/Admin/AdminSidebar/AdminSidebar.jsx b/frontend/src/components/Admin/AdminSidebar/AdminSidebar.jsx
+index e69de29..9600591 100644
+--- a/frontend/src/components/Admin/AdminSidebar/AdminSidebar.jsx
++++ b/frontend/src/components/Admin/AdminSidebar/AdminSidebar.jsx
+@@ -0,0 +1,58 @@
++import { NavLink } from 'react-router-dom'
++import Icon from '../../Shared/Icon/Icon'
++import styles from './AdminSidebar.module.css'
++
++const ROLE_NAMES = { admin: 'Адміністратор', waiter: 'Офіціант', chef: 'Кухар' }
++
++// roles: кому пункт показувати (адмін бачить усе)
++const ITEMS = [
++  { to: '/admin', label: 'Огляд', icon: 'dashboard', roles: ['waiter'], end: true },
++  { to: '/admin/orders', label: 'Замовлення', icon: 'clipboard', roles: ['waiter', 'chef'], badge: true },
++  { to: '/admin/menu', label: 'Меню', icon: 'utensils', roles: ['waiter'] },
++  { to: '/admin/offers', label: 'Пропозиції', icon: 'tag', roles: [] },
++  { to: '/admin/ai', label: 'AI-офіціант', icon: 'sparkles', roles: [] },
++  { to: '/admin/settings', label: 'Налаштування', icon: 'settings', roles: [] },
++]
++
++export default function AdminSidebar({ user, newOrders, venue, onLogout }) {
++  const items = ITEMS.filter((i) => user.role === 'admin' || i.roles.includes(user.role))
++
++  return (
++    <aside className={styles.sidebar}>
++      <div className={styles.brand}>
++        <p className={styles.logo}>Provans</p>
++        <p className="eyebrow">Керування сайтом</p>
++      </div>
++
++      <nav className={styles.nav} aria-label="Розділи адмінки">
++        {items.map((item) => (
++          <NavLink
++            key={item.to}
++            to={item.to}
++            end={item.end}
++            className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}
++          >
++            <Icon name={item.icon} />
++            {item.label}
++            {item.badge && newOrders > 0 && (
++              <span className={styles.badge} aria-label={`нових: ${newOrders}`}>{newOrders}</span>
++            )}
++          </NavLink>
++        ))}
++      </nav>
++
++      <div className={styles.venue}>{venue}</div>
++
++      <div className={styles.user}>
++        <span className={styles.avatar} aria-hidden="true">{user.full_name.charAt(0)}</span>
++        <div className={styles.name}>
++          <strong>{user.full_name}</strong>
++          <small>{ROLE_NAMES[user.role]}</small>
++        </div>
++        <button type="button" aria-label="Вийти" title="Вийти" onClick={onLogout}>
++          <Icon name="logout" />
++        </button>
++      </div>
++    </aside>
++  )
++}
+diff --git a/frontend/src/components/Admin/AdminSidebar/AdminSidebar.module.css b/frontend/src/components/Admin/AdminSidebar/AdminSidebar.module.css
+index e69de29..9f01230 100644
+--- a/frontend/src/components/Admin/AdminSidebar/AdminSidebar.module.css
++++ b/frontend/src/components/Admin/AdminSidebar/AdminSidebar.module.css
+@@ -0,0 +1,174 @@
++.sidebar {
++  position: sticky;
++  top: 0;
++  display: flex;
++  flex-direction: column;
++  height: 100svh;
++  overflow-y: auto;
++  border-right: 1px solid var(--line);
++  background: #f0eee2;
++}
++
++.brand {
++  padding: 30px 28px 26px;
++}
++
++.logo {
++  font-family: var(--serif);
++  font-size: 34px;
++  line-height: 1.3;
++  color: var(--green-dark);
++}
++
++.nav {
++  display: flex;
++  flex-direction: column;
++  gap: 6px;
++  padding: 0 16px;
++}
++
++.link {
++  display: flex;
++  align-items: center;
++  gap: 12px;
++  min-height: 46px;
++  padding: 0 12px;
++  border-radius: 6px;
++  font-size: 13px;
++  color: var(--ink);
++  text-decoration: none;
++}
++
++.link:hover {
++  background: var(--sand);
++}
++
++.active,
++.active:hover {
++  background: var(--green);
++  font-weight: 600;
++  color: #fff;
++}
++
++.badge {
++  margin-left: auto;
++  font-size: 11px;
++}
++
++.venue {
++  margin: 36px 28px 0;
++  padding-top: 14px;
++  border-top: 1px solid var(--line);
++}
++
++.user {
++  display: flex;
++  align-items: center;
++  gap: 10px;
++  margin: auto 28px 0;
++  padding: 14px 0 20px;
++  border-top: 1px solid var(--line);
++}
++
++.avatar {
++  display: grid;
++  flex: none;
++  place-items: center;
++  width: 32px;
++  height: 32px;
++  border-radius: 50%;
++  background: var(--sage);
++  font-size: 12px;
++  color: var(--green-dark);
++}
++
++.name {
++  display: flex;
++  flex-direction: column;
++  min-width: 0;
++  font-size: 12px;
++  color: var(--ink);
++}
++
++.name strong {
++  overflow: hidden;
++  white-space: nowrap;
++  text-overflow: ellipsis;
++}
++
++.name small {
++  color: var(--muted);
++}
++
++.user button {
++  display: grid;
++  flex: none;
++  place-items: center;
++  width: 34px;
++  height: 34px;
++  margin-left: auto;
++  border: 0;
++  border-radius: 6px;
++  background: none;
++  color: var(--muted);
++  cursor: pointer;
++}
++
++.user button:hover {
++  background: var(--sand);
++  color: var(--ink);
++}
++
++/* Вузький екран: панель стає шапкою з горизонтальним меню */
++@media (max-width: 900px) {
++  .sidebar {
++    position: static;
++    display: grid;
++    grid-template-columns: 1fr auto;
++    height: auto;
++    border-right: 0;
++    border-bottom: 1px solid var(--line);
++  }
++
++  .brand {
++    padding: 14px 16px 10px;
++  }
++
++  .logo {
++    font-size: 26px;
++  }
++
++  .user {
++    grid-column: 2;
++    grid-row: 1;
++    margin: 0 12px 0 0;
++    padding: 0;
++    border: 0;
++  }
++
++  .name {
++    display: none;
++  }
++
++  .venue {
++    grid-column: 1 / -1;
++    margin: 0 16px;
++    padding: 10px 0;
++  }
++
++  .nav {
++    grid-column: 1 / -1;
++    flex-direction: row;
++    padding: 0 12px 10px;
++    overflow-x: auto;
++  }
++
++  .link {
++    flex: none;
++    min-height: 40px;
++  }
++
++  .badge {
++    margin-left: 0;
++  }
++}
+diff --git a/frontend/src/components/Admin/AdminTopBar/AdminTopBar.jsx b/frontend/src/components/Admin/AdminTopBar/AdminTopBar.jsx
+index e69de29..ccb143b 100644
+--- a/frontend/src/components/Admin/AdminTopBar/AdminTopBar.jsx
++++ b/frontend/src/components/Admin/AdminTopBar/AdminTopBar.jsx
+@@ -0,0 +1,23 @@
++import { Link, useNavigate } from 'react-router-dom'
++import AdminSearch from '../AdminSearch/AdminSearch'
++import styles from './AdminTopBar.module.css'
++
++export default function AdminTopBar() {
++  const navigate = useNavigate()
++
++  const search = (e) => {
++    e.preventDefault()
++    const term = new FormData(e.currentTarget).get('search').trim()
++    navigate(term ? `/admin/orders?search=${encodeURIComponent(term)}` : '/admin/orders')
++    e.currentTarget.reset()
++  }
++
++  return (
++    <header className={styles.bar}>
++      <form onSubmit={search} role="search">
++        <AdminSearch className={styles.search} label="Пошук замовлень: номер, ім’я, телефон" maxLength={50} />
++      </form>
++      <Link to="/" className={styles.site}>Переглянути сайт ↗</Link>
++    </header>
++  )
++}
+diff --git a/frontend/src/components/Admin/AdminTopBar/AdminTopBar.module.css b/frontend/src/components/Admin/AdminTopBar/AdminTopBar.module.css
+index e69de29..7ee3ba0 100644
+--- a/frontend/src/components/Admin/AdminTopBar/AdminTopBar.module.css
++++ b/frontend/src/components/Admin/AdminTopBar/AdminTopBar.module.css
+@@ -0,0 +1,44 @@
++.bar {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: 16px;
++  min-height: 72px;
++  padding: 0 32px;
++  border-bottom: 1px solid var(--line);
++  background: var(--paper);
++}
++
++.search {
++  width: 360px;
++}
++
++.site {
++  white-space: nowrap;
++  font-size: 12px;
++  color: var(--green-dark);
++  text-decoration: none;
++}
++
++.site:hover {
++  text-decoration: underline;
++}
++
++@media (max-width: 900px) {
++  .bar {
++    min-height: 60px;
++    padding: 0 16px;
++  }
++
++  .bar form {
++    flex: 1;
++  }
++
++  .search {
++    width: 100%;
++  }
++
++  .site {
++    display: none;
++  }
++}
+diff --git a/frontend/src/components/Admin/DishEditor/DishEditor.jsx b/frontend/src/components/Admin/DishEditor/DishEditor.jsx
+new file mode 100644
+index 0000000..8b37caf
+--- /dev/null
++++ b/frontend/src/components/Admin/DishEditor/DishEditor.jsx
+@@ -0,0 +1,291 @@
++import { Field, Form, Formik, useFormikContext } from 'formik'
++import { useCallback, useEffect, useRef, useState } from 'react'
++import { useBlocker } from 'react-router-dom'
++import {
++  useCreateDishMutation,
++  useSetDishLocationMutation,
++  useUpdateDishMutation,
++  useUploadDishImageMutation,
++} from '../../../features/dishes/dishesApi'
++import { formatPrice } from '../../../utils/format'
++import Icon from '../../Shared/Icon/Icon'
++import StatusBadge from '../../Shared/StatusBadge/StatusBadge'
++import Switch from '../../Shared/Switch/Switch'
++import TextInput from '../../Shared/TextInput/TextInput'
++import styles from './DishEditor.module.css'
++
++const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp']
++const PHOTO_LIMIT = 5 * 1024 * 1024
++
++// У формі id лежать рядками: чекбокси Formik працюють саме з ними
++function toValues(dish, categories, locations) {
++  const cities = dish
++    ? dish.locations.filter((l) => l.is_available).map((l) => l.location_id)
++    : locations.filter((l) => l.is_active).map((l) => l.id)
++  return {
++    name: dish?.name ?? '',
++    category_id: String(dish?.category_id ?? categories[0]?.id ?? ''),
++    price: dish?.price ?? '',
++    weight: dish?.weight ?? '',
++    diameter: dish?.diameter ?? '',
++    description: dish?.description ?? '',
++    badge: dish?.badge ?? '',
++    is_available: dish?.is_available ?? true,
++    show_on_home: dish?.show_on_home ?? false,
++    allergens: dish?.allergens.map((a) => String(a.id)) ?? [],
++    cities: cities.map(String),
++    photo: null,
++  }
++}
++
++const toPayload = (v) => ({
++  name: v.name.trim(),
++  category_id: Number(v.category_id),
++  price: Number(v.price),
++  weight: v.weight === '' ? null : Number(v.weight),
++  diameter: v.diameter === '' ? null : Number(v.diameter),
++  description: v.description.trim() || null,
++  badge: v.badge.trim() || null,
++  is_available: v.is_available,
++  show_on_home: v.show_on_home,
++  allergen_ids: v.allergens.map(Number).sort((a, b) => a - b),
++})
++
++function validate(values) {
++  const errors = {}
++  if (!values.name.trim()) errors.name = 'Вкажіть назву'
++  if (!values.category_id) errors.category_id = 'Оберіть категорію'
++  if (values.price === '') errors.price = 'Вкажіть ціну'
++  else if (values.price < 0 || values.price > 100000) errors.price = 'Від 0 до 100 000'
++  for (const [key, max] of [['weight', 100000], ['diameter', 200]]) {
++    const value = values[key]
++    if (value !== '' && (!Number.isInteger(value) || value < 1 || value > max)) errors[key] = 'Ціле число'
++  }
++  if (values.photo && !PHOTO_TYPES.includes(values.photo.type)) errors.photo = 'Потрібен JPG, PNG або WebP'
++  else if (values.photo && values.photo.size > PHOTO_LIMIT) errors.photo = 'Файл більший за 5 МБ'
++  return errors
++}
++
++const messageOf = (error) => error.data?.error?.message ?? 'Не вдалося зберегти. Перевірте з’єднання.'
++
++// Питає перед тим, як незбережені зміни пропадуть
++function UnsavedGuard({ skip }) {
++  const { dirty } = useFormikContext()
++  const blocker = useBlocker(
++    useCallback(
++      ({ currentLocation, nextLocation }) =>
++        dirty && !skip.current &&
++        currentLocation.pathname + currentLocation.search !== nextLocation.pathname + nextLocation.search,
++      [dirty, skip],
++    ),
++  )
++
++  useEffect(() => {
++    if (blocker.state !== 'blocked') return
++    if (window.confirm('Є незбережені зміни. Відкинути їх?')) blocker.proceed()
++    else blocker.reset()
++  }, [blocker])
++
++  useEffect(() => {
++    if (!dirty) return
++    const warn = (e) => e.preventDefault()
++    window.addEventListener('beforeunload', warn)
++    return () => window.removeEventListener('beforeunload', warn)
++  }, [dirty])
++
++  return null
++}
++
++// Прев'ю вибраного файлу: тимчасова адреса живе, поки картинка на екрані
++function FilePreview({ file }) {
++  const attach = useCallback((img) => {
++    const url = URL.createObjectURL(file)
++    img.src = url
++    return () => URL.revokeObjectURL(url)
++  }, [file])
++
++  return <img ref={attach} alt="Нове фото страви" />
++}
++
++function Photo({ current }) {
++  const { values, errors, setFieldValue } = useFormikContext()
++  const hasPhoto = Boolean(values.photo || current)
++
++  return (
++    <div className={styles.photo}>
++      <div className={styles.media}>
++        {values.photo ? <FilePreview file={values.photo} /> : current ? <img src={current} alt="Фото страви" /> : <Icon name="image" size={24} />}
++      </div>
++      <div>
++        <label className={`btn btn-outline ${styles.upload}`}>
++          <Icon name="image" size={16} />
++          {hasPhoto ? 'Замінити фото' : 'Додати фото'}
++          <input
++            type="file"
++            accept={PHOTO_TYPES.join(',')}
++            className={styles.file}
++            onChange={(e) => {
++              setFieldValue('photo', e.target.files[0] ?? null)
++              e.target.value = ''
++            }}
++          />
++        </label>
++        <p className={errors.photo ? styles.error : styles.hint}>{errors.photo ?? 'JPG, PNG або WebP · до 5 МБ'}</p>
++      </div>
++    </div>
++  )
++}
++
++export default function DishEditor({ dish, categories, locations, allergens, onCreated, onClose }) {
++  const [initialValues] = useState(() => toValues(dish, categories, locations))
++  const saved = useRef(initialValues)
++  const skipGuard = useRef(false)
++  const [error, setError] = useState(null)
++  const [createDish] = useCreateDishMutation()
++  const [updateDish] = useUpdateDishMutation()
++  const [setDishLocation] = useSetDishLocationMutation()
++  const [uploadImage] = useUploadDishImageMutation()
++
++  const create = async (values) => {
++    const created = await createDish({
++      ...toPayload(values),
++      locations: values.cities.map((id) => ({ location_id: Number(id), is_available: true })),
++    }).unwrap()
++
++    let warning = null
++    if (values.photo) {
++      const upload = await uploadImage({ id: created.id, file: values.photo })
++      if (upload.error) warning = `Страву створено, але фото не завантажилось: ${messageOf(upload.error)}`
++    }
++    skipGuard.current = true
++    onCreated(created.id, warning)
++  }
++
++  const update = async (values, resetForm) => {
++    const before = toPayload(saved.current)
++    const changes = Object.fromEntries(
++      Object.entries(toPayload(values)).filter(([key, value]) => JSON.stringify(value) !== JSON.stringify(before[key])),
++    )
++    if (Object.keys(changes).length > 0) await updateDish({ id: dish.id, ...changes }).unwrap()
++
++    // Заклади: шлемо лише ті, де галочку справді змінили. Власна ціна закладу зберігається
++    for (const location of locations) {
++      const key = String(location.id)
++      const wanted = values.cities.includes(key)
++      if (wanted === saved.current.cities.includes(key)) continue
++      const link = dish.locations.find((l) => l.location_id === location.id)
++      await setDishLocation({
++        id: dish.id, locationId: location.id, is_available: wanted, price_override: link?.price_override ?? null,
++      }).unwrap()
++    }
++
++    if (values.photo) await uploadImage({ id: dish.id, file: values.photo }).unwrap()
++
++    saved.current = { ...values, photo: null }
++    resetForm({ values: saved.current })
++  }
++
++  const submit = async (values, { resetForm }) => {
++    setError(null)
++    try {
++      if (dish) await update(values, resetForm)
++      else await create(values)
++    } catch (e) {
++      setError(messageOf(e))
++    }
++  }
++
++  return (
++    <Formik initialValues={initialValues} validate={validate} onSubmit={submit}>
++      {({ dirty, isSubmitting, resetForm }) => (
++        <Form className={styles.editor} noValidate aria-label={dish ? 'Редагування страви' : 'Нова страва'}>
++          <UnsavedGuard skip={skipGuard} />
++
++          <header className={styles.header}>
++            <h2>{dish ? 'Редагування страви' : 'Нова страва'}</h2>
++            {dirty && <StatusBadge tone="warning">Незбережені зміни</StatusBadge>}
++          </header>
++
++          <Photo current={dish?.image_url} />
++
++          <TextInput name="name" label="Назва страви" maxLength={100} />
++          <TextInput name="category_id" label="Категорія" as="select">
++            {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
++          </TextInput>
++          <div className={styles.numbers}>
++            <TextInput name="price" label="Ціна, ₴" type="number" min="0" step="0.01" inputMode="decimal" />
++            <TextInput name="weight" label="Вага, г" type="number" min="1" inputMode="numeric" />
++            <TextInput name="diameter" label="Діаметр, см" type="number" min="1" inputMode="numeric" />
++          </div>
++          <TextInput name="description" label="Склад / опис на сайті" as="textarea" rows={3} maxLength={2000} />
++          <TextInput name="badge" label="Позначка" maxLength={200} placeholder="Наприклад: З дров’яної печі" />
++
++          <fieldset className={styles.cities}>
++            <legend>Доступність за містами</legend>
++            <p className={styles.hint}>Оберіть міста, де цю страву можна замовити.</p>
++            {locations.map((location) => {
++              const override = dish?.locations.find((l) => l.location_id === location.id)?.price_override
++              return (
++                <label key={location.id} className={styles.check}>
++                  <Field type="checkbox" name="cities" value={String(location.id)} />
++                  <span>
++                    {location.city}
++                    {!location.is_active && ' · заклад вимкнений'}
++                    {override != null && <small>своя ціна: {formatPrice(override)}</small>}
++                  </span>
++                </label>
++              )
++            })}
++            <p className={styles.hint}>
++              Глобальна наявність і доступність у місті враховуються разом. Нові міста не обираються автоматично.
++            </p>
++          </fieldset>
++
++          <div className={styles.switches}>
++            <Field as={Switch} type="checkbox" name="is_available" label="Доступна для замовлення" hint="Відображати кнопку додавання в кошик." />
++            <Field as={Switch} type="checkbox" name="show_on_home" label="Показувати на головній" hint="У блоці рекомендованих страв." />
++          </div>
++
++          <fieldset className={styles.allergens}>
++            <legend>Алергени · перевірити на кухні</legend>
++            <div>
++              {allergens.map((allergen) => (
++                <label key={allergen.id}>
++                  <Field type="checkbox" name="allergens" value={String(allergen.id)} />
++                  <span>{allergen.name}</span>
++                </label>
++              ))}
++            </div>
++            <p className={styles.hint}>
++              Склад та алергени використовуватиме AI-офіціант. Перед публікацією перевірте інформацію з кухнею.
++            </p>
++          </fieldset>
++
++          {error && <p className={styles.error} role="alert">{error}</p>}
++
++          <div className={styles.actions}>
++            <button type="submit" className="btn btn-primary" disabled={isSubmitting || (dish && !dirty)}>
++              {isSubmitting ? 'Зберігаємо…' : dish ? 'Зберегти зміни' : 'Створити страву'}
++            </button>
++            <button
++              type="button"
++              className="btn btn-outline"
++              disabled={isSubmitting || (dish && !dirty)}
++              onClick={() => {
++                setError(null)
++                if (dish) return resetForm()
++                skipGuard.current = true
++                onClose()
++              }}
++            >
++              Скасувати
++            </button>
++          </div>
++          <p className={styles.hint} role="status">
++            {dirty ? 'Зміни ще не опубліковані на сайті.' : dish ? 'Усі зміни збережено.' : ''}
++          </p>
++        </Form>
++      )}
++    </Formik>
++  )
++}
+diff --git a/frontend/src/components/Admin/DishEditor/DishEditor.module.css b/frontend/src/components/Admin/DishEditor/DishEditor.module.css
+new file mode 100644
+index 0000000..953beba
+--- /dev/null
++++ b/frontend/src/components/Admin/DishEditor/DishEditor.module.css
+@@ -0,0 +1,175 @@
++.editor {
++  display: flex;
++  flex-direction: column;
++  gap: 20px;
++  padding: 24px 23px;
++  border: 1px solid var(--line);
++  border-radius: 10px;
++  background: var(--paper);
++}
++
++.header {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: space-between;
++  gap: 8px;
++}
++
++.header h2 {
++  font-family: var(--sans);
++  font-size: 18px;
++  font-weight: 600;
++}
++
++.photo {
++  display: flex;
++  align-items: center;
++  gap: 16px;
++}
++
++.media {
++  display: grid;
++  flex: none;
++  place-items: center;
++  width: 118px;
++  height: 92px;
++  overflow: hidden;
++  border-radius: 6px;
++  background: var(--sand);
++  color: var(--muted);
++}
++
++.media img {
++  width: 100%;
++  height: 100%;
++  object-fit: cover;
++}
++
++.editor .upload {
++  min-height: 40px;
++  margin-bottom: 8px;
++  padding: 0 15px;
++  font-size: 13px;
++}
++
++.upload:focus-within {
++  outline: 2px solid var(--green);
++  outline-offset: 2px;
++}
++
++.file {
++  position: absolute;
++  width: 1px;
++  height: 1px;
++  opacity: 0;
++}
++
++.numbers {
++  display: grid;
++  grid-template-columns: repeat(3, minmax(0, 1fr));
++  align-items: start;
++  gap: 12px;
++}
++
++.hint {
++  font-size: 11px;
++  color: var(--muted);
++}
++
++.error {
++  font-size: 12px;
++  color: #a3432f;
++}
++
++.editor fieldset {
++  min-width: 0;
++  margin: 0;
++  border: 0;
++}
++
++.editor legend {
++  float: left;
++  width: 100%;
++  padding: 0;
++  font-size: 13px;
++  font-weight: 600;
++}
++
++.editor legend + * {
++  clear: both;
++}
++
++.cities {
++  display: flex;
++  flex-direction: column;
++  gap: 14px;
++  padding: 14px 13px;
++  border-radius: 6px;
++  background: var(--cream);
++}
++
++.cities legend + p {
++  margin-top: -8px;
++}
++
++.check,
++.allergens label {
++  display: flex;
++  align-items: center;
++  gap: 10px;
++  font-size: 12px;
++  cursor: pointer;
++}
++
++.check {
++  min-height: 32px;
++}
++
++.check small {
++  display: block;
++  color: var(--muted);
++}
++
++.editor input[type='checkbox']:not([role='switch']) {
++  flex: none;
++  width: 18px;
++  height: 18px;
++  margin: 0;
++  accent-color: var(--green);
++}
++
++.switches {
++  display: grid;
++  gap: 16px;
++  padding: 20px 0;
++  border-block: 1px solid var(--line);
++}
++
++.allergens {
++  padding: 0;
++}
++
++.allergens div {
++  display: grid;
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  gap: 10px 12px;
++  padding: 10px 0 12px;
++}
++
++.actions {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 10px;
++}
++
++.actions button:global(.btn) {
++  min-height: 40px;
++  padding: 0 16px;
++  font-size: 13px;
++}
++
++.actions button:disabled {
++  cursor: default;
++  opacity: 0.55;
++}
+diff --git a/frontend/src/components/Admin/OrderDetails/OrderDetails.jsx b/frontend/src/components/Admin/OrderDetails/OrderDetails.jsx
+new file mode 100644
+index 0000000..93a6b40
+--- /dev/null
++++ b/frontend/src/components/Admin/OrderDetails/OrderDetails.jsx
+@@ -0,0 +1,180 @@
++import { useState } from 'react'
++import { useGetMenuQuery } from '../../../features/menu/menuApi'
++import { formatDate, formatTime } from '../../../features/orders/dates'
++import { FULFILLMENT, ORDER_SOURCE, ORDER_STATUS } from '../../../features/orders/labels'
++import {
++  useChangeOrderStatusMutation,
++  useGetOrderQuery,
++  useUpdateOrderNotesMutation,
++} from '../../../features/orders/ordersApi'
++import { formatPrice, plural, telHref } from '../../../utils/format'
++import Icon from '../../Shared/Icon/Icon'
++import StatusBadge from '../../Shared/StatusBadge/StatusBadge'
++import PaymentSummary from '../PaymentSummary/PaymentSummary'
++import styles from './OrderDetails.module.css'
++
++// Картка замовлення. Батько задає key={orderId}, тож чернетки не переїжджають між замовленнями
++export default function OrderDetails({ orderId, role, locations }) {
++  const { currentData: order, isError } = useGetOrderQuery(orderId, { pollingInterval: 15000, skipPollingIfUnfocused: true })
++  const { currentData: menu } = useGetMenuQuery(order?.location_id, { skip: !order })
++  const [changeStatus, status] = useChangeOrderStatusMutation()
++  const [updateNotes, notes] = useUpdateOrderNotesMutation()
++  const [draft, setDraft] = useState(null) // null: показуємо збережену нотатку
++  const [isCancelling, setCancelling] = useState(false)
++  const [reason, setReason] = useState('')
++
++  if (!order) {
++    return <div className={styles.panel}>{isError ? 'Не вдалося відкрити замовлення.' : 'Завантаження…'}</div>
++  }
++
++  const dishes = menu?.categories.flatMap((c) => c.dishes) ?? []
++  const venue = locations.find((l) => l.id === order.location_id)
++  const canEdit = role !== 'chef'
++  const badge = ORDER_STATUS[order.status]
++  const note = draft ?? order.staff_notes ?? ''
++  const forward = order.allowed_statuses.filter((s) => s !== 'cancelled')
++  const canCancel = order.allowed_statuses.includes('cancelled')
++
++  const saveNote = async () => {
++    const result = await updateNotes({ id: order.id, staffNotes: note })
++    if (!result.error) setDraft(null)
++  }
++
++  return (
++    <article className={styles.panel} aria-label={`Замовлення ${order.order_number}`}>
++      <header className={styles.header}>
++        <div>
++          <h2>{order.order_number}</h2>
++          <p>{formatDate(order.created_at)} · {formatTime(order.created_at)} · {ORDER_SOURCE[order.source]}</p>
++        </div>
++        <StatusBadge tone={badge.tone}>{badge.label}</StatusBadge>
++      </header>
++
++      <div className={styles.guest}>
++        <strong>{order.customer.full_name ?? 'Гість'}</strong>
++        <a href={telHref(order.customer.phone)}>{order.customer.phone}</a>
++      </div>
++
++      <section className={styles.block}>
++        <h3>Склад замовлення · {plural(order.items.length, ['позиція', 'позиції', 'позицій'])}</h3>
++        <ul className={styles.items}>
++          {order.items.map((item) => {
++            const dish = dishes.find((d) => d.id === item.dish_id)
++            const size = [dish?.weight && `${dish.weight} г`, dish?.diameter && `${dish.diameter} см`]
++            return (
++              <li key={item.id}>
++                <div className={styles.media}>
++                  {dish?.image_url ? <img src={dish.image_url} alt="" /> : <Icon name="utensils" size={20} />}
++                </div>
++                <div>
++                  <p className={styles.itemName}>{item.name}</p>
++                  <p className={styles.muted}>
++                    {[...size.filter(Boolean), `${item.quantity} × ${formatPrice(item.unit_price)}`].join(' · ')}
++                  </p>
++                  {item.note && <p className={styles.itemNote}>{item.note}</p>}
++                </div>
++                <p>{formatPrice(item.line_total)}</p>
++              </li>
++            )
++          })}
++        </ul>
++      </section>
++
++      <dl className={styles.totals}>
++        <div><dt>За страви</dt><dd>{formatPrice(order.subtotal_price)}</dd></div>
++        <div><dt>Доставка</dt><dd>{formatPrice(order.delivery_price)}</dd></div>
++        <div><dt>Разом до сплати</dt><dd>{formatPrice(order.total_price)}</dd></div>
++      </dl>
++
++      <section className={styles.fulfillment}>
++        <div className={styles.titleRow}>
++          <h3>{FULFILLMENT[order.fulfillment_type]}{venue?.city && ` · ${venue.city}`}</h3>
++          {order.delivery_zone && <StatusBadge tone="warning">{order.delivery_zone.name}</StatusBadge>}
++        </div>
++        <p className={styles.muted}>
++          {order.delivery_address ?? venue?.address ?? 'Отримання в закладі.'}
++        </p>
++      </section>
++
++      {canEdit ? (
++        <section className={styles.note}>
++          <label htmlFor="staff-note">Нотатка персоналу</label>
++          <textarea id="staff-note" rows={2} maxLength={1000} value={note} onChange={(e) => setDraft(e.target.value)} />
++          <button type="button" className="btn btn-outline" disabled={draft === null || notes.isLoading} onClick={saveNote}>
++            Зберегти нотатку
++          </button>
++          {notes.error && <p role="alert">{notes.error.data?.error?.message ?? 'Не вдалося зберегти'}</p>}
++        </section>
++      ) : (
++        order.staff_notes && <p className={styles.kitchenNote}>{order.staff_notes}</p>
++      )}
++
++      <PaymentSummary order={order} canConfirm={canEdit} />
++
++      <section className={styles.history}>
++        <h3>Історія</h3>
++        <ol>
++          {order.history.map((h) => (
++            <li key={`${h.status}-${h.created_at}`}>
++              {formatTime(h.created_at)} · {ORDER_STATUS[h.status].label}
++              {h.changed_by && ` · ${h.changed_by.full_name}`}
++              {h.comment && ` · ${h.comment}`}
++            </li>
++          ))}
++        </ol>
++      </section>
++
++      {order.allowed_statuses.length > 0 && (
++        <section className={styles.actions}>
++          <h3>Доступні дії зі статусом</h3>
++          {isCancelling ? (
++            <>
++              {order.payment_status === 'paid' && (
++                <p className={styles.warning}>Замовлення оплачене: після скасування оплата позначиться як повернена. Поверніть гроші гостю.</p>
++              )}
++              <input
++                value={reason}
++                onChange={(e) => setReason(e.target.value)}
++                placeholder="Причина (необов’язково)"
++                aria-label="Причина скасування"
++                maxLength={250}
++              />
++              <div>
++                <button
++                  type="button"
++                  className="btn btn-primary"
++                  disabled={status.isLoading}
++                  onClick={() => changeStatus({ id: order.id, status: 'cancelled', comment: reason })}
++                >
++                  Скасувати замовлення
++                </button>
++                <button type="button" className="btn btn-outline" onClick={() => setCancelling(false)}>Не скасовувати</button>
++              </div>
++            </>
++          ) : (
++            <div>
++              {forward.map((target) => (
++                <button
++                  key={target}
++                  type="button"
++                  className="btn btn-primary"
++                  disabled={status.isLoading}
++                  onClick={() => changeStatus({ id: order.id, status: target })}
++                >
++                  {ORDER_STATUS[target].action}
++                </button>
++              ))}
++              {canCancel && (
++                <button type="button" className="btn btn-outline" onClick={() => setCancelling(true)}>Скасувати</button>
++              )}
++            </div>
++          )}
++          {order.status === 'ready' && order.payment_status !== 'paid' && order.fulfillment_type === 'pickup' && canEdit && (
++            <p className={styles.muted}>Щоб завершити, спершу підтвердьте отримання оплати.</p>
++          )}
++          {status.error && <p role="alert">{status.error.data?.error?.message ?? 'Не вдалося змінити статус'}</p>}
++        </section>
++      )}
++    </article>
++  )
++}
+diff --git a/frontend/src/components/Admin/OrderDetails/OrderDetails.module.css b/frontend/src/components/Admin/OrderDetails/OrderDetails.module.css
+new file mode 100644
+index 0000000..63bfdb2
+--- /dev/null
++++ b/frontend/src/components/Admin/OrderDetails/OrderDetails.module.css
+@@ -0,0 +1,199 @@
++.panel {
++  display: flex;
++  flex-direction: column;
++  gap: 20px;
++  padding: 24px 23px;
++  border: 1px solid var(--line);
++  border-radius: 10px;
++  background: var(--paper);
++  font-size: 12px;
++  color: var(--ink);
++}
++
++.panel h3 {
++  font-family: var(--sans);
++  font-size: 13px;
++  font-weight: 600;
++}
++
++.header,
++.guest,
++.titleRow {
++  display: flex;
++  align-items: flex-start;
++  justify-content: space-between;
++  gap: 12px;
++}
++
++.header h2 {
++  font-family: var(--sans);
++  font-size: 22px;
++  font-weight: 600;
++}
++
++.header p,
++.muted {
++  font-size: 11px;
++  color: var(--muted);
++}
++
++.guest {
++  margin-top: -6px;
++  padding-bottom: 14px;
++  border-bottom: 1px solid var(--line);
++  font-size: 13px;
++}
++
++.guest a {
++  color: var(--muted);
++  text-decoration: none;
++}
++
++.items {
++  display: grid;
++  gap: 14px;
++  margin: 0;
++  padding: 16px 0 0;
++  list-style: none;
++}
++
++.items li {
++  display: grid;
++  grid-template-columns: 54px minmax(0, 1fr) auto;
++  align-items: center;
++  gap: 12px;
++}
++
++.media {
++  display: grid;
++  place-items: center;
++  width: 54px;
++  height: 48px;
++  overflow: hidden;
++  border-radius: 6px;
++  background: var(--sand);
++  color: var(--muted);
++}
++
++.media img {
++  width: 100%;
++  height: 100%;
++  object-fit: cover;
++}
++
++.itemName {
++  font-size: 13px;
++  font-weight: 600;
++}
++
++.itemNote {
++  font-size: 11px;
++  color: #8a5a1c;
++}
++
++.totals {
++  display: grid;
++  gap: 8px;
++  margin: 0;
++  padding-top: 16px;
++  border-top: 1px solid var(--line);
++}
++
++.totals div {
++  display: flex;
++  align-items: baseline;
++  justify-content: space-between;
++  gap: 12px;
++}
++
++.totals dt {
++  color: var(--muted);
++}
++
++.totals dd {
++  margin: 0;
++}
++
++.totals div:last-child dt {
++  color: var(--ink);
++}
++
++.totals div:last-child dd {
++  font-size: 20px;
++  font-weight: 600;
++}
++
++.fulfillment {
++  display: grid;
++  gap: 10px;
++}
++
++.note {
++  display: grid;
++  justify-items: start;
++  gap: 10px;
++}
++
++.note label {
++  font-size: 12px;
++  font-weight: 600;
++}
++
++.note textarea,
++.actions input {
++  width: 100%;
++  padding: 11px 12px;
++  border: 1px solid var(--line);
++  border-radius: 6px;
++  background: var(--paper);
++  font: inherit;
++  font-size: 13px;
++}
++
++.note textarea {
++  resize: vertical;
++}
++
++.kitchenNote {
++  padding: 12px;
++  border-radius: 6px;
++  background: var(--sand);
++}
++
++.history {
++  padding-top: 16px;
++  border-top: 1px solid var(--line);
++}
++
++.history ol {
++  margin: 0;
++  padding: 8px 0 0;
++  list-style: none;
++  color: var(--muted);
++}
++
++.actions {
++  display: grid;
++  gap: 12px;
++}
++
++.actions div {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 10px;
++}
++
++.panel button:global(.btn) {
++  min-height: 40px;
++  font-size: 13px;
++}
++
++.panel [role='alert'] {
++  color: #a3432f;
++}
++
++.warning {
++  padding: 10px 12px;
++  border-radius: 6px;
++  background: #f7ecdc;
++}
+diff --git a/frontend/src/components/Admin/PaymentSummary/PaymentSummary.jsx b/frontend/src/components/Admin/PaymentSummary/PaymentSummary.jsx
+index e69de29..5524b86 100644
+--- a/frontend/src/components/Admin/PaymentSummary/PaymentSummary.jsx
++++ b/frontend/src/components/Admin/PaymentSummary/PaymentSummary.jsx
+@@ -0,0 +1,33 @@
++import { useConfirmPaymentMutation } from '../../../features/orders/ordersApi'
++import { PAYMENT_PROVIDER, PAYMENT_STATUS } from '../../../features/orders/labels'
++import { formatPrice } from '../../../utils/format'
++import StatusBadge from '../../Shared/StatusBadge/StatusBadge'
++import styles from './PaymentSummary.module.css'
++
++export default function PaymentSummary({ order, canConfirm }) {
++  const [confirmPayment, { isLoading, error }] = useConfirmPaymentMutation()
++  const provider = PAYMENT_PROVIDER[order.payments[0]?.provider]
++  const isPaid = order.payment_status === 'paid'
++  const isDue = !isPaid && order.status !== 'cancelled'
++
++  return (
++    <section className={styles.payment}>
++      <div className={styles.head}>
++        <h3>Оплата{provider && ` · ${provider}`}</h3>
++        <StatusBadge tone={isPaid ? 'success' : isDue ? 'warning' : 'neutral'}>
++          {PAYMENT_STATUS[order.payment_status]}
++        </StatusBadge>
++      </div>
++
++      {canConfirm && isDue && (
++        <>
++          <p>Підтвердьте лише після отримання {formatPrice(order.total_price)}. Це не змінює статус замовлення.</p>
++          <button type="button" className="btn btn-outline" disabled={isLoading} onClick={() => confirmPayment(order.id)}>
++            Підтвердити отримання
++          </button>
++        </>
++      )}
++      {error && <p role="alert">{error.data?.error?.message ?? 'Не вдалося зберегти'}</p>}
++    </section>
++  )
++}
+diff --git a/frontend/src/components/Admin/PaymentSummary/PaymentSummary.module.css b/frontend/src/components/Admin/PaymentSummary/PaymentSummary.module.css
+index e69de29..7a0ca92 100644
+--- a/frontend/src/components/Admin/PaymentSummary/PaymentSummary.module.css
++++ b/frontend/src/components/Admin/PaymentSummary/PaymentSummary.module.css
+@@ -0,0 +1,28 @@
++.payment {
++  display: grid;
++  justify-items: start;
++  gap: 12px;
++}
++
++.head {
++  display: flex;
++  justify-content: space-between;
++  gap: 12px;
++  width: 100%;
++}
++
++.head h3 {
++  font-family: var(--sans);
++  font-size: 13px;
++  font-weight: 600;
++}
++
++.payment p {
++  font-size: 11px;
++  color: var(--muted);
++}
++
++.payment button {
++  min-height: 40px;
++  font-size: 13px;
++}
+diff --git a/frontend/src/components/Admin/VenueContext/VenueContext.jsx b/frontend/src/components/Admin/VenueContext/VenueContext.jsx
+index e69de29..6e7e3fa 100644
+--- a/frontend/src/components/Admin/VenueContext/VenueContext.jsx
++++ b/frontend/src/components/Admin/VenueContext/VenueContext.jsx
+@@ -0,0 +1,22 @@
++import { formatHours } from '../../../utils/format'
++import styles from './VenueContext.module.css'
++
++// Який заклад зараз на екрані. Працівник прив'язаний до свого, адмін може обрати будь-який або всі
++export default function VenueContext({ locations, venueId, canChoose, onChange }) {
++  const venue = locations.find((l) => l.id === venueId)
++  const hours = formatHours(venue)
++
++  return (
++    <div className={styles.venue}>
++      {canChoose ? (
++        <select aria-label="Заклад" value={venueId ?? ''} onChange={(e) => onChange(Number(e.target.value) || null)}>
++          <option value="">Усі заклади</option>
++          {locations.map((l) => <option key={l.id} value={l.id}>Кафе · {l.city ?? l.name}</option>)}
++        </select>
++      ) : (
++        <p className={styles.title}>Кафе{venue?.city && ` · ${venue.city}`}</p>
++      )}
++      {hours && <p className={styles.hours}>Щодня {hours}</p>}
++    </div>
++  )
++}
+diff --git a/frontend/src/components/Admin/VenueContext/VenueContext.module.css b/frontend/src/components/Admin/VenueContext/VenueContext.module.css
+index e69de29..868993c 100644
+--- a/frontend/src/components/Admin/VenueContext/VenueContext.module.css
++++ b/frontend/src/components/Admin/VenueContext/VenueContext.module.css
+@@ -0,0 +1,40 @@
++.venue select {
++  width: 100%;
++  min-height: 34px;
++  border: 0;
++  background: transparent;
++  font: inherit;
++  font-size: 13px;
++  font-weight: 600;
++  color: var(--ink);
++  cursor: pointer;
++}
++
++.title {
++  font-size: 13px;
++  font-weight: 600;
++  color: var(--ink);
++}
++
++.hours {
++  padding-top: 8px;
++  font-size: 12px;
++  color: var(--muted);
++}
++
++@media (max-width: 900px) {
++  .venue {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: 12px;
++  }
++
++  .venue select {
++    width: auto;
++  }
++
++  .hours {
++    padding-top: 0;
++  }
++}
+diff --git a/frontend/src/components/Shared/AuthDialogHeading/AuthDialogHeading.jsx b/frontend/src/components/Shared/AuthDialogHeading/AuthDialogHeading.jsx
+index e69de29..bbc4748 100644
+--- a/frontend/src/components/Shared/AuthDialogHeading/AuthDialogHeading.jsx
++++ b/frontend/src/components/Shared/AuthDialogHeading/AuthDialogHeading.jsx
+@@ -0,0 +1,10 @@
++import styles from './AuthDialogHeading.module.css'
++
++export default function AuthDialogHeading({ title, subtitle }) {
++  return (
++    <div className={styles.heading}>
++      <h1>{title}</h1>
++      {subtitle && <p>{subtitle}</p>}
++    </div>
++  )
++}
+diff --git a/frontend/src/components/Shared/AuthDialogHeading/AuthDialogHeading.module.css b/frontend/src/components/Shared/AuthDialogHeading/AuthDialogHeading.module.css
+index e69de29..77d027e 100644
+--- a/frontend/src/components/Shared/AuthDialogHeading/AuthDialogHeading.module.css
++++ b/frontend/src/components/Shared/AuthDialogHeading/AuthDialogHeading.module.css
+@@ -0,0 +1,15 @@
++.heading h1 {
++  font-size: 34px;
++}
++
++.heading p {
++  padding-top: 10px;
++  font-size: 13px;
++  color: var(--muted);
++}
++
++@media (max-width: 600px) {
++  .heading h1 {
++    font-size: 28px;
++  }
++}
+diff --git a/frontend/src/components/Shared/AuthNotice/AuthNotice.jsx b/frontend/src/components/Shared/AuthNotice/AuthNotice.jsx
+index e69de29..f862a18 100644
+--- a/frontend/src/components/Shared/AuthNotice/AuthNotice.jsx
++++ b/frontend/src/components/Shared/AuthNotice/AuthNotice.jsx
+@@ -0,0 +1,9 @@
++import styles from './AuthNotice.module.css'
++
++export default function AuthNotice({ tone = 'info', children }) {
++  return (
++    <p className={`${styles.notice} ${styles[tone]}`} role={tone === 'error' ? 'alert' : 'status'}>
++      {children}
++    </p>
++  )
++}
+diff --git a/frontend/src/components/Shared/AuthNotice/AuthNotice.module.css b/frontend/src/components/Shared/AuthNotice/AuthNotice.module.css
+index e69de29..b5d96b1 100644
+--- a/frontend/src/components/Shared/AuthNotice/AuthNotice.module.css
++++ b/frontend/src/components/Shared/AuthNotice/AuthNotice.module.css
+@@ -0,0 +1,15 @@
++.notice {
++  padding: 11px 13px;
++  border-radius: 6px;
++  font-size: 12px;
++}
++
++.info {
++  background: var(--sage);
++  color: var(--green-dark);
++}
++
++.error {
++  background: #f7ecdc;
++  color: #8a3a22;
++}
+diff --git a/frontend/src/components/Shared/PasswordField/PasswordField.jsx b/frontend/src/components/Shared/PasswordField/PasswordField.jsx
+index e69de29..62fa354 100644
+--- a/frontend/src/components/Shared/PasswordField/PasswordField.jsx
++++ b/frontend/src/components/Shared/PasswordField/PasswordField.jsx
+@@ -0,0 +1,15 @@
++import { useState } from 'react'
++import PasswordVisibility from '../PasswordVisibility/PasswordVisibility'
++import TextInput from '../TextInput/TextInput'
++
++export default function PasswordField(props) {
++  const [isVisible, setVisible] = useState(false)
++
++  return (
++    <TextInput
++      {...props}
++      type={isVisible ? 'text' : 'password'}
++      trailing={<PasswordVisibility isVisible={isVisible} onToggle={() => setVisible(!isVisible)} />}
++    />
++  )
++}
+diff --git a/frontend/src/components/Shared/PasswordVisibility/PasswordVisibility.jsx b/frontend/src/components/Shared/PasswordVisibility/PasswordVisibility.jsx
+index e69de29..e28bddf 100644
+--- a/frontend/src/components/Shared/PasswordVisibility/PasswordVisibility.jsx
++++ b/frontend/src/components/Shared/PasswordVisibility/PasswordVisibility.jsx
+@@ -0,0 +1,17 @@
++import Icon from '../Icon/Icon'
++import styles from './PasswordVisibility.module.css'
++
++// Кнопка-око всередині поля пароля
++export default function PasswordVisibility({ isVisible, onToggle }) {
++  return (
++    <button
++      type="button"
++      className={styles.button}
++      aria-label={isVisible ? 'Сховати пароль' : 'Показати пароль'}
++      aria-pressed={isVisible}
++      onClick={onToggle}
++    >
++      <Icon name={isVisible ? 'eye-off' : 'eye'} />
++    </button>
++  )
++}
+diff --git a/frontend/src/components/Shared/PasswordVisibility/PasswordVisibility.module.css b/frontend/src/components/Shared/PasswordVisibility/PasswordVisibility.module.css
+index e69de29..c679448 100644
+--- a/frontend/src/components/Shared/PasswordVisibility/PasswordVisibility.module.css
++++ b/frontend/src/components/Shared/PasswordVisibility/PasswordVisibility.module.css
+@@ -0,0 +1,19 @@
++.button {
++  position: absolute;
++  top: 50%;
++  right: 4px;
++  display: grid;
++  place-items: center;
++  width: 38px;
++  height: 38px;
++  border: 0;
++  border-radius: 6px;
++  background: none;
++  color: var(--muted);
++  cursor: pointer;
++  translate: 0 -50%;
++}
++
++.button:hover {
++  color: var(--ink);
++}
+diff --git a/frontend/src/components/Shared/StatusBadge/StatusBadge.jsx b/frontend/src/components/Shared/StatusBadge/StatusBadge.jsx
+index e69de29..606d590 100644
+--- a/frontend/src/components/Shared/StatusBadge/StatusBadge.jsx
++++ b/frontend/src/components/Shared/StatusBadge/StatusBadge.jsx
+@@ -0,0 +1,6 @@
++import styles from './StatusBadge.module.css'
++
++// tone: warning | progress | success | neutral
++export default function StatusBadge({ tone = 'neutral', children }) {
++  return <span className={`${styles.badge} ${styles[tone]}`}>{children}</span>
++}
+diff --git a/frontend/src/components/Shared/StatusBadge/StatusBadge.module.css b/frontend/src/components/Shared/StatusBadge/StatusBadge.module.css
+index e69de29..c9f6a2a 100644
+--- a/frontend/src/components/Shared/StatusBadge/StatusBadge.module.css
++++ b/frontend/src/components/Shared/StatusBadge/StatusBadge.module.css
+@@ -0,0 +1,28 @@
++.badge {
++  display: inline-block;
++  padding: 4px 9px;
++  border-radius: 5px;
++  white-space: nowrap;
++  font-size: 11px;
++  font-weight: 500;
++}
++
++.warning {
++  background: #f7ecdc;
++  color: #8a5a1c;
++}
++
++.progress {
++  background: #e8eff2;
++  color: #3f6272;
++}
++
++.success {
++  background: var(--sage);
++  color: var(--green-dark);
++}
++
++.neutral {
++  background: #efeee2;
++  color: var(--muted);
++}
+diff --git a/frontend/src/components/Shared/Switch/Switch.jsx b/frontend/src/components/Shared/Switch/Switch.jsx
+new file mode 100644
+index 0000000..d461d04
+--- /dev/null
++++ b/frontend/src/components/Shared/Switch/Switch.jsx
+@@ -0,0 +1,13 @@
++import styles from './Switch.module.css'
++
++export default function Switch({ label, hint, ...props }) {
++  return (
++    <label className={styles.switch}>
++      <span>
++        <strong>{label}</strong>
++        {hint && <small>{hint}</small>}
++      </span>
++      <input type="checkbox" role="switch" {...props} />
++    </label>
++  )
++}
+diff --git a/frontend/src/components/Shared/Switch/Switch.module.css b/frontend/src/components/Shared/Switch/Switch.module.css
+new file mode 100644
+index 0000000..31213e5
+--- /dev/null
++++ b/frontend/src/components/Shared/Switch/Switch.module.css
+@@ -0,0 +1,60 @@
++.switch {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: 16px;
++  cursor: pointer;
++}
++
++.switch span {
++  display: grid;
++  gap: 4px;
++}
++
++.switch strong {
++  font-size: 13px;
++  font-weight: 600;
++}
++
++.switch small {
++  font-size: 12px;
++  color: var(--muted);
++}
++
++.switch input {
++  position: relative;
++  flex: none;
++  width: 34px;
++  height: 20px;
++  margin: 0;
++  appearance: none;
++  border-radius: 10px;
++  background: #c9c9bd;
++  cursor: pointer;
++  transition: background 0.15s;
++}
++
++.switch input::after {
++  content: '';
++  position: absolute;
++  top: 3px;
++  left: 3px;
++  width: 14px;
++  height: 14px;
++  border-radius: 50%;
++  background: #fff;
++  transition: translate 0.15s;
++}
++
++.switch input:checked {
++  background: var(--green);
++}
++
++.switch input:checked::after {
++  translate: 14px 0;
++}
++
++.switch input:disabled {
++  cursor: wait;
++  opacity: 0.6;
++}
+diff --git a/frontend/src/components/Shared/TextInput/TextInput.jsx b/frontend/src/components/Shared/TextInput/TextInput.jsx
+index e69de29..114180f 100644
+--- a/frontend/src/components/Shared/TextInput/TextInput.jsx
++++ b/frontend/src/components/Shared/TextInput/TextInput.jsx
+@@ -0,0 +1,29 @@
++import { useField } from 'formik'
++import styles from './TextInput.module.css'
++
++// Підпис + поле + помилка для форм персоналу (Formik за name). trailing — кнопка всередині поля
++export default function TextInput({ label, as: Control = 'input', trailing, children, className = '', ...props }) {
++  const [field, meta] = useField(props.name)
++  const error = meta.touched && meta.error
++  const id = `field-${props.name}`
++
++  return (
++    <div className={`${styles.field} ${className}`}>
++      <label htmlFor={id}>{label}</label>
++      <div className={styles.wrap}>
++        <Control
++          id={id}
++          className={trailing ? styles.withTrailing : undefined}
++          aria-invalid={error ? true : undefined}
++          aria-describedby={error ? `${id}-error` : undefined}
++          {...field}
++          {...props}
++        >
++          {children}
++        </Control>
++        {trailing}
++      </div>
++      {error && <p id={`${id}-error`} className={styles.error}>{error}</p>}
++    </div>
++  )
++}
+diff --git a/frontend/src/components/Shared/TextInput/TextInput.module.css b/frontend/src/components/Shared/TextInput/TextInput.module.css
+index e69de29..b3c38e9 100644
+--- a/frontend/src/components/Shared/TextInput/TextInput.module.css
++++ b/frontend/src/components/Shared/TextInput/TextInput.module.css
+@@ -0,0 +1,64 @@
++.field {
++  display: flex;
++  flex-direction: column;
++  gap: 8px;
++  min-width: 0;
++}
++
++.field label {
++  font-size: 12px;
++  font-weight: 600;
++  color: var(--ink);
++}
++
++.wrap {
++  position: relative;
++}
++
++.wrap input,
++.wrap select,
++.wrap textarea {
++  display: block;
++  width: 100%;
++  min-height: 44px;
++  padding: 0 12px;
++  border: 1px solid var(--line);
++  border-radius: 6px;
++  background: var(--paper);
++  font: inherit;
++  font-size: 13px;
++  color: var(--ink);
++}
++
++.wrap select {
++  appearance: none;
++  padding-right: 34px;
++  background: var(--paper)
++    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%234c5b35' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E")
++    no-repeat right 13px center;
++}
++
++.wrap textarea {
++  min-height: 76px;
++  padding-block: 12px;
++  resize: vertical;
++}
++
++.wrap input:hover,
++.wrap select:hover,
++.wrap textarea:hover {
++  border-color: var(--green);
++}
++
++.wrap .withTrailing {
++  padding-right: 46px;
++}
++
++.wrap [aria-invalid='true'] {
++  border-color: #a3432f;
++}
++
++.error {
++  font-size: 12px;
++  color: #a3432f;
++}
+diff --git a/frontend/src/features/auth/RequireAuth.jsx b/frontend/src/features/auth/RequireAuth.jsx
+index a341c50..1a06613 100644
+--- a/frontend/src/features/auth/RequireAuth.jsx
++++ b/frontend/src/features/auth/RequireAuth.jsx
+@@ -1,10 +1,12 @@
+ import { useSelector } from 'react-redux'
+-import { Navigate, Outlet, useLocation } from 'react-router-dom'
++import { Navigate, Outlet, useLocation, useOutletContext } from 'react-router-dom'
+ import { useGetMeQuery } from './authApi'
+ 
+ // Це лише зручність інтерфейсу. Справжній захист: require_roles на бекенді.
+ export default function RequireAuth({ roles }) {
+   const location = useLocation()
++  // Передаємо далі контекст батьківського лейауту, інакше вкладені сторінки його не отримають
++  const context = useOutletContext()
+   const token = useSelector((state) => state.auth.accessToken)
+   const { data: user, isError, refetch } = useGetMeQuery(undefined, { skip: !token })
+ 
+@@ -25,5 +27,5 @@ export default function RequireAuth({ roles }) {
+   if (roles && user.role !== 'admin' && !roles.includes(user.role)) {
+     return <p>Недостатньо прав.</p>
+   }
+-  return <Outlet />
++  return <Outlet context={context} />
+ }
+diff --git a/frontend/src/features/dishes/dishesApi.js b/frontend/src/features/dishes/dishesApi.js
+new file mode 100644
+index 0000000..75a1424
+--- /dev/null
++++ b/frontend/src/features/dishes/dishesApi.js
+@@ -0,0 +1,60 @@
++import { baseApi } from '../../api/baseApi'
++
++const invalidatesTags = ['Dish', 'Menu']
++
++export const dishesApi = baseApi.injectEndpoints({
++  endpoints: (build) => ({
++    // Страви, довідники та вимкнені заклади бачить лише адмін
++    getDishes: build.query({
++      query: () => ({ url: '/dishes', params: { limit: 500 } }),
++      providesTags: ['Dish'],
++    }),
++    getCategories: build.query({ query: () => '/categories' }),
++    getAllergens: build.query({ query: () => '/allergens' }),
++    getAdminLocations: build.query({
++      query: () => '/admin/locations',
++      providesTags: ['Location'],
++    }),
++    createDish: build.mutation({
++      query: (body) => ({ url: '/dishes', method: 'POST', body }),
++      invalidatesTags,
++    }),
++    updateDish: build.mutation({
++      query: ({ id, ...body }) => ({ url: `/dishes/${id}`, method: 'PATCH', body }),
++      invalidatesTags,
++    }),
++    setDishLocation: build.mutation({
++      query: ({ id, locationId, ...body }) => ({ url: `/dishes/${id}/locations/${locationId}`, method: 'PUT', body }),
++      invalidatesTags,
++    }),
++    uploadDishImage: build.mutation({
++      query: ({ id, file }) => {
++        const body = new FormData()
++        body.append('file', file)
++        return { url: `/dishes/${id}/image`, method: 'POST', body }
++      },
++      invalidatesTags,
++    }),
++    // Стоп-лист: доступний офіціанту у своєму закладі
++    setAvailability: build.mutation({
++      query: ({ locationId, dishId, isAvailable }) => ({
++        url: `/locations/${locationId}/menu/${dishId}/availability`,
++        method: 'PATCH',
++        body: { is_available: isAvailable },
++      }),
++      invalidatesTags,
++    }),
++  }),
++})
++
++export const {
++  useGetDishesQuery,
++  useGetCategoriesQuery,
++  useGetAllergensQuery,
++  useGetAdminLocationsQuery,
++  useCreateDishMutation,
++  useUpdateDishMutation,
++  useSetDishLocationMutation,
++  useUploadDishImageMutation,
++  useSetAvailabilityMutation,
++} = dishesApi
+diff --git a/frontend/src/features/orders/dates.js b/frontend/src/features/orders/dates.js
+new file mode 100644
+index 0000000..e02991b
+--- /dev/null
++++ b/frontend/src/features/orders/dates.js
+@@ -0,0 +1,17 @@
++const pad = (n) => String(n).padStart(2, '0')
++
++// Дата для <input type="date"> за місцевим часом
++export const toDateInput = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
++
++// Межі доби "YYYY-MM-DD" у форматі, який чекає бекенд (з часовим поясом)
++export function dayRange(value) {
++  const [year, month, day] = value.split('-').map(Number)
++  return {
++    from: new Date(year, month - 1, day).toISOString(),
++    to: new Date(year, month - 1, day + 1).toISOString(),
++  }
++}
++
++export const formatTime = (iso) => new Date(iso).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' })
++export const formatDate = (iso) => new Date(iso).toLocaleDateString('uk-UA')
++export const formatDayTitle = (date) => date.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' })
+diff --git a/frontend/src/features/orders/labels.js b/frontend/src/features/orders/labels.js
+new file mode 100644
+index 0000000..e09be8e
+--- /dev/null
++++ b/frontend/src/features/orders/labels.js
+@@ -0,0 +1,21 @@
++export const ORDER_STATUS = {
++  new: { label: 'Нове', tone: 'warning', tab: 'Нові', action: null },
++  confirmed: { label: 'Підтверджено', tone: 'warning', tab: 'Підтверджені', action: 'Підтвердити' },
++  preparing: { label: 'У роботі', tone: 'progress', tab: 'Готуються', action: 'Взяти в роботу' },
++  ready: { label: 'Готово', tone: 'success', tab: 'Готові', action: 'Позначити готовим' },
++  out_for_delivery: { label: 'У дорозі', tone: 'progress', tab: 'У дорозі', action: 'Передати кур’єру' },
++  completed: { label: 'Завершено', tone: 'neutral', tab: 'Завершені', action: 'Завершити' },
++  cancelled: { label: 'Скасовано', tone: 'neutral', tab: 'Скасовані', action: 'Скасувати' },
++}
++
++export const PAYMENT_STATUS = {
++  unpaid: 'Не оплачено',
++  pending: 'Не оплачено',
++  paid: 'Оплачено',
++  failed: 'Не відбулась',
++  refunded: 'Повернено',
++}
++
++export const PAYMENT_PROVIDER = { cash: 'готівка', terminal: 'термінал' }
++export const FULFILLMENT = { pickup: 'Самовивіз', delivery: 'Доставка' }
++export const ORDER_SOURCE = { waiter: 'Оформлено офіціантом', website: 'Замовлення з сайту', ai_chat: 'З AI-чату' }
+diff --git a/frontend/src/features/orders/ordersApi.js b/frontend/src/features/orders/ordersApi.js
+new file mode 100644
+index 0000000..d37ee83
+--- /dev/null
++++ b/frontend/src/features/orders/ordersApi.js
+@@ -0,0 +1,42 @@
++import { baseApi } from '../../api/baseApi'
++
++// Порожні фільтри не надсилаємо
++const params = (filters) => Object.fromEntries(Object.entries(filters).filter(([, v]) => v))
++
++export const ordersApi = baseApi.injectEndpoints({
++  endpoints: (build) => ({
++    getOrders: build.query({
++      query: ({ locationId, status, active, from, to, search }) => ({
++        url: '/orders',
++        params: params({
++          location_id: locationId, status, active, search, created_from: from, created_to: to, limit: 200,
++        }),
++      }),
++      providesTags: ['Order'],
++    }),
++    getOrder: build.query({
++      query: (id) => `/orders/${id}`,
++      providesTags: ['Order'],
++    }),
++    changeOrderStatus: build.mutation({
++      query: ({ id, status, comment }) => ({ url: `/orders/${id}/status`, method: 'POST', body: { status, comment } }),
++      invalidatesTags: ['Order'],
++    }),
++    confirmPayment: build.mutation({
++      query: (id) => ({ url: `/orders/${id}/payment/confirm`, method: 'POST' }),
++      invalidatesTags: ['Order'],
++    }),
++    updateOrderNotes: build.mutation({
++      query: ({ id, staffNotes }) => ({ url: `/orders/${id}`, method: 'PATCH', body: { staff_notes: staffNotes } }),
++      invalidatesTags: ['Order'],
++    }),
++  }),
++})
++
++export const {
++  useGetOrdersQuery,
++  useGetOrderQuery,
++  useChangeOrderStatusMutation,
++  useConfirmPaymentMutation,
++  useUpdateOrderNotesMutation,
++} = ordersApi
+diff --git a/frontend/src/hooks/useDebounced.js b/frontend/src/hooks/useDebounced.js
+new file mode 100644
+index 0000000..64c021f
+--- /dev/null
++++ b/frontend/src/hooks/useDebounced.js
+@@ -0,0 +1,13 @@
++import { useEffect, useState } from 'react'
++
++// Значення, що «наздоганяє» оригінал після паузи: щоб не слати запит на кожну літеру
++export function useDebounced(value, delay = 300) {
++  const [debounced, setDebounced] = useState(value)
++
++  useEffect(() => {
++    const timer = setTimeout(() => setDebounced(value), delay)
++    return () => clearTimeout(timer)
++  }, [value, delay])
++
++  return debounced
++}
+diff --git a/frontend/src/hooks/useNow.js b/frontend/src/hooks/useNow.js
+new file mode 100644
+index 0000000..163cb32
+--- /dev/null
++++ b/frontend/src/hooks/useNow.js
+@@ -0,0 +1,13 @@
++import { useEffect, useState } from 'react'
++
++// Поточний час, що оновлюється раз на хвилину
++export function useNow() {
++  const [now, setNow] = useState(() => new Date())
++
++  useEffect(() => {
++    const timer = setInterval(() => setNow(new Date()), 60_000)
++    return () => clearInterval(timer)
++  }, [])
++
++  return now
++}
+diff --git a/frontend/src/layouts/AdminLayout.jsx b/frontend/src/layouts/AdminLayout.jsx
+index 1520df9..eb72904 100644
+--- a/frontend/src/layouts/AdminLayout.jsx
++++ b/frontend/src/layouts/AdminLayout.jsx
+@@ -1,23 +1,46 @@
++import { useState } from 'react'
+ import { useSelector } from 'react-redux'
+-import { NavLink, Outlet } from 'react-router-dom'
++import { Outlet, ScrollRestoration } from 'react-router-dom'
++import AdminSidebar from '../components/Admin/AdminSidebar/AdminSidebar'
++import AdminTopBar from '../components/Admin/AdminTopBar/AdminTopBar'
++import VenueContext from '../components/Admin/VenueContext/VenueContext'
+ import { useGetMeQuery, useLogoutMutation } from '../features/auth/authApi'
++import { useGetLocationsQuery } from '../features/menu/menuApi'
++import { useGetOrdersQuery } from '../features/orders/ordersApi'
++import styles from './AdminLayout.module.css'
+ 
+ export default function AdminLayout() {
++  // RequireAuth пускає сюди лише з уже завантаженим профілем
+   const { data: user } = useGetMeQuery()
+   const refreshToken = useSelector((state) => state.auth.refreshToken)
+   const [logout] = useLogoutMutation()
++  const { data: locations = [] } = useGetLocationsQuery()
++  const [chosenId, setChosenId] = useState(null) // вибір адміна; null = усі заклади
++
++  const isAdmin = user.role === 'admin'
++  const venueId = isAdmin ? chosenId : user.location_id
++  const { data: newOrders = [] } = useGetOrdersQuery(
++    { locationId: venueId, status: 'new' },
++    { pollingInterval: 15000, skipPollingIfUnfocused: true },
++  )
+ 
+   return (
+-    <>
+-      <nav>
+-        <NavLink to="/admin/orders">Замовлення</NavLink>
+-        {user?.role !== 'chef' && <> | <NavLink to="/admin/menu">Наявність страв</NavLink></>}
+-        {user?.role === 'admin' && <> | <NavLink to="/admin/users">Персонал</NavLink></>}
+-        {' '}<button onClick={() => logout(refreshToken)}>Вийти</button>
+-      </nav>
+-      <main>
+-        <Outlet />
+-      </main>
+-    </>
++    <div className={styles.layout}>
++      <AdminSidebar
++        user={user}
++        newOrders={newOrders.length}
++        onLogout={() => logout(refreshToken)}
++        venue={
++          <VenueContext locations={locations} venueId={venueId} canChoose={isAdmin} onChange={setChosenId} />
++        }
++      />
++      <div className={styles.content}>
++        <AdminTopBar />
++        <main className={styles.main}>
++          <Outlet context={{ user, venueId, locations }} />
++        </main>
++      </div>
++      <ScrollRestoration />
++    </div>
+   )
+ }
+diff --git a/frontend/src/layouts/AdminLayout.module.css b/frontend/src/layouts/AdminLayout.module.css
+new file mode 100644
+index 0000000..84dd3f9
+--- /dev/null
++++ b/frontend/src/layouts/AdminLayout.module.css
+@@ -0,0 +1,24 @@
++.layout {
++  display: grid;
++  flex: 1;
++  grid-template-columns: 224px minmax(0, 1fr);
++  align-items: start;
++}
++
++.content {
++  min-width: 0;
++}
++
++.main {
++  padding: 32px 32px 64px;
++}
++
++@media (max-width: 900px) {
++  .layout {
++    display: block;
++  }
++
++  .main {
++    padding: 20px 16px 48px;
++  }
++}
+diff --git a/frontend/src/layouts/AuthLayout.jsx b/frontend/src/layouts/AuthLayout.jsx
+new file mode 100644
+index 0000000..c283397
+--- /dev/null
++++ b/frontend/src/layouts/AuthLayout.jsx
+@@ -0,0 +1,25 @@
++import { Link } from 'react-router-dom'
++import Icon from '../components/Shared/Icon/Icon'
++import { useSelectedLocation } from '../features/location/useSelectedLocation'
++import styles from './AuthLayout.module.css'
++
++// Сторінки входу й зміни пароля: без шапки та кошика гостьового сайту
++export default function AuthLayout({ children }) {
++  const { location } = useSelectedLocation()
++
++  return (
++    <div className={styles.page}>
++      <header className={styles.header}>
++        <div>
++          <p className={styles.logo}>Provans</p>
++          <p className="eyebrow">Керування сайтом</p>
++        </div>
++        <Link to="/" className={styles.back}>
++          <Icon name="arrow-left" size={16} /> Повернутися на сайт
++        </Link>
++      </header>
++      <main className={styles.main}>{children}</main>
++      <footer className={styles.footer}>Provans{location?.city && ` · ${location.city}`}</footer>
++    </div>
++  )
++}
+diff --git a/frontend/src/layouts/AuthLayout.module.css b/frontend/src/layouts/AuthLayout.module.css
+new file mode 100644
+index 0000000..8318771
+--- /dev/null
++++ b/frontend/src/layouts/AuthLayout.module.css
+@@ -0,0 +1,74 @@
++.page {
++  display: flex;
++  flex: 1;
++  flex-direction: column;
++}
++
++.header {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: 16px;
++  padding: 22px 48px 18px;
++  border-bottom: 1px solid var(--line);
++  background: var(--paper);
++}
++
++.logo {
++  font-family: var(--serif);
++  font-size: 34px;
++  line-height: 1.2;
++  color: var(--green-dark);
++}
++
++.back {
++  display: flex;
++  align-items: center;
++  gap: 9px;
++  font-size: 13px;
++  color: var(--green);
++  text-decoration: none;
++}
++
++.back:hover {
++  color: var(--ink);
++  text-decoration: underline;
++}
++
++.main {
++  display: grid;
++  flex: 1;
++  place-items: center;
++  padding: 40px 20px;
++}
++
++.footer {
++  padding: 20px 20px 72px;
++  text-align: center;
++  font-size: 12px;
++  color: var(--muted);
++}
++
++/* Картка форми */
++.main > * {
++  width: min(480px, 100%);
++}
++
++@media (max-width: 600px) {
++  .header {
++    padding: 16px 20px;
++  }
++
++  .logo {
++    font-size: 28px;
++  }
++
++  .main {
++    place-items: start stretch;
++    padding-top: 24px;
++  }
++
++  .footer {
++    padding-bottom: 24px;
++  }
++}
+diff --git a/frontend/src/pages/Auth.module.css b/frontend/src/pages/Auth.module.css
+new file mode 100644
+index 0000000..8d50736
+--- /dev/null
++++ b/frontend/src/pages/Auth.module.css
+@@ -0,0 +1,38 @@
++.card {
++  display: flex;
++  flex-direction: column;
++  gap: 24px;
++  padding: 44px 39px 40px;
++  border: 1px solid var(--line);
++  border-radius: 10px;
++  background: var(--paper);
++}
++
++.forgot {
++  align-self: flex-end;
++  margin-top: -12px;
++  padding: 0;
++  border: 0;
++  background: none;
++  font-size: 12px;
++  color: var(--green);
++  cursor: pointer;
++}
++
++.forgot:hover {
++  color: var(--ink);
++  text-decoration: underline;
++}
++
++.note {
++  padding-top: 18px;
++  border-top: 1px solid var(--line);
++  font-size: 12px;
++  color: var(--muted);
++}
++
++@media (max-width: 600px) {
++  .card {
++    padding: 28px 20px;
++  }
++}
+diff --git a/frontend/src/pages/ChangePasswordPage.jsx b/frontend/src/pages/ChangePasswordPage.jsx
+index ae0a282..7616438 100644
+--- a/frontend/src/pages/ChangePasswordPage.jsx
++++ b/frontend/src/pages/ChangePasswordPage.jsx
+@@ -1,12 +1,19 @@
+-import { ErrorMessage, Field, Form, Formik } from 'formik'
++import { Form, Formik } from 'formik'
+ import { useNavigate } from 'react-router-dom'
++import AuthDialogHeading from '../components/Shared/AuthDialogHeading/AuthDialogHeading'
++import AuthNotice from '../components/Shared/AuthNotice/AuthNotice'
++import PasswordField from '../components/Shared/PasswordField/PasswordField'
+ import { useChangePasswordMutation } from '../features/auth/authApi'
++import AuthLayout from '../layouts/AuthLayout'
++import styles from './Auth.module.css'
+ 
+ // Ті самі вимоги, що й NewPassword на бекенді
+-function validate({ new_password }) {
+-  if (new_password.length < 8) return { new_password: 'Щонайменше 8 символів' }
+-  if (!new_password.trim()) return { new_password: 'Пароль не може складатися лише з пробілів' }
+-  return {}
++function validate({ current_password, new_password }) {
++  const errors = {}
++  if (!current_password) errors.current_password = 'Введіть поточний пароль'
++  if (new_password.length < 8) errors.new_password = 'Щонайменше 8 символів'
++  else if (!new_password.trim()) errors.new_password = 'Пароль не може складатися лише з пробілів'
++  return errors
+ }
+ 
+ export default function ChangePasswordPage() {
+@@ -19,20 +26,18 @@ export default function ChangePasswordPage() {
+   }
+ 
+   return (
+-    <Formik
+-      initialValues={{ current_password: '', new_password: '' }}
+-      validate={validate}
+-      onSubmit={handleSubmit}
+-    >
+-      {({ isSubmitting }) => (
+-        <Form>
+-          <Field name="current_password" type="password" placeholder="Поточний пароль" required />
+-          <Field name="new_password" type="password" placeholder="Новий пароль" />
+-          <ErrorMessage name="new_password" component="p" />
+-          <button type="submit" disabled={isSubmitting}>Змінити пароль</button>
+-          {error && <p>{error.data?.error?.message ?? 'Сервер недоступний'}</p>}
+-        </Form>
+-      )}
+-    </Formik>
++    <AuthLayout>
++      <Formik initialValues={{ current_password: '', new_password: '' }} validate={validate} onSubmit={handleSubmit}>
++        {({ isSubmitting }) => (
++          <Form className={styles.card} noValidate>
++            <AuthDialogHeading title="Новий пароль" subtitle="Замініть тимчасовий пароль, щоб продовжити." />
++            {error && <AuthNotice tone="error">{error.data?.error?.message ?? 'Сервер недоступний'}</AuthNotice>}
++            <PasswordField label="Поточний пароль" name="current_password" autoComplete="current-password" />
++            <PasswordField label="Новий пароль" name="new_password" autoComplete="new-password" />
++            <button type="submit" className="btn btn-primary" disabled={isSubmitting}>Змінити пароль</button>
++          </Form>
++        )}
++      </Formik>
++    </AuthLayout>
+   )
+ }
+diff --git a/frontend/src/pages/LoginPage.jsx b/frontend/src/pages/LoginPage.jsx
+index 5af8479..5204f63 100644
+--- a/frontend/src/pages/LoginPage.jsx
++++ b/frontend/src/pages/LoginPage.jsx
+@@ -1,26 +1,49 @@
+-import { Field, Form, Formik } from 'formik'
++import { Form, Formik } from 'formik'
++import { useState } from 'react'
+ import { useSelector } from 'react-redux'
+ import { Navigate, useLocation } from 'react-router-dom'
++import AuthDialogHeading from '../components/Shared/AuthDialogHeading/AuthDialogHeading'
++import AuthNotice from '../components/Shared/AuthNotice/AuthNotice'
++import PasswordField from '../components/Shared/PasswordField/PasswordField'
++import TextInput from '../components/Shared/TextInput/TextInput'
+ import { useLoginMutation } from '../features/auth/authApi'
++import AuthLayout from '../layouts/AuthLayout'
++import styles from './Auth.module.css'
++
++const validate = ({ login, password }) => ({
++  ...(!login.trim() && { login: 'Введіть логін' }),
++  ...(!password && { password: 'Введіть пароль' }),
++})
+ 
+ export default function LoginPage() {
+   const location = useLocation()
+   const token = useSelector((state) => state.auth.accessToken)
+   const [login, { error }] = useLoginMutation()
++  const [showHelp, setShowHelp] = useState(false)
+ 
+   if (token) return <Navigate to={location.state?.from ?? '/admin'} replace />
+ 
+   return (
+-    // onSubmit повертає проміс, тож Formik сам скидає isSubmitting
+-    <Formik initialValues={{ login: '', password: '' }} onSubmit={(values) => login(values)}>
+-      {({ isSubmitting }) => (
+-        <Form>
+-          <Field name="login" placeholder="Логін" autoComplete="username" required />
+-          <Field name="password" type="password" placeholder="Пароль" autoComplete="current-password" required />
+-          <button type="submit" disabled={isSubmitting}>Увійти</button>
+-          {error && <p>{error.data?.error?.message ?? 'Сервер недоступний'}</p>}
+-        </Form>
+-      )}
+-    </Formik>
++    <AuthLayout>
++      {/* onSubmit повертає проміс, тож Formik сам скидає isSubmitting */}
++      <Formik initialValues={{ login: '', password: '' }} validate={validate} onSubmit={(values) => login(values)}>
++        {({ isSubmitting }) => (
++          <Form className={styles.card} noValidate>
++            <AuthDialogHeading title="Вхід в адмінпанель" subtitle="Лише для працівників Provans." />
++            {error && <AuthNotice tone="error">{error.data?.error?.message ?? 'Сервер недоступний'}</AuthNotice>}
++            <TextInput label="Логін" name="login" placeholder="Введіть логін" autoComplete="username" />
++            <PasswordField label="Пароль" name="password" placeholder="Введіть пароль" autoComplete="current-password" />
++            <button type="button" className={styles.forgot} aria-expanded={showHelp} onClick={() => setShowHelp(!showHelp)}>
++              Забули пароль?
++            </button>
++            {showHelp && (
++              <AuthNotice>Зверніться до адміністратора закладу: він видасть тимчасовий пароль.</AuthNotice>
++            )}
++            <button type="submit" className="btn btn-primary" disabled={isSubmitting}>Увійти</button>
++            <p className={styles.note}>Доступ надає адміністратор закладу.</p>
++          </Form>
++        )}
++      </Formik>
++    </AuthLayout>
+   )
+ }
+diff --git a/frontend/src/pages/admin/AdminHomePage.jsx b/frontend/src/pages/admin/AdminHomePage.jsx
+new file mode 100644
+index 0000000..d0b3ca0
+--- /dev/null
++++ b/frontend/src/pages/admin/AdminHomePage.jsx
+@@ -0,0 +1,8 @@
++import { Navigate, useOutletContext } from 'react-router-dom'
++import OverviewPage from './OverviewPage'
++
++// Кухарю огляд не потрібен: одразу показуємо чергу замовлень
++export default function AdminHomePage() {
++  const { user } = useOutletContext()
++  return user.role === 'chef' ? <Navigate to="orders" replace /> : <OverviewPage />
++}
+diff --git a/frontend/src/pages/admin/MenuEditor.jsx b/frontend/src/pages/admin/MenuEditor.jsx
+new file mode 100644
+index 0000000..8425f50
+--- /dev/null
++++ b/frontend/src/pages/admin/MenuEditor.jsx
+@@ -0,0 +1,159 @@
++import { useEffect, useRef, useState } from 'react'
++import { Link, useSearchParams } from 'react-router-dom'
++import AdminMenuRow, { MenuTableHead } from '../../components/Admin/AdminMenuRow/AdminMenuRow'
++import AdminSearch from '../../components/Admin/AdminSearch/AdminSearch'
++import DishEditor from '../../components/Admin/DishEditor/DishEditor'
++import Icon from '../../components/Shared/Icon/Icon'
++import {
++  useGetAdminLocationsQuery,
++  useGetAllergensQuery,
++  useGetCategoriesQuery,
++  useGetDishesQuery,
++} from '../../features/dishes/dishesApi'
++import { plural } from '../../utils/format'
++import shared from './admin.module.css'
++import styles from './MenuEditor.module.css'
++
++export default function MenuEditor({ venueId }) {
++  const [params, setParams] = useSearchParams()
++  const selected = params.get('dish') // id, "new" або null
++  const [search, setSearch] = useState('')
++  const [categoryId, setCategoryId] = useState(null)
++  const [chosenCity, setChosenCity] = useState(null)
++  const [warning, setWarning] = useState(null)
++  const panel = useRef(null)
++
++  const dishesQuery = useGetDishesQuery()
++  const { data: categories } = useGetCategoriesQuery()
++  const { data: allergens } = useGetAllergensQuery()
++  const { data: locations } = useGetAdminLocationsQuery()
++  const dishes = dishesQuery.data
++  const ready = dishes && categories && allergens && locations
++
++  // Заклад, обраний зліва, важливіший за фільтр на сторінці
++  const cityId = venueId ?? chosenCity
++  const linkIn = (dish, id) => dish.locations.find((l) => l.location_id === id)
++  const term = search.trim().toLocaleLowerCase('uk')
++  const matching = (dishes ?? []).filter(
++    (d) =>
++      (!cityId || linkIn(d, cityId)) &&
++      (!term || `${d.name} ${d.description ?? ''}`.toLocaleLowerCase('uk').includes(term)),
++  )
++  const shown = categoryId ? matching.filter((d) => d.category_id === categoryId) : matching
++
++  const open = (id) => {
++    setParams(id ? { dish: id } : {}, { replace: true, preventScrollReset: true })
++  }
++
++  // Першу страву відкриваємо один раз: фільтри потім не підміняють форму
++  const firstId = ready ? shown[0]?.id : undefined
++  useEffect(() => {
++    if (!selected && firstId) setParams({ dish: firstId }, { replace: true, preventScrollReset: true })
++  }, [selected, firstId, setParams])
++
++  const scrollToEditor = () => {
++    setWarning(null)
++    if (window.matchMedia('(max-width: 1200px)').matches) {
++      setTimeout(() => panel.current?.scrollIntoView({ behavior: 'smooth' }), 50)
++    }
++  }
++
++  const dish = dishes?.find((d) => String(d.id) === selected)
++
++  return (
++    <>
++      <div className={shared.head}>
++        <div>
++          <h1>Меню</h1>
++          <p>{dishes ? `${plural(dishes.length, ['страва', 'страви', 'страв'])} · ` : ''}доступність і міста публікації</p>
++        </div>
++        <Link to="?dish=new" preventScrollReset onClick={scrollToEditor} className={`btn btn-primary ${shared.button}`}>
++          <Icon name="plus" size={16} /> Додати страву
++        </Link>
++      </div>
++
++      <div className={styles.layout}>
++        <section className={styles.list}>
++          <AdminSearch label="Пошук за назвою або інгредієнтом" value={search} onChange={(e) => setSearch(e.target.value)} />
++
++          <div className={shared.chips}>
++            <button type="button" className={shared.chip} aria-pressed={!categoryId} onClick={() => setCategoryId(null)}>
++              Усі · {matching.length}
++            </button>
++            {categories?.map((c) => (
++              <button key={c.id} type="button" className={shared.chip} aria-pressed={categoryId === c.id} onClick={() => setCategoryId(c.id)}>
++                {c.name} · {matching.filter((d) => d.category_id === c.id).length}
++              </button>
++            ))}
++          </div>
++
++          <label className={styles.cityBar}>
++            Міста:
++            <select value={cityId ?? ''} disabled={Boolean(venueId)} onChange={(e) => setChosenCity(Number(e.target.value) || null)}>
++              <option value="">усі</option>
++              {locations?.map((l) => <option key={l.id} value={l.id}>{l.city}</option>)}
++            </select>
++          </label>
++
++          <h2 className={styles.subtitle}>Страви на сайті</h2>
++
++          {dishesQuery.isError && (
++            <p className={shared.status}>
++              Не вдалося завантажити страви. <button type="button" onClick={dishesQuery.refetch}>Повторити</button>
++            </p>
++          )}
++          {!ready && !dishesQuery.isError && <p className={shared.status}>Завантаження…</p>}
++          {ready && (
++            <div className={styles.table}>
++              <MenuTableHead />
++              <ul>
++                {shown.map((d) => {
++                  const link = cityId ? linkIn(d, cityId) : null
++                  return (
++                    <AdminMenuRow
++                      key={d.id}
++                      dish={d}
++                      category={categories.find((c) => c.id === d.category_id)?.name}
++                      cities={locations.filter((l) => linkIn(d, l.id)?.is_available).map((l) => l.city)}
++                      price={link?.price_override ?? d.price}
++                      isAvailable={d.is_available && (link ? link.is_available : d.locations.some((l) => l.is_available))}
++                      to={`?dish=${d.id}`}
++                      isSelected={String(d.id) === selected}
++                      onClick={scrollToEditor}
++                    />
++                  )
++                })}
++              </ul>
++              {shown.length === 0 && <p className={styles.empty}>Страв за цими умовами немає.</p>}
++            </div>
++          )}
++
++          <p className={shared.info}>
++            <Icon name="info" size={16} />
++            Меню на сайті враховує обране місто. Знята з продажу страва лишається в меню з позначкою «Немає».
++          </p>
++        </section>
++
++        <div ref={panel} className={styles.panel}>
++          {warning && <p className={styles.warning} role="alert">{warning}</p>}
++          {ready && (selected === 'new' || dish) && (
++            <DishEditor
++              key={selected}
++              dish={dish ?? null}
++              categories={categories}
++              locations={locations}
++              allergens={allergens}
++              onCreated={(id, message) => {
++                setWarning(message)
++                setSearch('')
++                setCategoryId(null)
++                open(id)
++              }}
++              onClose={() => open(null)}
++            />
++          )}
++        </div>
++      </div>
++    </>
++  )
++}
+diff --git a/frontend/src/pages/admin/MenuEditor.module.css b/frontend/src/pages/admin/MenuEditor.module.css
+new file mode 100644
+index 0000000..fef7149
+--- /dev/null
++++ b/frontend/src/pages/admin/MenuEditor.module.css
+@@ -0,0 +1,92 @@
++.layout {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) 420px;
++  align-items: start;
++  gap: 24px;
++}
++
++.list {
++  display: flex;
++  flex-direction: column;
++  gap: 18px;
++  container-type: inline-size;
++}
++
++.cityBar {
++  display: flex;
++  align-items: center;
++  gap: 4px;
++  padding: 12px 13px;
++  border-radius: 4px;
++  background: var(--sand);
++  font-size: 13px;
++  color: var(--green-dark);
++}
++
++.cityBar select {
++  border: 0;
++  background: none;
++  font: inherit;
++  color: inherit;
++  cursor: pointer;
++}
++
++.cityBar select:disabled {
++  cursor: default;
++  opacity: 1;
++}
++
++.subtitle {
++  font-family: var(--sans);
++  font-size: 15px;
++  font-weight: 600;
++}
++
++.table {
++  margin-top: -4px;
++  overflow: hidden;
++  border: 1px solid var(--line);
++  border-radius: 8px;
++}
++
++.table ul {
++  margin: 0;
++  padding: 0;
++  list-style: none;
++}
++
++.table li:last-child a {
++  border-bottom: 0;
++}
++
++.empty {
++  padding: 24px 13px;
++  font-size: 13px;
++  color: var(--muted);
++}
++
++.panel {
++  display: grid;
++  gap: 12px;
++}
++
++.warning {
++  padding: 12px 14px;
++  border-radius: 6px;
++  background: #f7ecdc;
++  font-size: 12px;
++}
++
++@media (max-width: 1280px) {
++  .layout {
++    grid-template-columns: minmax(0, 1fr) 360px;
++    gap: 16px;
++  }
++}
++
++@media (max-width: 1200px) {
++  .layout {
++    grid-template-columns: minmax(0, 1fr);
++    gap: 20px;
++  }
++}
+diff --git a/frontend/src/pages/admin/MenuPage.jsx b/frontend/src/pages/admin/MenuPage.jsx
+new file mode 100644
+index 0000000..150fea5
+--- /dev/null
++++ b/frontend/src/pages/admin/MenuPage.jsx
+@@ -0,0 +1,9 @@
++import { useOutletContext } from 'react-router-dom'
++import MenuEditor from './MenuEditor'
++import StopList from './StopList'
++
++// Адмін керує стравами, офіціант лише позначає, що є у його закладі
++export default function AdminMenuPage() {
++  const { user, venueId } = useOutletContext()
++  return user.role === 'admin' ? <MenuEditor venueId={venueId} /> : <StopList venueId={venueId} />
++}
+diff --git a/frontend/src/pages/admin/OrdersPage.jsx b/frontend/src/pages/admin/OrdersPage.jsx
+new file mode 100644
+index 0000000..2352404
+--- /dev/null
++++ b/frontend/src/pages/admin/OrdersPage.jsx
+@@ -0,0 +1,179 @@
++import { useEffect, useRef, useState } from 'react'
++import { useOutletContext, useSearchParams } from 'react-router-dom'
++import AdminOrderRow, { OrderTableHead } from '../../components/Admin/AdminOrderRow/AdminOrderRow'
++import AdminSearch from '../../components/Admin/AdminSearch/AdminSearch'
++import OrderDetails from '../../components/Admin/OrderDetails/OrderDetails'
++import Icon from '../../components/Shared/Icon/Icon'
++import { dayRange, toDateInput } from '../../features/orders/dates'
++import { ORDER_STATUS } from '../../features/orders/labels'
++import { useGetOrdersQuery } from '../../features/orders/ordersApi'
++import { useDebounced } from '../../hooks/useDebounced'
++import { useNow } from '../../hooks/useNow'
++import shared from './admin.module.css'
++import styles from './OrdersPage.module.css'
++
++// Ці вкладки видно завжди, решту — лише коли там щось є
++const ALWAYS_SHOWN = ['new', 'preparing', 'ready', 'completed']
++
++export default function OrdersPage() {
++  const { user, venueId, locations } = useOutletContext()
++  // Фільтри живуть в адресі: на них можна послатися й повернутися кнопкою «Назад»
++  const [params, setParams] = useSearchParams()
++  const search = params.get('search') ?? ''
++  const status = params.get('status') ?? 'all'
++  const now = useNow()
++  const date = params.get('date') ?? toDateInput(now)
++  const selectedId = Number(params.get('order')) || null
++  const [payment, setPayment] = useState('all')
++  const [fulfillment, setFulfillment] = useState('all')
++  const details = useRef(null)
++
++  const link = (changes) => {
++    const next = new URLSearchParams(params)
++    Object.entries(changes).forEach(([key, value]) => (value ? next.set(key, value) : next.delete(key)))
++    return `?${next}`
++  }
++  // flushSync: інакше поле пошуку оновлюється із запізненням і може губити літери
++  const update = (changes) =>
++    setParams(new URLSearchParams(link(changes)), { replace: true, preventScrollReset: true, flushSync: true })
++
++  // Пошук іде по всіх датах; date=all показує всі незавершені та завершені без обмеження дати
++  const term = useDebounced(search.trim())
++  const range = term || date === 'all' ? {} : dayRange(date)
++  const { currentData: orders, isError, refetch } = useGetOrdersQuery(
++    { locationId: venueId, search: term, ...range },
++    { pollingInterval: 15000, skipPollingIfUnfocused: true },
++  )
++
++  const byFilters = (orders ?? []).filter(
++    (o) =>
++      (payment === 'all' || (payment === 'paid' ? o.payment_status === 'paid' : ['unpaid', 'pending'].includes(o.payment_status))) &&
++      (fulfillment === 'all' || o.fulfillment_type === fulfillment),
++  )
++  const count = (key) => byFilters.filter((o) => o.status === key).length
++  const tabs = Object.keys(ORDER_STATUS).filter((key) => ALWAYS_SHOWN.includes(key) || count(key) > 0 || key === status)
++  const shown = status === 'all' ? byFilters : byFilters.filter((o) => o.status === status)
++
++  // Відкриваємо перше замовлення один раз. Далі вибір змінює лише людина: інакше нове
++  // замовлення підмінило б картку просто перед натисканням кнопки
++  // Поки пошук ще «наздоганяє» поле, список старий: з нього не вибираємо
++  const firstId = term === search.trim() ? shown[0]?.id : undefined
++  useEffect(() => {
++    if (!selectedId && firstId) {
++      setParams((p) => {
++        p.set('order', firstId)
++        return p
++      }, { replace: true, preventScrollReset: true })
++    }
++  }, [selectedId, firstId, setParams])
++
++  // На вузькому екрані картка під списком
++  const scrollToDetails = () => {
++    if (window.matchMedia('(max-width: 1200px)').matches) {
++      setTimeout(() => details.current?.scrollIntoView({ behavior: 'smooth' }), 50)
++    }
++  }
++
++  return (
++    <>
++      <div className={shared.head}>
++        <div>
++          <h1>Замовлення</h1>
++          <p>Переглядайте замовлення, змінюйте їхній статус і фіксуйте оплату при отриманні.</p>
++        </div>
++        <div className={shared.actions}>
++          <label className={styles.date}>
++            <Icon name="calendar" size={16} />
++            <input
++              type="date"
++              aria-label="Дата замовлень"
++              value={date === 'all' ? '' : date}
++              onChange={(e) => update({ date: e.target.value || 'all', order: null })}
++            />
++            {date === 'all' && <span>усі дати</span>}
++          </label>
++          {user.role !== 'chef' && (
++            <button type="button" className={`btn btn-primary ${shared.button}`} disabled title="Форму буде додано пізніше">
++              Нове замовлення
++            </button>
++          )}
++        </div>
++      </div>
++
++      <div className={shared.chips}>
++        {['all', ...tabs].map((key) => (
++          <button
++            key={key}
++            type="button"
++            className={shared.chip}
++            aria-pressed={status === key}
++            onClick={() => update({ status: key === 'all' ? null : key })}
++          >
++            {key === 'all' ? `Усі · ${byFilters.length}` : `${ORDER_STATUS[key].tab} · ${count(key)}`}
++          </button>
++        ))}
++      </div>
++
++      <div className={styles.layout}>
++        <section className={styles.list}>
++          <AdminSearch
++            label="Номер, ім’я або телефон гостя"
++            value={search}
++            maxLength={50}
++            onChange={(e) => update({ search: e.target.value, order: null })}
++          />
++          <div className={styles.filters}>
++            <select aria-label="Статус оплати" value={payment} onChange={(e) => setPayment(e.target.value)}>
++              <option value="all">Усі статуси оплати</option>
++              <option value="paid">Оплачені</option>
++              <option value="unpaid">Не оплачені</option>
++            </select>
++            <select aria-label="Спосіб отримання" value={fulfillment} onChange={(e) => setFulfillment(e.target.value)}>
++              <option value="all">Усі способи отримання</option>
++              <option value="pickup">Самовивіз</option>
++              <option value="delivery">Доставка</option>
++            </select>
++          </div>
++
++          {isError && (
++            <p className={shared.status}>
++              Не вдалося завантажити замовлення. <button type="button" onClick={refetch}>Повторити</button>
++            </p>
++          )}
++          {!orders && !isError && <p className={shared.status}>Завантаження…</p>}
++          {orders && (
++            <>
++              <OrderTableHead />
++              <ul className={styles.rows}>
++                {shown.map((order) => (
++                  <AdminOrderRow
++                    key={order.id}
++                    order={order}
++                    to={link({ order: order.id })}
++                    isSelected={order.id === selectedId}
++                    onClick={scrollToDetails}
++                  />
++                ))}
++              </ul>
++              <p className={styles.count}>
++                {shown.length > 0 ? `Показано замовлень: ${shown.length}` : 'Замовлень за цими умовами немає.'}
++                {orders.length === 200 && ' · це ліміт списку, уточніть пошук або дату'}
++              </p>
++            </>
++          )}
++
++          <p className={shared.info}>
++            <Icon name="info" size={16} />
++            Пошук працює за номером, іменем або телефоном по всіх датах. Список оновлюється автоматично.
++          </p>
++        </section>
++
++        <div ref={details}>
++          {selectedId && (
++            <OrderDetails key={selectedId} orderId={selectedId} role={user.role} locations={locations} />
++          )}
++        </div>
++      </div>
++    </>
++  )
++}
+diff --git a/frontend/src/pages/admin/OrdersPage.module.css b/frontend/src/pages/admin/OrdersPage.module.css
+new file mode 100644
+index 0000000..fd7f833
+--- /dev/null
++++ b/frontend/src/pages/admin/OrdersPage.module.css
+@@ -0,0 +1,90 @@
++.date {
++  display: flex;
++  align-items: center;
++  gap: 8px;
++  min-height: 40px;
++  padding: 0 12px;
++  border: 1px solid var(--line);
++  border-radius: 6px;
++  background: var(--paper);
++  font-size: 13px;
++}
++
++.date:hover {
++  border-color: var(--green);
++}
++
++.date input {
++  border: 0;
++  background: none;
++  font: inherit;
++  font-weight: 500;
++  color: var(--ink);
++}
++
++.date span {
++  color: var(--muted);
++}
++
++.layout {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) 464px;
++  align-items: start;
++  gap: 24px;
++  padding-top: 24px;
++}
++
++.list {
++  display: flex;
++  flex-direction: column;
++  gap: 12px;
++  container-type: inline-size;
++}
++
++.filters {
++  display: flex;
++  flex-wrap: wrap;
++  justify-content: space-between;
++  gap: 8px;
++}
++
++.filters select {
++  border: 0;
++  background: none;
++  font: inherit;
++  font-size: 12px;
++  color: var(--green-dark);
++  cursor: pointer;
++}
++
++.rows {
++  margin: -12px 0 0;
++  padding: 0;
++  list-style: none;
++}
++
++/* На вузькому екрані шапка таблиці прихована, тож підтягувати список нема до чого */
++@container (max-width: 560px) {
++  .rows {
++    margin-top: 0;
++  }
++}
++
++.count {
++  font-size: 11px;
++  color: var(--muted);
++}
++
++@media (max-width: 1280px) {
++  .layout {
++    grid-template-columns: minmax(0, 1fr) 380px;
++    gap: 16px;
++  }
++}
++
++@media (max-width: 1200px) {
++  .layout {
++    grid-template-columns: minmax(0, 1fr);
++    gap: 20px;
++  }
++}
+diff --git a/frontend/src/pages/admin/OverviewPage.jsx b/frontend/src/pages/admin/OverviewPage.jsx
+new file mode 100644
+index 0000000..d8efead
+--- /dev/null
++++ b/frontend/src/pages/admin/OverviewPage.jsx
+@@ -0,0 +1,138 @@
++import { Link, useOutletContext } from 'react-router-dom'
++import AdminOrderRow, { OrderTableHead } from '../../components/Admin/AdminOrderRow/AdminOrderRow'
++import Icon from '../../components/Shared/Icon/Icon'
++import StatusBadge from '../../components/Shared/StatusBadge/StatusBadge'
++import { useGetMenuQuery } from '../../features/menu/menuApi'
++import { dayRange, formatDayTitle, formatTime, toDateInput } from '../../features/orders/dates'
++import { FULFILLMENT } from '../../features/orders/labels'
++import { useGetOrdersQuery } from '../../features/orders/ordersApi'
++import { useGetPromotionsQuery } from '../../features/promotions/promotionsApi'
++import { useNow } from '../../hooks/useNow'
++import { formatHours, formatPrice } from '../../utils/format'
++import shared from './admin.module.css'
++import styles from './OverviewPage.module.css'
++
++const POLL = { pollingInterval: 15000, skipPollingIfUnfocused: true }
++
++export default function OverviewPage() {
++  const { venueId: chosenId, locations } = useOutletContext()
++  // Коли заклад лише один, «усі» і є цей заклад: одразу показуємо його стоп-лист і години
++  const venueId = chosenId ?? (locations.length === 1 ? locations[0].id : null)
++  const now = useNow()
++  const venue = locations.find((l) => l.id === venueId)
++
++  // Незавершені беремо за всі дати, щоб учорашнє забуте замовлення не зникло з лічильників
++  const { data: active = [] } = useGetOrdersQuery({ locationId: venueId, active: true }, POLL)
++  const { data: today = [] } = useGetOrdersQuery({ locationId: venueId, ...dayRange(toDateInput(now)) }, POLL)
++  const { currentData: menu } = useGetMenuQuery(venueId, { skip: !venueId })
++  const { currentData: promotions = [] } = useGetPromotionsQuery(venueId, { skip: !venueId })
++
++  const byStatus = (status) => active.filter((o) => o.status === status)
++  const fresh = byStatus('new')
++  const cooking = byStatus('preparing')
++  const ready = byStatus('ready')
++  const oldest = fresh.at(-1) // список від найновіших
++  const done = today.filter((o) => o.status === 'completed').length
++  const sum = today.filter((o) => o.status !== 'cancelled').reduce((total, o) => total + o.total_price, 0)
++
++  const soldOut = menu?.categories.flatMap((c) => c.dishes).filter((d) => !d.is_available) ?? []
++  const brokenPromos = promotions.filter((p) => p.has_unavailable_items)
++  const numbers = (list) => list.slice(0, 2).map((o) => o.order_number).join(' та ')
++
++  const cards = [
++    { title: 'Нові замовлення', icon: 'inbox', value: fresh.length, text: 'Очікують підтвердження', link: 'Переглянути нові', to: '?status=new&date=all' },
++    { title: 'На кухні', icon: 'pot', value: cooking.length, text: numbers(cooking) || 'Кухня вільна', link: 'Відкрити чергу', to: '?status=preparing&date=all' },
++    { title: 'Готові до видачі', icon: 'shopping-bag', value: ready.length, text: ready[0] ? `${ready[0].order_number} · ${FULFILLMENT[ready[0].fulfillment_type].toLowerCase()}` : 'Поки нічого', link: 'Узгодити отримання', to: '?status=ready&date=all' },
++    { title: 'Замовлень сьогодні', icon: 'clipboard', value: today.length, text: `Активних: ${today.filter((o) => !['completed', 'cancelled'].includes(o.status)).length} · завершених: ${done}`, link: 'Усі замовлення', to: '' },
++  ]
++
++  return (
++    <>
++      <div className={shared.head}>
++        <div>
++          <h1>Огляд роботи</h1>
++          <p>{formatDayTitle(now)} · станом на {formatTime(now.toISOString())}</p>
++        </div>
++        <Link to="/admin/orders" className={`btn btn-primary ${shared.button}`}>
++          <Icon name="arrow-right" size={16} /> До замовлень
++        </Link>
++      </div>
++
++      <ul className={styles.cards}>
++        {cards.map((card) => (
++          <li key={card.title}>
++            <p className={styles.cardTitle}>{card.title}<Icon name={card.icon} /></p>
++            <p className={styles.value}>{card.value}</p>
++            <p className={styles.cardText}>{card.text}</p>
++            <Link to={`/admin/orders${card.to}`}>{card.link} →</Link>
++          </li>
++        ))}
++      </ul>
++
++      {oldest && (
++        <Link to={`/admin/orders?date=all&order=${oldest.id}`} className={styles.alert}>
++          <Icon name="warning" size={16} />
++          Потрібна увага: {oldest.order_number} чекає підтвердження з {formatTime(oldest.created_at)}.
++        </Link>
++      )}
++
++      <div className={styles.layout}>
++        <section className={styles.recent}>
++          <div className={styles.recentHead}>
++            <h2>Останні замовлення</h2>
++            <StatusBadge>Сьогодні · {today.length}</StatusBadge>
++          </div>
++          <OrderTableHead />
++          <ul>
++            {today.slice(0, 6).map((order) => (
++              <AdminOrderRow key={order.id} order={order} to={`/admin/orders?order=${order.id}`} />
++            ))}
++          </ul>
++          <p className={styles.sum}>
++            <span>{today.length === 0 ? 'Сьогодні замовлень ще немає.' : `Показано: ${Math.min(today.length, 6)} з ${today.length}`}</span>
++            <span>Сума за день без скасованих: {formatPrice(sum)}</span>
++          </p>
++        </section>
++
++        <div className={styles.side}>
++          <section className={styles.box}>
++            <h2>Сьогодні важливо</h2>
++            {!venueId && <p className={styles.muted}>Оберіть заклад зліва, щоб побачити стоп-лист і набори.</p>}
++            {soldOut.map((dish) => (
++              <div key={dish.id} className={styles.task}>
++                <StatusBadge>Меню</StatusBadge>
++                <h3>{dish.name}: немає в наявності</h3>
++                <p>Перевірте залишок перед поверненням у меню.</p>
++                <Link to="/admin/menu">Перейти до меню →</Link>
++              </div>
++            ))}
++            {brokenPromos.map((promo) => (
++              <div key={promo.id} className={styles.task}>
++                <StatusBadge>Пропозиції</StatusBadge>
++                <h3>«{promo.title}» недоступна</h3>
++                <p>Частини набору зараз немає в наявності.</p>
++              </div>
++            ))}
++            <div className={styles.task}>
++              <StatusBadge tone="warning">Оплата</StatusBadge>
++              <h3>Провайдер не підключений</h3>
++              <p>Онлайн-оплата ще не активована.</p>
++            </div>
++          </section>
++
++          {venue && (
++            <section className={styles.box}>
++              <h2>Режим роботи</h2>
++              <dl>
++                <div><dt>Заклад</dt><dd>{formatHours(venue) ?? 'не вказано'}</dd></div>
++                {venue.is_open_now != null && (
++                  <div><dt>Зараз</dt><dd>{venue.is_open_now ? 'Відчинено' : 'Зачинено'}</dd></div>
++                )}
++              </dl>
++            </section>
++          )}
++        </div>
++      </div>
++    </>
++  )
++}
+diff --git a/frontend/src/pages/admin/OverviewPage.module.css b/frontend/src/pages/admin/OverviewPage.module.css
+new file mode 100644
+index 0000000..67cb19d
+--- /dev/null
++++ b/frontend/src/pages/admin/OverviewPage.module.css
+@@ -0,0 +1,205 @@
++.cards {
++  display: grid;
++  grid-template-columns: repeat(4, minmax(0, 1fr));
++  gap: 16px;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++}
++
++.cards li {
++  display: flex;
++  flex-direction: column;
++  padding: 19px;
++  border: 1px solid var(--line);
++  border-radius: 10px;
++  background: var(--paper);
++  font-size: 11px;
++  color: var(--muted);
++}
++
++.cardTitle {
++  display: flex;
++  justify-content: space-between;
++  gap: 8px;
++  font-size: 12px;
++}
++
++.cardTitle svg {
++  color: var(--green);
++}
++
++.value {
++  padding: 8px 0;
++  font-size: 36px;
++  font-weight: 500;
++  color: var(--ink);
++}
++
++.cardText {
++  padding-bottom: 14px;
++  border-bottom: 1px solid var(--line);
++}
++
++.cards a {
++  padding-top: 14px;
++  color: var(--green-dark);
++  text-decoration: none;
++}
++
++.cards a:hover,
++.task a:hover {
++  text-decoration: underline;
++}
++
++.alert {
++  display: flex;
++  align-items: center;
++  gap: 12px;
++  margin-top: 24px;
++  padding: 14px;
++  border-radius: 6px;
++  background: #f7ecdc;
++  font-size: 12px;
++  color: var(--ink);
++  text-decoration: none;
++}
++
++.alert svg {
++  flex: none;
++  color: #8a5a1c;
++}
++
++.layout {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr) 320px;
++  align-items: start;
++  gap: 24px;
++  padding-top: 24px;
++}
++
++.recent {
++  container-type: inline-size;
++}
++
++.recent ul {
++  margin: 0;
++  padding: 0;
++  list-style: none;
++}
++
++.recentHead {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: 12px;
++  padding-bottom: 8px;
++}
++
++.recentHead h2,
++.box h2 {
++  font-family: var(--sans);
++  font-size: 17px;
++  font-weight: 600;
++}
++
++.box h2 {
++  font-size: 15px;
++}
++
++.sum {
++  display: flex;
++  flex-wrap: wrap;
++  justify-content: space-between;
++  gap: 8px;
++  padding-top: 16px;
++  font-size: 11px;
++  color: var(--muted);
++}
++
++.side {
++  display: grid;
++  gap: 20px;
++}
++
++.box {
++  padding: 23px;
++  border: 1px solid var(--line);
++  border-radius: 10px;
++  background: var(--paper);
++  font-size: 12px;
++}
++
++.muted {
++  padding-top: 12px;
++  color: var(--muted);
++}
++
++.task {
++  display: grid;
++  justify-items: start;
++  gap: 8px;
++  padding: 18px 0;
++  border-bottom: 1px solid var(--line);
++}
++
++.task:last-child {
++  padding-bottom: 0;
++  border-bottom: 0;
++}
++
++.task h3 {
++  font-family: var(--sans);
++  font-size: 13px;
++  font-weight: 600;
++}
++
++.task p {
++  color: var(--muted);
++}
++
++.task a {
++  color: var(--green-dark);
++  text-decoration: none;
++}
++
++.box dl {
++  display: grid;
++  gap: 14px;
++  margin: 0;
++  padding-top: 16px;
++}
++
++.box dl div {
++  display: flex;
++  justify-content: space-between;
++  gap: 12px;
++}
++
++.box dt {
++  color: var(--muted);
++}
++
++.box dd {
++  margin: 0;
++}
++
++@media (max-width: 1200px) {
++  .cards {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++
++  .layout {
++    grid-template-columns: minmax(0, 1fr);
++  }
++}
++
++@media (max-width: 600px) {
++  .cards {
++    gap: 10px;
++  }
++
++  .cards li {
++    padding: 14px;
++  }
++}
+diff --git a/frontend/src/pages/admin/SectionPage.jsx b/frontend/src/pages/admin/SectionPage.jsx
+new file mode 100644
+index 0000000..fd5d5b8
+--- /dev/null
++++ b/frontend/src/pages/admin/SectionPage.jsx
+@@ -0,0 +1,15 @@
++import { Link } from 'react-router-dom'
++import shared from './admin.module.css'
++
++// Розділи, для яких ще немає макетів і API на бекенді
++export default function SectionPage({ title, text, link }) {
++  return (
++    <div className={shared.head}>
++      <div>
++        <h1>{title}</h1>
++        <p>{text}</p>
++        {link && <p><Link to={link.to}>{link.label} →</Link></p>}
++      </div>
++    </div>
++  )
++}
+diff --git a/frontend/src/pages/admin/StopList.jsx b/frontend/src/pages/admin/StopList.jsx
+new file mode 100644
+index 0000000..688c50e
+--- /dev/null
++++ b/frontend/src/pages/admin/StopList.jsx
+@@ -0,0 +1,69 @@
++import { useState } from 'react'
++import AdminSearch from '../../components/Admin/AdminSearch/AdminSearch'
++import Switch from '../../components/Shared/Switch/Switch'
++import { useSetAvailabilityMutation } from '../../features/dishes/dishesApi'
++import { useGetMenuQuery } from '../../features/menu/menuApi'
++import { formatPrice } from '../../utils/format'
++import shared from './admin.module.css'
++import styles from './StopList.module.css'
++
++function StopRow({ dish, locationId }) {
++  const [setAvailability, { isLoading, error, data }] = useSetAvailabilityMutation()
++  // У закладі увімкнули, а в меню страви все одно немає: її зняв з продажу адмін
++  const blockedByAdmin = data?.is_available && !dish.is_available && !isLoading
++
++  return (
++    <li>
++      <Switch
++        label={dish.name}
++        hint={`${formatPrice(dish.price)} · ${dish.is_available ? 'є в наявності' : 'немає'}`}
++        checked={dish.is_available}
++        disabled={isLoading}
++        onChange={(e) => setAvailability({ locationId, dishId: dish.id, isAvailable: e.target.checked })}
++      />
++      {error && <p role="alert">{error.data?.error?.message ?? 'Не вдалося зберегти'}</p>}
++      {blockedByAdmin && <p role="alert">Страву знято з продажу в усіх закладах. Увімкнути її може адміністратор.</p>}
++    </li>
++  )
++}
++
++export default function StopList({ venueId }) {
++  const { currentData: menu, isError } = useGetMenuQuery(venueId, {
++    skip: !venueId,
++    pollingInterval: 30000,
++    skipPollingIfUnfocused: true,
++  })
++  const [search, setSearch] = useState('')
++  const term = search.trim().toLocaleLowerCase('uk')
++
++  const categories = (menu?.categories ?? [])
++    .map((c) => ({ ...c, dishes: c.dishes.filter((d) => d.name.toLocaleLowerCase('uk').includes(term)) }))
++    .filter((c) => c.dishes.length > 0)
++
++  return (
++    <div className={styles.page}>
++      <div className={shared.head}>
++        <div>
++          <h1>Наявність страв</h1>
++          <p>Позначайте, що закінчилось у вашому закладі. Ціни та самі страви змінює адміністратор.</p>
++        </div>
++      </div>
++
++      <AdminSearch label="Пошук за назвою" value={search} onChange={(e) => setSearch(e.target.value)} />
++
++      {!venueId && <p className={shared.status}>Вашому обліковому запису не призначено заклад.</p>}
++      {isError && <p className={shared.status}>Не вдалося завантажити меню.</p>}
++      {venueId && !menu && !isError && <p className={shared.status}>Завантаження…</p>}
++      {menu && categories.length === 0 && <p className={shared.status}>Нічого не знайдено.</p>}
++
++      {categories.map((category) => (
++        <section key={category.id}>
++          <h2>{category.name}</h2>
++          <ul>
++            {category.dishes.map((dish) => <StopRow key={dish.id} dish={dish} locationId={venueId} />)}
++          </ul>
++        </section>
++      ))}
++    </div>
++  )
++}
+diff --git a/frontend/src/pages/admin/StopList.module.css b/frontend/src/pages/admin/StopList.module.css
+new file mode 100644
+index 0000000..21ff5c9
+--- /dev/null
++++ b/frontend/src/pages/admin/StopList.module.css
+@@ -0,0 +1,41 @@
++.page {
++  display: grid;
++  gap: 16px;
++  max-width: 720px;
++}
++
++.page > div:first-child {
++  padding-bottom: 8px;
++}
++
++.page h2 {
++  padding-bottom: 8px;
++  font-family: var(--sans);
++  font-size: 15px;
++  font-weight: 600;
++}
++
++.page ul {
++  margin: 0;
++  padding: 0;
++  overflow: hidden;
++  border: 1px solid var(--line);
++  border-radius: 8px;
++  background: var(--paper);
++  list-style: none;
++}
++
++.page li {
++  padding: 14px 16px;
++  border-bottom: 1px solid var(--line);
++}
++
++.page li:last-child {
++  border-bottom: 0;
++}
++
++.page li [role='alert'] {
++  padding-top: 6px;
++  font-size: 12px;
++  color: #a3432f;
++}
+diff --git a/frontend/src/pages/admin/admin.module.css b/frontend/src/pages/admin/admin.module.css
+new file mode 100644
+index 0000000..6a90d1c
+--- /dev/null
++++ b/frontend/src/pages/admin/admin.module.css
+@@ -0,0 +1,84 @@
++/* Спільне для сторінок адмінки */
++.head {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: space-between;
++  gap: 16px 24px;
++  padding-bottom: 24px;
++}
++
++.head h1 {
++  font-size: 34px;
++}
++
++.head p {
++  padding-top: 4px;
++  font-size: 13px;
++  color: var(--muted);
++}
++
++.actions {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 12px 24px;
++}
++
++.button {
++  min-height: 40px;
++  padding: 0 20px;
++  font-size: 13px;
++}
++
++.chips {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 6px;
++}
++
++.chip {
++  min-height: 36px;
++  padding: 0 11px;
++  border: 1px solid var(--line);
++  border-radius: 6px;
++  background: var(--paper);
++  font-size: 12px;
++  color: var(--muted);
++  cursor: pointer;
++}
++
++.chip:hover {
++  border-color: var(--green);
++}
++
++.chip[aria-pressed='true'] {
++  border-color: var(--green);
++  background: var(--green);
++  color: #fff;
++}
++
++.info {
++  display: flex;
++  gap: 12px;
++  padding: 15px 14px;
++  border-radius: 6px;
++  background: var(--sage);
++  font-size: 12px;
++  color: var(--ink);
++}
++
++.info svg {
++  flex: none;
++}
++
++.status {
++  padding: 24px 0;
++  font-size: 13px;
++  color: var(--muted);
++}
++
++@media (max-width: 600px) {
++  .head h1 {
++    font-size: 28px;
++  }
++}

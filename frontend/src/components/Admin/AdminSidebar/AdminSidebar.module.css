@@ -1,0 +1,174 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  background: #f0eee2;
+}
+
+.brand {
+  padding: 30px 28px 26px;
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1.3;
+  color: var(--green-dark);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 16px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.link:hover {
+  background: var(--sand);
+}
+
+.active,
+.active:hover {
+  background: var(--green);
+  font-weight: 600;
+  color: #fff;
+}
+
+.badge {
+  margin-left: auto;
+  font-size: 11px;
+}
+
+.venue {
+  margin: 36px 28px 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: auto 28px 0;
+  padding: 14px 0 20px;
+  border-top: 1px solid var(--line);
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sage);
+  font-size: 12px;
+  color: var(--green-dark);
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.name strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.name small {
+  color: var(--muted);
+}
+
+.user button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.user button:hover {
+  background: var(--sand);
+  color: var(--ink);
+}
+
+/* Вузький екран: панель стає шапкою з горизонтальним меню */
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand {
+    padding: 14px 16px 10px;
+  }
+
+  .logo {
+    font-size: 26px;
+  }
+
+  .user {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0 12px 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .name {
+    display: none;
+  }
+
+  .venue {
+    grid-column: 1 / -1;
+    margin: 0 16px;
+    padding: 10px 0;
+  }
+
+  .nav {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    padding: 0 12px 10px;
+    overflow-x: auto;
+  }
+
+  .link {
+    flex: none;
+    min-height: 40px;
+  }
+
+  .badge {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,44 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.search {
+  width: 360px;
+}
+
+.site {
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--green-dark);
+  text-decoration: none;
+}
+
+.site:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .bar {
+    min-height: 60px;
+    padding: 0 16px;
+  }
+
+  .bar form {
+    flex: 1;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .site {
+    display: none;
+  }
+}

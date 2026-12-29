@@ -1,0 +1,90 @@
+.date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  font-size: 13px;
+}
+
+.date:hover {
+  border-color: var(--green);
+}
+
+.date input {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.date span {
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 464px;
+  align-items: start;
+  gap: 24px;
+  padding-top: 24px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  container-type: inline-size;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.filters select {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--green-dark);
+  cursor: pointer;
+}
+
+.rows {
+  margin: -12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* На вузькому екрані шапка таблиці прихована, тож підтягувати список нема до чого */
+@container (max-width: 560px) {
+  .rows {
+    margin-top: 0;
+  }
+}
+
+.count {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+@media (max-width: 1280px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}

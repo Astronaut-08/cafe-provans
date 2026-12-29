@@ -1,0 +1,15 @@
+.heading h1 {
+  font-size: 34px;
+}
+
+.heading p {
+  padding-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .heading h1 {
+    font-size: 28px;
+  }
+}

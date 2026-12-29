@@ -69,4 +69,52 @@
   <symbol id="flame" viewBox="0 0 22 22">
     <path d="M11 2.75C11.6112 5.19455 12.8336 7.18074 14.6671 8.70858C16.5007 10.2364 17.4174 11.9171 17.4174 13.7505C17.4174 15.4523 16.7413 17.0845 15.5378 18.2879C14.3343 19.4913 12.702 20.1674 11 20.1674C9.29804 20.1674 7.66575 19.4913 6.46225 18.2879C5.25876 17.0845 4.58264 15.4523 4.58264 13.7505C4.58264 12.7587 4.90433 11.7937 5.49941 11.0003C5.49941 11.6082 5.74088 12.1911 6.1707 12.6209C6.60052 13.0507 7.18348 13.2921 7.79134 13.2921C8.3992 13.2921 8.98216 13.0507 9.41198 12.6209C9.8418 12.1911 10.0833 11.6082 10.0833 11.0003C10.0833 9.16694 8.70811 8.25023 8.70811 6.41682C8.70811 5.19455 9.47209 3.97227 11 2.75Z" stroke-width="1.6" stroke-linecap="round"/>
   </symbol>
+
+  <symbol id="dashboard" viewBox="0 0 24 24">
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></g>
+  </symbol>
+
+  <symbol id="clipboard" viewBox="0 0 24 24">
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/></g>
+  </symbol>
+
+  <symbol id="tag" viewBox="0 0 24 24">
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><path d="M7.5 7.5h.01"/></g>
+  </symbol>
+
+  <symbol id="settings" viewBox="0 0 24 24">
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></g>
+  </symbol>
+
+  <symbol id="calendar" viewBox="0 0 24 24">
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/></g>
+  </symbol>
+
+  <symbol id="image" viewBox="0 0 24 24">
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></g>
+  </symbol>
+
+  <symbol id="inbox" viewBox="0 0 24 24">
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></g>
+  </symbol>
+
+  <symbol id="pot" viewBox="0 0 24 24">
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M4 8l16-4M8.9 6.8l-.5-1.8a2 2 0 0 1 1.5-2.4l1.9-.5a2 2 0 0 1 2.4 1.5l.5 1.8"/></g>
+  </symbol>
+
+  <symbol id="warning" viewBox="0 0 24 24">
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3M12 9v4M12 17h.01"/></g>
+  </symbol>
+
+  <symbol id="arrow-left" viewBox="0 0 24 24">
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></g>
+  </symbol>
+
+  <symbol id="logout" viewBox="0 0 24 24">
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></g>
+  </symbol>
+
+  <symbol id="eye-off" viewBox="0 0 24 24">
+    <g stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c7 0 10 8 10 8a18 18 0 0 1-2.2 3.3M6.6 6.6C3.6 8.6 2 12 2 12s3 8 10 8a10 10 0 0 0 5.4-1.6M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></g>
+  </symbol>
 </svg>
