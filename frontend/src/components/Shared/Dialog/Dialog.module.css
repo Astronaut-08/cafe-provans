@@ -1,0 +1,36 @@
+.dialog {
+  width: min(448px, 100% - 32px);
+  max-height: calc(100svh - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--text);
+}
+
+.wide {
+  width: min(600px, 100% - 32px);
+}
+
+.dialog::backdrop {
+  background: rgb(41 46 37 / 45%);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 25px 24px 24px;
+}
+
+.body h2 {
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .body {
+    padding: 20px 16px 16px;
+  }
+}

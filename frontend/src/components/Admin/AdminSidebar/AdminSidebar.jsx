@@ -1,4 +1,5 @@
-import { NavLink } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
 import Icon from '../../Shared/Icon/Icon'
 import styles from './AdminSidebar.module.css'
 
@@ -14,17 +15,30 @@ const ITEMS = [
   { to: '/admin/settings', label: 'Налаштування', icon: 'settings', roles: [] },
 ]
 
-export default function AdminSidebar({ user, newOrders, venue, onLogout }) {
-  const items = ITEMS.filter((i) => user.role === 'admin' || i.roles.includes(user.role))
+export default function AdminSidebar({ user, newOrders, venue, onLogout, items: all = ITEMS, subtitle = 'Керування сайтом' }) {
+  const items = all.filter((i) => user.role === 'admin' || i.roles.includes(user.role))
+  const nav = useRef(null)
+  const { pathname } = useLocation()
+
+  // На телефоні пункти стоять в один ряд із прокруткою: активний має бути видно
+  useEffect(() => {
+    // чекаємо шрифти: з ними пункти ширші, і позиція інакше була б неточною
+    document.fonts.ready.then(() => {
+      const active = nav.current?.querySelector('[aria-current="page"]')
+      if (!active) return
+      const box = nav.current.getBoundingClientRect()
+      nav.current.scrollLeft += active.getBoundingClientRect().left - box.left - (box.width - active.offsetWidth) / 2
+    })
+  }, [pathname, newOrders]) // лічильник з’являється пізніше й зсуває пункти
 
   return (
     <aside className={styles.sidebar}>
       <div className={styles.brand}>
         <p className={styles.logo}>Provans</p>
-        <p className="eyebrow">Керування сайтом</p>
+        <p className="eyebrow">{subtitle}</p>
       </div>
 
-      <nav className={styles.nav} aria-label="Розділи адмінки">
+      <nav ref={nav} className={styles.nav} aria-label="Розділи адмінки">
         {items.map((item) => (
           <NavLink
             key={item.to}

@@ -2,7 +2,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import AdminSearch from '../AdminSearch/AdminSearch'
 import styles from './AdminTopBar.module.css'
 
-export default function AdminTopBar() {
+// minimal: на робочому місці кухаря ні пошуку, ні посилання на сайт
+export default function AdminTopBar({ minimal }) {
   const navigate = useNavigate()
 
   const search = (e) => {
@@ -11,6 +12,8 @@ export default function AdminTopBar() {
     navigate(term ? `/admin/orders?search=${encodeURIComponent(term)}` : '/admin/orders')
     e.currentTarget.reset()
   }
+
+  if (minimal) return <header className={`${styles.bar} ${styles.minimal}`} />
 
   return (
     <header className={styles.bar}>

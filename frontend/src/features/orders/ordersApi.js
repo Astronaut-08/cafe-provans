@@ -18,6 +18,10 @@ export const ordersApi = baseApi.injectEndpoints({
       query: (id) => `/orders/${id}`,
       providesTags: ['Order'],
     }),
+    createOrder: build.mutation({
+      query: (body) => ({ url: '/orders', method: 'POST', body }),
+      invalidatesTags: ['Order'],
+    }),
     changeOrderStatus: build.mutation({
       query: ({ id, status, comment }) => ({ url: `/orders/${id}/status`, method: 'POST', body: { status, comment } }),
       invalidatesTags: ['Order'],
@@ -36,6 +40,7 @@ export const ordersApi = baseApi.injectEndpoints({
 export const {
   useGetOrdersQuery,
   useGetOrderQuery,
+  useCreateOrderMutation,
   useChangeOrderStatusMutation,
   useConfirmPaymentMutation,
   useUpdateOrderNotesMutation,

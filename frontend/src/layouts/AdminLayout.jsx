@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux'
 import { Outlet, ScrollRestoration } from 'react-router-dom'
 import AdminSidebar from '../components/Admin/AdminSidebar/AdminSidebar'
 import AdminTopBar from '../components/Admin/AdminTopBar/AdminTopBar'
+import KitchenSidebar from '../components/Admin/KitchenSidebar/KitchenSidebar'
 import VenueContext from '../components/Admin/VenueContext/VenueContext'
 import { useGetMeQuery, useLogoutMutation } from '../features/auth/authApi'
 import { useGetLocationsQuery } from '../features/menu/menuApi'
@@ -24,9 +25,12 @@ export default function AdminLayout() {
     { pollingInterval: 15000, skipPollingIfUnfocused: true },
   )
 
+  const isChef = user.role === 'chef'
+  const Sidebar = isChef ? KitchenSidebar : AdminSidebar
+
   return (
     <div className={styles.layout}>
-      <AdminSidebar
+      <Sidebar
         user={user}
         newOrders={newOrders.length}
         onLogout={() => logout(refreshToken)}
@@ -35,7 +39,7 @@ export default function AdminLayout() {
         }
       />
       <div className={styles.content}>
-        <AdminTopBar />
+        <AdminTopBar minimal={isChef} />
         <main className={styles.main}>
           <Outlet context={{ user, venueId, locations }} />
         </main>

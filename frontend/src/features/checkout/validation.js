@@ -8,7 +8,7 @@ export function parseAddress(text) {
 }
 
 // Так само перевіряє бекенд: міжнародний номер із "+" або український без нього
-const isPhone = (value) => /^(\+\d{10,15}|380\d{9}|0\d{9})$/.test(value.replace(/[\s()./-]/g, ''))
+export const isPhone = (value) => /^(\+\d{10,15}|380\d{9}|0\d{9})$/.test(value.replace(/[\s()./-]/g, ''))
 
 // stage: 'address' (лише перевірка зони) або 'order' (уся форма)
 export function validateCheckout(values, { stage, delivery, city }) {

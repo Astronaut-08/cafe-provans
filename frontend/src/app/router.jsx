@@ -4,9 +4,13 @@ import AdminLayout from '../layouts/AdminLayout'
 import PublicLayout from '../layouts/PublicLayout'
 import ChangePasswordPage from '../pages/ChangePasswordPage'
 import AdminHomePage from '../pages/admin/AdminHomePage'
+import AiWaiterPage from '../pages/admin/AiWaiterPage'
+import OffersAdminPage from '../pages/admin/OffersAdminPage'
 import AdminMenuPage from '../pages/admin/MenuPage'
-import OrdersPage from '../pages/admin/OrdersPage'
-import SectionPage from '../pages/admin/SectionPage'
+import NewOrderPage from '../pages/admin/NewOrderPage'
+import OrdersRoute from '../pages/admin/OrdersRoute'
+import SettingsPage from '../pages/admin/SettingsPage'
+import UsersPage from '../pages/admin/UsersPage'
 import CheckoutPage from '../pages/CheckoutPage'
 import HomePage from '../pages/HomePage'
 import LoginPage from '../pages/LoginPage'
@@ -40,35 +44,21 @@ export const router = createBrowserRouter([
         element: <AdminLayout />,
         children: [
           { index: true, element: <AdminHomePage /> },
-          { path: 'orders', element: <OrdersPage /> },
+          { path: 'orders', element: <OrdersRoute /> },
           {
             element: <RequireAuth roles={['waiter']} />,
             children: [
               { path: 'menu', element: <AdminMenuPage /> },
+              { path: 'orders/new', element: <NewOrderPage /> },
             ],
           },
           {
             element: <RequireAuth roles={['admin']} />,
             children: [
-              {
-                path: 'offers',
-                element: <SectionPage title="Пропозиції" text="Редагування акцій і наборів ще не готове: спершу потрібні ендпоінти на бекенді." />,
-              },
-              {
-                path: 'ai',
-                element: <SectionPage title="AI-офіціант" text="AI-офіціант ще не підключений." />,
-              },
-              {
-                path: 'settings',
-                element: (
-                  <SectionPage
-                    title="Налаштування"
-                    text="Налаштування закладу й доставки ще в роботі."
-                    link={{ to: '/admin/users', label: 'Персонал' }}
-                  />
-                ),
-              },
-              { path: 'users', element: <SectionPage title="Персонал" text="Сторінка керування працівниками ще в роботі." /> },
+              { path: 'offers', element: <OffersAdminPage /> },
+              { path: 'ai', element: <AiWaiterPage /> },
+              { path: 'settings', element: <SettingsPage /> },
+              { path: 'users', element: <UsersPage /> },
             ],
           },
         ],

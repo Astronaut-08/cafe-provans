@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useOutletContext, useSearchParams } from 'react-router-dom'
+import { Link, useOutletContext, useSearchParams } from 'react-router-dom'
 import AdminOrderRow, { OrderTableHead } from '../../components/Admin/AdminOrderRow/AdminOrderRow'
 import AdminSearch from '../../components/Admin/AdminSearch/AdminSearch'
 import OrderDetails from '../../components/Admin/OrderDetails/OrderDetails'
@@ -93,9 +93,9 @@ export default function OrdersPage() {
             {date === 'all' && <span>усі дати</span>}
           </label>
           {user.role !== 'chef' && (
-            <button type="button" className={`btn btn-primary ${shared.button}`} disabled title="Форму буде додано пізніше">
+            <Link to="/admin/orders/new" className={`btn btn-primary ${shared.button}`}>
               Нове замовлення
-            </button>
+            </Link>
           )}
         </div>
       </div>

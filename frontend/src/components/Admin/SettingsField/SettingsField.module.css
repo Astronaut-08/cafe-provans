@@ -1,0 +1,15 @@
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field h3 {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field div {
+  font-size: 13px;
+  color: var(--text);
+}

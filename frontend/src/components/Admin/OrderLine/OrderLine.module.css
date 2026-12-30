@@ -1,0 +1,80 @@
+.line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(52px, auto);
+  align-items: center;
+  gap: 12px;
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+}
+
+.info {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.info strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.note {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.note:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.info input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stepper button {
+  width: 27px;
+  height: 36px;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stepper button:hover {
+  background: var(--sage);
+}
+
+.stepper span {
+  min-width: 18px;
+  text-align: center;
+}
+
+.price {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--ink);
+}

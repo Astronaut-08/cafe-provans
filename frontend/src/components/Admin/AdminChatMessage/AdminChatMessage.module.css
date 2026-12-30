@@ -1,0 +1,19 @@
+.message {
+  display: grid;
+  gap: 6px;
+  padding: 13px;
+  border-radius: 6px;
+  background: #f0eee2;
+  font-size: 12px;
+}
+
+.guest {
+  background: var(--sage);
+}
+
+.author {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--muted);
+}

@@ -1,0 +1,241 @@
+.venues {
+  margin-top: -8px;
+  padding-bottom: 20px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+}
+
+.column {
+  display: grid;
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.card h2 {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cardHead span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px 16px;
+}
+
+.hours {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.error {
+  padding-bottom: 12px;
+  font-size: 13px;
+  color: #a3432f;
+}
+
+.photo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.media {
+  width: 84px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photoText {
+  flex: 1 1 180px;
+}
+
+.photoText h3 {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.photoText p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.photoText .error {
+  padding: 0;
+  color: #a3432f;
+}
+
+.upload,
+.teamActions button {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.upload:focus-within {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.zones,
+.methods {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zones {
+  display: grid;
+  gap: 8px;
+}
+
+.zones li {
+  display: grid;
+}
+
+.zones span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.methods li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.methods li div {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.warning {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 6px;
+  background: #f7ecdc;
+  font-size: 12px;
+}
+
+.warning svg {
+  flex: none;
+  color: #8a5a1c;
+}
+
+.roles {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+}
+
+.roles th,
+.roles td {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.roles thead th {
+  padding-top: 0;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.roles th {
+  width: 32%;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+}
+
+.roles td {
+  color: var(--muted);
+}
+
+.teamActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.teamActions a {
+  font-size: 12px;
+  color: var(--green-dark);
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 16px;
+  }
+
+  .pair,
+  .hours {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

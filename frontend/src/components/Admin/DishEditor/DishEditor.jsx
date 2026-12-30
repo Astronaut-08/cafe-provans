@@ -1,6 +1,5 @@
 import { Field, Form, Formik, useFormikContext } from 'formik'
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { useBlocker } from 'react-router-dom'
+import { useRef, useState } from 'react'
 import {
   useCreateDishMutation,
   useSetDishLocationMutation,
@@ -8,14 +7,14 @@ import {
   useUploadDishImageMutation,
 } from '../../../features/dishes/dishesApi'
 import { formatPrice } from '../../../utils/format'
+import { PHOTO_TYPES, photoError } from '../../../utils/photo'
+import FilePreview from '../../Shared/FilePreview/FilePreview'
 import Icon from '../../Shared/Icon/Icon'
 import StatusBadge from '../../Shared/StatusBadge/StatusBadge'
 import Switch from '../../Shared/Switch/Switch'
 import TextInput from '../../Shared/TextInput/TextInput'
+import UnsavedGuard from '../../Shared/UnsavedGuard/UnsavedGuard'
 import styles from './DishEditor.module.css'
-
-const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp']
-const PHOTO_LIMIT = 5 * 1024 * 1024
 
 // У формі id лежать рядками: чекбокси Formik працюють саме з ними
 function toValues(dish, categories, locations) {
@@ -61,51 +60,12 @@ function validate(values) {
     const value = values[key]
     if (value !== '' && (!Number.isInteger(value) || value < 1 || value > max)) errors[key] = 'Ціле число'
   }
-  if (values.photo && !PHOTO_TYPES.includes(values.photo.type)) errors.photo = 'Потрібен JPG, PNG або WebP'
-  else if (values.photo && values.photo.size > PHOTO_LIMIT) errors.photo = 'Файл більший за 5 МБ'
+  const photo = photoError(values.photo)
+  if (photo) errors.photo = photo
   return errors
 }
 
 const messageOf = (error) => error.data?.error?.message ?? 'Не вдалося зберегти. Перевірте з’єднання.'
-
-// Питає перед тим, як незбережені зміни пропадуть
-function UnsavedGuard({ skip }) {
-  const { dirty } = useFormikContext()
-  const blocker = useBlocker(
-    useCallback(
-      ({ currentLocation, nextLocation }) =>
-        dirty && !skip.current &&
-        currentLocation.pathname + currentLocation.search !== nextLocation.pathname + nextLocation.search,
-      [dirty, skip],
-    ),
-  )
-
-  useEffect(() => {
-    if (blocker.state !== 'blocked') return
-    if (window.confirm('Є незбережені зміни. Відкинути їх?')) blocker.proceed()
-    else blocker.reset()
-  }, [blocker])
-
-  useEffect(() => {
-    if (!dirty) return
-    const warn = (e) => e.preventDefault()
-    window.addEventListener('beforeunload', warn)
-    return () => window.removeEventListener('beforeunload', warn)
-  }, [dirty])
-
-  return null
-}
-
-// Прев'ю вибраного файлу: тимчасова адреса живе, поки картинка на екрані
-function FilePreview({ file }) {
-  const attach = useCallback((img) => {
-    const url = URL.createObjectURL(file)
-    img.src = url
-    return () => URL.revokeObjectURL(url)
-  }, [file])
-
-  return <img ref={attach} alt="Нове фото страви" />
-}
 
 function Photo({ current }) {
   const { values, errors, setFieldValue } = useFormikContext()
@@ -114,7 +74,7 @@ function Photo({ current }) {
   return (
     <div className={styles.photo}>
       <div className={styles.media}>
-        {values.photo ? <FilePreview file={values.photo} /> : current ? <img src={current} alt="Фото страви" /> : <Icon name="image" size={24} />}
+        {values.photo ? <FilePreview file={values.photo} alt="Нове фото страви" /> : current ? <img src={current} alt="Фото страви" /> : <Icon name="image" size={24} />}
       </div>
       <div>
         <label className={`btn btn-outline ${styles.upload}`}>
