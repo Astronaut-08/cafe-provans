@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router-dom'
 import RequireAuth from '../features/auth/RequireAuth'
 import AdminLayout from '../layouts/AdminLayout'
 import PublicLayout from '../layouts/PublicLayout'
+import AboutPage from '../pages/AboutPage'
 import ChangePasswordPage from '../pages/ChangePasswordPage'
 import AdminHomePage from '../pages/admin/AdminHomePage'
 import AiWaiterPage from '../pages/admin/AiWaiterPage'
@@ -12,6 +13,7 @@ import OrdersRoute from '../pages/admin/OrdersRoute'
 import SettingsPage from '../pages/admin/SettingsPage'
 import UsersPage from '../pages/admin/UsersPage'
 import CheckoutPage from '../pages/CheckoutPage'
+import ForgotPasswordPage from '../pages/ForgotPasswordPage'
 import HomePage from '../pages/HomePage'
 import LoginPage from '../pages/LoginPage'
 import MenuPage from '../pages/MenuPage'
@@ -25,13 +27,14 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: 'menu', element: <MenuPage /> },
       { path: 'offers', element: <OffersPage /> },
-      { path: 'about', element: <h1>Про нас</h1> },
+      { path: 'about', element: <AboutPage /> },
       { path: 'checkout', element: <CheckoutPage /> },
       { path: '*', element: <NotFoundPage />, handle: { notFound: true } },
     ],
   },
   // Вхід має власну шапку, без навігації сайту
   { path: 'login', element: <LoginPage /> },
+  { path: 'forgot-password', element: <ForgotPasswordPage /> },
   {
     element: <RequireAuth />,
     children: [{ path: 'change-password', element: <ChangePasswordPage /> }],

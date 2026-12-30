@@ -1,11 +1,10 @@
 import { Form, Formik } from 'formik'
-import { useState } from 'react'
 import { useSelector } from 'react-redux'
-import { Navigate, useLocation } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
 import AuthDialogHeading from '../components/Shared/AuthDialogHeading/AuthDialogHeading'
 import AuthNotice from '../components/Shared/AuthNotice/AuthNotice'
+import LoginField from '../components/Shared/LoginField/LoginField'
 import PasswordField from '../components/Shared/PasswordField/PasswordField'
-import TextInput from '../components/Shared/TextInput/TextInput'
 import { useLoginMutation } from '../features/auth/authApi'
 import AuthLayout from '../layouts/AuthLayout'
 import styles from './Auth.module.css'
@@ -19,7 +18,6 @@ export default function LoginPage() {
   const location = useLocation()
   const token = useSelector((state) => state.auth.accessToken)
   const [login, { error }] = useLoginMutation()
-  const [showHelp, setShowHelp] = useState(false)
 
   if (token) return <Navigate to={location.state?.from ?? '/admin'} replace />
 
@@ -27,20 +25,21 @@ export default function LoginPage() {
     <AuthLayout>
       {/* onSubmit повертає проміс, тож Formik сам скидає isSubmitting */}
       <Formik initialValues={{ login: '', password: '' }} validate={validate} onSubmit={(values) => login(values)}>
-        {({ isSubmitting }) => (
+        {({ values, isSubmitting }) => (
           <Form className={styles.card} noValidate>
             <AuthDialogHeading title="Вхід в адмінпанель" subtitle="Лише для працівників Provans." />
-            {error && <AuthNotice tone="error">{error.data?.error?.message ?? 'Сервер недоступний'}</AuthNotice>}
-            <TextInput label="Логін" name="login" placeholder="Введіть логін" autoComplete="username" />
-            <PasswordField label="Пароль" name="password" placeholder="Введіть пароль" autoComplete="current-password" />
-            <button type="button" className={styles.forgot} aria-expanded={showHelp} onClick={() => setShowHelp(!showHelp)}>
-              Забули пароль?
-            </button>
-            {showHelp && (
-              <AuthNotice>Зверніться до адміністратора закладу: він видасть тимчасовий пароль.</AuthNotice>
+            {error && (
+              <AuthNotice tone="error">
+                {error.data?.error?.code === 'invalid_credentials'
+                  ? 'Неправильний логін або пароль. Перевірте дані та спробуйте ще раз.'
+                  : (error.data?.error?.message ?? 'Сервер недоступний')}
+              </AuthNotice>
             )}
+            <LoginField />
+            <PasswordField label="Пароль" name="password" placeholder="Введіть пароль" autoComplete="current-password" />
+            <Link to="/forgot-password" state={{ login: values.login }} className={styles.forgot}>Забули пароль?</Link>
             <button type="submit" className="btn btn-primary" disabled={isSubmitting}>Увійти</button>
-            <p className={styles.note}>Доступ надає адміністратор закладу.</p>
+            {!error && <p className={styles.note}>Доступ надає адміністратор закладу.</p>}
           </Form>
         )}
       </Formik>

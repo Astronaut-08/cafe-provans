@@ -16,10 +16,47 @@
   background: none;
   font-size: 12px;
   color: var(--green);
+  text-decoration: none;
   cursor: pointer;
 }
 
 .forgot:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.card.compact {
+  gap: 18px;
+  max-width: 380px;
+  padding: 24px;
+}
+
+.card.wide {
+  max-width: 424px;
+}
+
+.card.compact h1 {
+  font-size: 28px;
+}
+
+.secondary {
+  margin-top: -6px;
+  background: var(--sand);
+  color: var(--ink);
+}
+
+.secondary:hover {
+  border-color: var(--green);
+}
+
+.again {
+  align-self: flex-end;
+  font-size: 12px;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.again:hover {
   color: var(--ink);
   text-decoration: underline;
 }
@@ -32,7 +69,8 @@
 }
 
 @media (max-width: 600px) {
-  .card {
+  .card,
+  .card.compact {
     padding: 28px 20px;
   }
 }

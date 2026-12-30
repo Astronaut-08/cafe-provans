@@ -21,3 +21,7 @@ export function parseInstagram(value) {
   const name = (isUrl ? value.replace(/[/?]+$/, '').split('/').pop() : value).replace(/^@/, '')
   return { url: isUrl ? value : `https://instagram.com/${name}`, handle: `@${name}` }
 }
+
+// Місцевий відмінок не вивести з назви міста, тому перелік вручну
+const locative = { 'Болехів': 'в Болехові', 'Велика Тур’я': 'у Великій Тур’ї', "Велика Тур'я": "у Великій Тур'ї" }
+export const inCity = (city) => locative[city]

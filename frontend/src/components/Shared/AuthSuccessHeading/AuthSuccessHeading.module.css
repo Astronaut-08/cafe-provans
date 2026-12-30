@@ -1,0 +1,9 @@
+.heading h1 {
+  font-size: 28px;
+}
+
+.heading p {
+  padding-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}

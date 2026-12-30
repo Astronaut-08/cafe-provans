@@ -7,11 +7,8 @@ import MenuCard from '../components/Website/MenuCard/MenuCard'
 import { useSelectedLocation } from '../features/location/useSelectedLocation'
 import { useDishes } from '../features/menu/useDishes'
 import { useGetPromotionsQuery } from '../features/promotions/promotionsApi'
-import { formatHours, formatPrice, parseInstagram, telHref } from '../utils/format'
+import { formatHours, formatPrice, inCity, parseInstagram, telHref } from '../utils/format'
 import styles from './HomePage.module.css'
-
-// Місцевий відмінок не вивести з назви міста, тому перелік вручну
-const inCity = { 'Болехів': 'в Болехові', 'Велика Тур’я': 'у Великій Тур’ї', "Велика Тур'я": "у Великій Тур'ї" }
 
 export default function HomePage() {
   const { location } = useSelectedLocation()
@@ -34,7 +31,7 @@ export default function HomePage() {
       <section className={styles.hero}>
         <div className={styles.heroText}>
           <p className={`eyebrow ${styles.place}`}>
-            Ваше місце {city && (inCity[city] ?? `· ${city}`)}
+            Ваше місце {city && (inCity(city) ?? `· ${city}`)}
           </p>
           <h1 className={styles.heroTitle}>Теплі зустрічі.<br />Піца з вогню.</h1>
           <p className={styles.lead}>

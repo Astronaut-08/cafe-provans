@@ -34,6 +34,13 @@ export const authApi = baseApi.injectEndpoints({
         }
       },
     }),
+    // Відновлення пароля (лише для адміністратора з email). Відповідь завжди однакова
+    forgotPassword: build.mutation({
+      query: (body) => ({ url: '/auth/forgot-password', method: 'POST', body }),
+    }),
+    resetPassword: build.mutation({
+      query: (body) => ({ url: '/auth/reset-password', method: 'POST', body }),
+    }),
     logout: build.mutation({
       query: (refreshToken) => ({
         url: '/auth/logout',
@@ -54,5 +61,7 @@ export const {
   useGetMeQuery,
   useLoginMutation,
   useChangePasswordMutation,
+  useForgotPasswordMutation,
+  useResetPasswordMutation,
   useLogoutMutation,
 } = authApi
