@@ -19,7 +19,9 @@ export default function LoginPage() {
   const token = useSelector((state) => state.auth.accessToken)
   const [login, { error }] = useLoginMutation()
 
-  if (token) return <Navigate to={location.state?.from ?? '/admin'} replace />
+  // Після виходу зі зміни пароля не повертаємо туди ж: /admin сам відправить, якщо пароль тимчасовий
+  const from = location.state?.from
+  if (token) return <Navigate to={from && from !== '/change-password' ? from : '/admin'} replace />
 
   return (
     <AuthLayout>

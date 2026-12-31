@@ -1,9 +1,13 @@
 import { baseApi } from '../../api/baseApi'
 import { loggedOut, tokensReceived } from './authSlice'
+import { forgetTemporaryPassword, rememberTemporaryPassword } from './temporaryPassword'
 
-async function saveTokens(_arg, { dispatch, queryFulfilled }) {
+async function saveTokens({ password }, { dispatch, queryFulfilled }) {
   try {
     const { data } = await queryFulfilled
+    // до dispatch: щойно з'являться токени, застосунок переходить далі
+    if (data.must_change_password) rememberTemporaryPassword(data.user.id, password)
+    else forgetTemporaryPassword()
     dispatch(tokensReceived(data))
   } catch {
     // помилку показує компонент
@@ -25,6 +29,7 @@ export const authApi = baseApi.injectEndpoints({
       async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
         try {
           const { data } = await queryFulfilled
+          forgetTemporaryPassword()
           dispatch(tokensReceived(data))
           // Профіль оновлюємо одразу з відповіді, інакше RequireAuth ще бачить
           // старий must_change_password і повертає на форму зміни пароля
@@ -50,6 +55,7 @@ export const authApi = baseApi.injectEndpoints({
       async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
         // Виходимо локально, навіть якщо сервер не відповів
         await queryFulfilled.catch(() => {})
+        forgetTemporaryPassword()
         dispatch(loggedOut())
         dispatch(baseApi.util.resetApiState())
       },
