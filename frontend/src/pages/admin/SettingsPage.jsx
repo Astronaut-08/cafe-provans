@@ -10,6 +10,7 @@ import Switch from '../../components/Shared/Switch/Switch'
 import TextInput from '../../components/Shared/TextInput/TextInput'
 import UnsavedGuard from '../../components/Shared/UnsavedGuard/UnsavedGuard'
 import { useGetDeliveryQuery } from '../../features/delivery/deliveryApi'
+import { mapSrc } from '../../features/delivery/mapUrl'
 import { useGetAdminLocationsQuery } from '../../features/dishes/dishesApi'
 import { ROLES, useGetUsersQuery } from '../../features/users/usersApi'
 import {
@@ -37,6 +38,7 @@ const toValues = (location) => ({
 const toPayload = (v) => ({
   name: v.name.trim(),
   ...Object.fromEntries(TEXT_FIELDS.map((key) => [key, v[key].trim() || null])),
+  delivery_map_url: mapSrc(v.delivery_map_url) || null,
   timezone: v.timezone.trim(),
   opening_time: v.opening_time || null,
   closing_time: v.closing_time || null,
@@ -47,9 +49,9 @@ function validate(v) {
   const errors = {}
   if (!v.name.trim()) errors.name = 'Вкажіть назву'
   if (!v.timezone.trim()) errors.timezone = 'Вкажіть часовий пояс'
-  if (v.delivery_map_url.trim() && !v.delivery_map_url.trim().startsWith('https://')) {
-    errors.delivery_map_url = 'Посилання має починатися з https://'
-  }
+  const map = mapSrc(v.delivery_map_url)
+  if (map && !map.startsWith('https://')) errors.delivery_map_url = 'Вставте посилання https://… або код <iframe> з Google My Maps'
+  else if (map.length > 500) errors.delivery_map_url = 'Посилання задовге'
   const photo = photoError(v.photo)
   if (photo) errors.photo = photo
   return errors
@@ -278,7 +280,7 @@ export default function SettingsPage() {
                 <TextInput name="opening_time" label="Відкриття" type="time" />
                 <TextInput name="closing_time" label="Закриття" type="time" />
               </div>
-              <TextInput name="delivery_map_url" label="Посилання на карту доставки" type="url" maxLength={500} placeholder="Не додано" />
+              <TextInput name="delivery_map_url" label="Карта зон доставки" maxLength={2000} placeholder="Не додано" hint="Вставте код <iframe> або посилання з Google My Maps." />
               <Field as={Switch} type="checkbox" name="is_active" label="Активний заклад" hint="Видимий гостям на сайті." />
               <p className={styles.small}>Лише назва обов’язкова. Неактивні заклади не показуються гостям на сайті.</p>
               <VenuePhoto current={location?.image_url} />

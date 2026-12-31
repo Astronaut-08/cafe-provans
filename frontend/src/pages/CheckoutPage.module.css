@@ -141,6 +141,12 @@
   flex: none;
 }
 
+.note a {
+  color: var(--green-dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .warning {
   margin-top: 16px;
   padding: 12px 14px;

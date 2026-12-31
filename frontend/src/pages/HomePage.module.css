@@ -113,6 +113,17 @@
   color: var(--green);
 }
 
+.features a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+
+.features a:hover {
+  text-decoration-color: currentColor;
+}
+
 .tastes {
   padding-top: 62px;
 }

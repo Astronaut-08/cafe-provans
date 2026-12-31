@@ -13,6 +13,7 @@ import OrdersRoute from '../pages/admin/OrdersRoute'
 import SettingsPage from '../pages/admin/SettingsPage'
 import UsersPage from '../pages/admin/UsersPage'
 import CheckoutPage from '../pages/CheckoutPage'
+import DeliveryPage from '../pages/DeliveryPage'
 import ForgotPasswordPage from '../pages/ForgotPasswordPage'
 import HomePage from '../pages/HomePage'
 import LoginPage from '../pages/LoginPage'
@@ -28,6 +29,7 @@ export const router = createBrowserRouter([
       { path: 'menu', element: <MenuPage /> },
       { path: 'offers', element: <OffersPage /> },
       { path: 'about', element: <AboutPage /> },
+      { path: 'delivery', element: <DeliveryPage /> },
       { path: 'checkout', element: <CheckoutPage /> },
       { path: '*', element: <NotFoundPage />, handle: { notFound: true } },
     ],

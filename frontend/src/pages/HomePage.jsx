@@ -60,7 +60,7 @@ export default function HomePage() {
 
       <ul className={styles.features}>
         <li><Icon name="flame" /> Піца на дровах</li>
-        <li><Icon name="shopping-bag" /> Із собою або доставка</li>
+        <li><Icon name="shopping-bag" /> <Link to="/delivery">Із собою або доставка</Link></li>
         <li><Icon name="sparkles" /> AI-офіціант допоможе з вибором</li>
       </ul>
 

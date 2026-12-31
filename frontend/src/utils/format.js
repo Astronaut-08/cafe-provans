@@ -25,3 +25,6 @@ export function parseInstagram(value) {
 // Місцевий відмінок не вивести з назви міста, тому перелік вручну
 const locative = { 'Болехів': 'в Болехові', 'Велика Тур’я': 'у Великій Тур’ї', "Велика Тур'я": "у Великій Тур'ї" }
 export const inCity = (city) => locative[city]
+
+const genitive = { 'Болехів': 'Болехова', 'Велика Тур’я': 'Великої Тур’ї', "Велика Тур'я": "Великої Тур'ї" }
+export const ofCity = (city) => genitive[city]
