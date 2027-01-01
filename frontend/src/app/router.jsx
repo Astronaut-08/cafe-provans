@@ -6,6 +6,7 @@ import AboutPage from '../pages/AboutPage'
 import ChangePasswordPage from '../pages/ChangePasswordPage'
 import AdminHomePage from '../pages/admin/AdminHomePage'
 import AiWaiterPage from '../pages/admin/AiWaiterPage'
+import CategoriesPage from '../pages/admin/CategoriesPage'
 import OffersAdminPage from '../pages/admin/OffersAdminPage'
 import AdminMenuPage from '../pages/admin/MenuPage'
 import NewOrderPage from '../pages/admin/NewOrderPage'
@@ -60,6 +61,7 @@ export const router = createBrowserRouter([
           {
             element: <RequireAuth roles={['admin']} />,
             children: [
+              { path: 'menu/categories', element: <CategoriesPage /> },
               { path: 'offers', element: <OffersAdminPage /> },
               { path: 'ai', element: <AiWaiterPage /> },
               { path: 'settings', element: <SettingsPage /> },

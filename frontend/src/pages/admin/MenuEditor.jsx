@@ -67,9 +67,12 @@ export default function MenuEditor({ venueId }) {
           <h1>Меню</h1>
           <p>{dishes ? `${plural(dishes.length, ['страва', 'страви', 'страв'])} · ` : ''}доступність і міста публікації</p>
         </div>
-        <Link to="?dish=new" preventScrollReset onClick={scrollToEditor} className={`btn btn-primary ${shared.button}`}>
-          <Icon name="plus" size={16} /> Додати страву
-        </Link>
+        <div className={shared.actions}>
+          <Link to="categories" className={`btn btn-outline ${shared.button}`}>Категорії</Link>
+          <Link to="?dish=new" preventScrollReset onClick={scrollToEditor} className={`btn btn-primary ${shared.button}`}>
+            <Icon name="plus" size={16} /> Додати страву
+          </Link>
+        </div>
       </div>
 
       <div className={styles.layout}>

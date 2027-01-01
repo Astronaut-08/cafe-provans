@@ -1,0 +1,327 @@
+.crumbs {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 8px;
+  font-size: 12px;
+  color: var(--green-dark);
+}
+
+.crumbs a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  text-decoration: underline;
+}
+
+/* кнопка на рівні заголовка, а не посередині між ним і підписом */
+.head {
+  align-items: flex-start;
+}
+
+/* батьківський клас спереду: інакше .btn з index.css перебиває ці розміри */
+.head .button,
+.buttons .button {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: start;
+  gap: 24px;
+}
+
+.layout > section:first-child {
+  container-type: inline-size;
+}
+
+.subtitle {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.hint {
+  padding: 4px 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.table {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.columns,
+.table li {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr) 58px 184px;
+  align-items: center;
+  gap: 0 8px;
+  padding: 0 16px;
+}
+
+.columns {
+  min-height: 42px;
+  background: var(--sand);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.table ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.table li {
+  min-height: 69px;
+  border-top: 1px solid var(--line);
+}
+
+.table li.selected {
+  background: var(--sage);
+}
+
+.order {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.order span {
+  width: 14px;
+  margin-right: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.order button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--green-dark);
+  cursor: pointer;
+}
+
+.order button:hover:not(:disabled) {
+  border-color: var(--green);
+}
+
+.order button:disabled {
+  background: var(--cream);
+  color: var(--muted);
+  opacity: 0.7;
+  cursor: default;
+}
+
+.name {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.number {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+/* повний підпис «3 страви» видно лише там, де немає заголовків колонок */
+.numberFull {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.edit {
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.edit:hover {
+  border-color: var(--green);
+}
+
+.remove {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #a3432f;
+  cursor: pointer;
+}
+
+.remove:hover {
+  text-decoration: underline;
+}
+
+.panel {
+  padding: 22px;
+  scroll-margin: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.panel h2 {
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.count {
+  padding: 2px 0 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--line);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 18px;
+}
+
+.saved {
+  min-height: 18px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--green);
+}
+
+.blocked,
+.emptyNote {
+  margin-top: 18px;
+  font-size: 12px;
+  line-height: 19px;
+}
+
+.blocked {
+  padding: 12px;
+  border-radius: 6px;
+  background: #f4ead8;
+  color: #5c4a2b;
+}
+
+.blocked strong {
+  display: block;
+  padding-bottom: 4px;
+  font-size: 13px;
+}
+
+.emptyNote {
+  color: var(--muted);
+}
+
+.error {
+  padding: 8px 0;
+  font-size: 12px;
+  color: #a3432f;
+}
+
+@media (max-width: 1280px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+/* вузька таблиця: назва з кількістю страв зверху, порядок і дії під нею */
+@container (max-width: 600px) {
+  .columns {
+    display: none;
+  }
+
+  .table li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'name name'
+      'number number'
+      'order actions';
+    padding: 12px;
+  }
+
+  .table li:first-child {
+    border-top: 0;
+  }
+
+  .name {
+    grid-area: name;
+  }
+
+  .number {
+    grid-area: number;
+    padding-bottom: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .number > [aria-hidden] {
+    display: none;
+  }
+
+  .numberFull {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .order {
+    grid-area: order;
+  }
+
+  .actions {
+    grid-area: actions;
+    justify-content: flex-end;
+  }
+
+  .edit {
+    padding: 0 10px;
+  }
+}

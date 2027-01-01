@@ -9,7 +9,7 @@ export const dishesApi = baseApi.injectEndpoints({
       query: () => ({ url: '/dishes', params: { limit: 500 } }),
       providesTags: ['Dish'],
     }),
-    getCategories: build.query({ query: () => '/categories' }),
+    getCategories: build.query({ query: () => '/categories', providesTags: ['Category'] }),
     getAllergens: build.query({ query: () => '/allergens' }),
     getAdminLocations: build.query({
       query: () => '/admin/locations',

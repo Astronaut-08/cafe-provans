@@ -1,0 +1,65 @@
+.lead {
+  margin-top: -8px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 6px;
+  background: #f5ebe6;
+  font-size: 13px;
+  color: #7a3028;
+}
+
+.summary strong {
+  overflow-wrap: anywhere;
+}
+
+.summary span {
+  flex: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* .actions спереду: інакше .btn з index.css перебиває ці розміри */
+.actions .button {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.danger {
+  background: #92392e;
+  color: #fff;
+}
+
+.danger:hover {
+  background: #7a3028;
+}
+
+.error {
+  font-size: 12px;
+  color: #a3432f;
+}
+
+@media (max-width: 420px) {
+  .actions {
+    flex-direction: column-reverse;
+  }
+}
