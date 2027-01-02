@@ -27,6 +27,27 @@
   color: var(--muted);
 }
 
+/* Коментар гостя (алергії, «без цибулі»): кухар має його помітити, тому він над складом */
+.wish {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #f7ecdc;
+  font-size: 13px;
+  color: #6b4514;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wish strong {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .items {
   display: grid;
   gap: 14px;

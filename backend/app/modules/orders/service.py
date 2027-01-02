@@ -3,6 +3,10 @@
 Усе, що пише в БД, робиться в ОДНІЙ транзакції (один commit у кінці методу): замовлення, його позиції,
 платіж і перший запис історії або з'являються разом, або не з'являється нічого.
 
+Замовлення приймають два канали, а рахує їх ОДИН код (`_place`), щоб ціни й доставка ніколи не розійшлися:
+- персонал (`create`): офіціант чи адмін під входом, source = waiter;
+- сайт (`create_public`): гість без входу, source = website, лише у відкритому закладі й із захистом від дубля.
+
 Звідки береться кожне число (клієнт їх не надсилає, лише що замовлено й скільки):
 - ціна страви: `dishes.price`, а якщо в закладі є власна, то `dish_locations.price_override`;
 - ціна акції: те, що показує GET /locations/{id}/promotions (власна ціна акції або сума позицій);
@@ -14,11 +18,13 @@ import uuid
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
+from typing import NamedTuple
 
 import structlog
 from fastapi import Depends
 from sqlalchemy import and_, func, or_, select
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.access import ensure_location_access
@@ -36,11 +42,12 @@ from app.db.models.payment import Payment
 from app.db.models.user import User
 from app.dependencies import get_db
 from app.modules.delivery.service import DeliveryService
-from app.modules.locations.service import LocationService
+from app.modules.locations.service import LocationService, open_state
+from app.modules.orders.idempotency import request_fingerprint
 from app.modules.menu.pricing import effective_price, is_dish_available
 from app.modules.orders.schemas import (
     CustomerRead, DeliveryAddress, OrderCreate, OrderItemCreate, OrderItemRead, OrderListItem, OrderRead,
-    PaymentRead, StaffBrief, StatusHistoryRead, ZoneRead,
+    PaymentRead, PublicOrderCreate, StaffBrief, StatusHistoryRead, ZoneRead, OrderBody,
 )
 from app.modules.orders.transitions import (
     ACTIVE_STATUSES, allowed_for, next_statuses, role_may,
@@ -73,6 +80,39 @@ class _Line:
 
 
 @dataclass
+class _Placement:
+    """Що канал (офіціант, сайт) передає в спільний метод створення."""
+    location: Location
+    body: OrderBody
+    source: OrderSource
+    changed_by: int | None           # хто створив: працівник або None (гість із сайту, система)
+    staff_notes: str | None = None
+    idempotency_key: str | None = None
+    request_hash: str | None = None
+
+
+class _Placed(NamedTuple):
+    order_id: int
+    order_number: str
+    total: Decimal
+
+
+class PublicPlacement(NamedTuple):
+    """Що сервіс повертає сайту: номер, сума й чи це ПОВТОР уже прийнятого замовлення."""
+    order_number: str
+    total_price: Decimal
+    replayed: bool
+
+
+class _DuplicateKey(Exception):
+    """Ключ ідемпотентності вже зайнятий іншим замовленням (зазвичай: паралельний запит виграв гонку)."""
+
+
+# імʼя унікального індексу з міграції 0006: за ним відрізняємо «дубль ключа» від інших порушень унікальності
+_IDEMPOTENCY_INDEX = 'uq_orders_location_idempotency_key'
+
+
+@dataclass
 class OrderFilters:
     location_id: int | None = None
     statuses: list[OrderStatus] | None = None
@@ -99,13 +139,95 @@ class OrderService:
     # ---------- створення ----------
 
     async def create(self, actor: User, data: OrderCreate, now: datetime) -> OrderRead:
-        """Приймає замовлення від персоналу (офіціант вносить із телефону чи з залу; адмін будь-де)."""
+        """Приймає замовлення від персоналу (офіціант вносить із телефону чи з залу; адмін будь-де).
+        Працівник може прийняти замовлення й у неробочий час закладу (передзамовлення, вечірка)."""
         ensure_location_access(
             actor, data.location_id, other_location_message='Можна приймати замовлення лише свого закладу',
         )
         location = await LocationService(self.session).get_active(data.location_id)
+        placed = await self._place(
+            _Placement(
+                location=location, body=data, source=OrderSource.waiter, changed_by=actor.id,
+                staff_notes=data.staff_notes,
+            ),
+            now,
+        )
+        return await self._read(placed.order_id, actor)
 
-        lines = await self._price_lines(location, data.items, now)
+    async def create_public(
+        self, location_id: int, data: PublicOrderCreate, idempotency_key: str, now: datetime,
+    ) -> PublicPlacement:
+        """Приймає замовлення з сайту від гостя без входу. Ціни, зона й доставка рахуються тим самим кодом, що й
+        для офіціанта; різниця лише в каналі (source = website), у закритому закладі (відмова) і в дублях.
+
+        Порядок перевірок важливий:
+        1. заклад існує й активний (інакше 404);
+        2. чи не було вже замовлення з цим ключем: тоді повертаємо його, навіть якщо заклад уже зачинився
+           (замовлення прийняте, гість просто не отримав відповідь);
+        3. заклад відкритий (інакше 422 location_closed);
+        4. створення. Якщо паралельний запит із тим самим ключем устиг раніше, база відхилить другий запис
+           унікальним індексом, і ми теж повертаємо перше замовлення.
+        """
+        location = await LocationService(self.session).get_active(location_id)
+        fingerprint = request_fingerprint(location.id, data)
+
+        existing = await self._find_by_key(location.id, idempotency_key)
+        if existing is not None:
+            return self._replay(existing, fingerprint)
+
+        if open_state(location, now) is False:
+            raise UnprocessableError(
+                f'Заклад зараз зачинений. Працюємо з {location.opening_time:%H:%M} до {location.closing_time:%H:%M}',
+                code='location_closed',
+                details={
+                    'opening_time': f'{location.opening_time:%H:%M}', 'closing_time': f'{location.closing_time:%H:%M}',
+                },
+            )
+
+        try:
+            placed = await self._place(
+                _Placement(
+                    location=location, body=data, source=OrderSource.website, changed_by=None,
+                    idempotency_key=idempotency_key, request_hash=fingerprint,
+                ),
+                now,
+            )
+        except _DuplicateKey:
+            # Після збою flush транзакція сесії непридатна (PendingRollbackError), доки її не відкотити. Відкочуємо
+            # все своє (ще не закомічене) і віддаємо те, що записав переможець гонки.
+            # Після rollback усі ORM-обʼєкти сесії «протухають», а async-сесія не вміє дотягнути їх ліниво,
+            # тому `location.id` тут читати не можна: беремо `location_id` із параметра.
+            await self.session.rollback()
+            existing = await self._find_by_key(location_id, idempotency_key)
+            if existing is None:
+                raise ConflictError(
+                    'Замовлення з цим ключем ще обробляється, повторіть запит за мить', code='idempotency_in_progress',
+                ) from None
+            return self._replay(existing, fingerprint)
+        return PublicPlacement(order_number=placed.order_number, total_price=placed.total, replayed=False)
+
+    async def _find_by_key(self, location_id: int, key: str):
+        return (await self.session.execute(
+            select(Order.order_number, Order.total_price, Order.request_hash)
+            .where(Order.location_id == location_id, Order.idempotency_key == key)
+        )).one_or_none()
+
+    @staticmethod
+    def _replay(existing, fingerprint: str) -> PublicPlacement:
+        """Повтор запиту: те саме тіло повертає перше замовлення, інше тіло з тим самим ключем це помилка клієнта."""
+        if existing.request_hash != fingerprint:
+            raise ConflictError(
+                'Цей ключ уже використано для іншого замовлення. Оновіть сторінку й спробуйте ще раз',
+                code='idempotency_key_reused',
+            )
+        return PublicPlacement(order_number=existing.order_number, total_price=existing.total_price, replayed=True)
+
+    async def _place(self, placement: _Placement, now: datetime) -> _Placed:
+        """Спільна частина для всіх каналів: позиції з цінами, доставка, гість, замовлення, платіж, історія.
+        Усе в одній транзакції (commit у кінці). Канал лише каже, ЗВІДКИ замовлення і ХТО його створив."""
+        location, body = placement.location, placement.body
+
+        lines = await self._price_lines(location, body.items, now)
         subtotal = sum((line.unit_price * line.quantity for line in lines), Decimal('0'))
         if subtotal <= 0:
             raise UnprocessableError('Сума замовлення має бути більшою за нуль', code='order_total_zero')
@@ -115,45 +237,59 @@ class OrderService:
         zone_id: int | None = None
         delivery_price = Decimal('0')
         address: str | None = None
-        if data.fulfillment_type is FulfillmentType.delivery:
-            assert data.delivery is not None  # гарантує схема OrderCreate
-            zone_id, delivery_price = await self._check_delivery(location.id, data.delivery, subtotal)
-            address = data.delivery.as_text()
+        if body.fulfillment_type is FulfillmentType.delivery:
+            assert body.delivery is not None  # гарантує схема (OrderBody)
+            zone_id, delivery_price = await self._check_delivery(location.id, body.delivery, subtotal)
+            address = body.delivery.as_text()
 
-        customer = await self._upsert_customer(data.customer.phone, data.customer.full_name)
+        customer = await self._upsert_customer(body.customer.phone, body.customer.full_name)
         total = subtotal + delivery_price
 
         order = Order(
             # справжній номер залежить від id, якого ще немає; тимчасовий унікальний замінимо одразу після flush
             order_number=f'new-{uuid.uuid4().hex[:20]}',
             location_id=location.id, customer_id=customer.id,
-            source=OrderSource.waiter, fulfillment_type=data.fulfillment_type,
+            source=placement.source, fulfillment_type=body.fulfillment_type,
             delivery_zone_id=zone_id, delivery_address=address,
             payment_status=PaymentStatus.pending,   # спосіб оплати вибрано, гроші візьмемо на місці
             subtotal_price=subtotal, delivery_price=delivery_price, total_price=total,
-            staff_notes=data.staff_notes,
+            staff_notes=placement.staff_notes,
+            customer_comment=body.customer_comment, cutlery=body.cutlery,
+            idempotency_key=placement.idempotency_key, request_hash=placement.request_hash,
         )
         self.session.add(order)
-        await self.session.flush()
+        await self._flush_order(order)
         order_id = order.id
-        order.order_number = f'PR-{order_id:06d}'
+        order_number = f'PR-{order_id:06d}'
+        order.order_number = order_number
 
         for line in lines:
             self.session.add(OrderItem(
                 order_id=order_id, dish_id=line.dish_id, promotion_id=line.promotion_id,
                 name=line.name, unit_price=line.unit_price, quantity=line.quantity, note=line.note,
             ))
-        self.session.add(OrderStatusHistory(order_id=order_id, status=OrderStatus.new, changed_by=actor.id))
+        self.session.add(OrderStatusHistory(order_id=order_id, status=OrderStatus.new, changed_by=placement.changed_by))
         self.session.add(Payment(
-            order_id=order_id, provider=data.payment_method.value, amount=total, status=PaymentStatus.pending,
+            order_id=order_id, provider=body.payment_method.value, amount=total, status=PaymentStatus.pending,
         ))
         await self.session.commit()
 
         log.info(
-            'order_created', order_id=order_id, order_number=f'PR-{order_id:06d}', location_id=location.id,
-            fulfillment=data.fulfillment_type.value, total=str(total), by=actor.id,
+            'order_created', order_id=order_id, order_number=order_number, location_id=location.id,
+            source=placement.source.value, fulfillment=body.fulfillment_type.value, total=str(total),
+            by=placement.changed_by,
         )
-        return await self._read(order_id, actor)
+        return _Placed(order_id=order_id, order_number=order_number, total=total)
+
+    async def _flush_order(self, order: Order) -> None:
+        """Записує замовлення, щоб отримати id. Унікальний індекс ключа ідемпотентності відхиляє дубль
+        (паралельний запит із тим самим ключем виграв гонку): це не помилка сервера, а `_DuplicateKey`."""
+        try:
+            await self.session.flush()
+        except IntegrityError as exc:
+            if _IDEMPOTENCY_INDEX in str(exc.orig):
+                raise _DuplicateKey from None
+            raise
 
     async def _price_lines(
         self, location: Location, items: list[OrderItemCreate], now: datetime,
@@ -273,6 +409,7 @@ class OrderService:
             select(
                 Order.id, Order.order_number, Order.location_id, Order.source, Order.fulfillment_type,
                 Order.status, Order.payment_status, Order.delivery_address, Order.total_price, Order.created_at,
+                Order.customer_comment, Order.cutlery,
                 Customer.full_name.label('customer_name'), Customer.phone.label('customer_phone'),
                 items_count.label('items_count'),
             )
@@ -439,7 +576,8 @@ class OrderService:
             status=order.status, payment_status=order.payment_status,
             delivery_zone=zone, delivery_address=order.delivery_address,
             subtotal_price=order.subtotal_price, delivery_price=order.delivery_price, total_price=order.total_price,
-            staff_notes=order.staff_notes, created_at=order.created_at, updated_at=order.updated_at,
+            staff_notes=order.staff_notes, customer_comment=order.customer_comment, cutlery=order.cutlery,
+            created_at=order.created_at, updated_at=order.updated_at,
             customer=CustomerRead.model_validate(customer),
             items=[OrderItemRead.model_validate(item) for item in items],
             payments=[PaymentRead.model_validate(payment) for payment in payments],

@@ -1,4 +1,4 @@
-"""Схеми замовлень (для персоналу): створення, зміна статусу, картка й рядок списку.
+"""Схеми замовлень: створення (персонал і сайт), зміна статусу, картка й рядок списку.
 
 Ціни й суми тут НІКОЛИ не приходять від клієнта: у запиті лише що замовлено (id страви чи акції)
 і скільки. Ціну, назву, суму й доставку рахує бекенд за даними закладу на момент замовлення.
@@ -37,6 +37,7 @@ def _phone(value: str) -> str:
 Phone = Annotated[str, StringConstraints(max_length=30), AfterValidator(_phone)]
 Note = Annotated[str, StringConstraints(strip_whitespace=True, max_length=250)] | None
 OptionalText = BeforeValidator(_blank_to_none)
+MAX_COMMENT_LENGTH = 1000    # те саме число в CHECK-обмеженні БД (ck_orders_customer_comment_length)
 
 
 class PaymentMethod(str, Enum):
@@ -89,18 +90,22 @@ class CustomerIn(BaseModel):
     ] = None
 
 
-class OrderCreate(BaseModel):
+class OrderBody(BaseModel):
+    """Спільне тіло замовлення для всіх каналів (персонал і сайт): хто, що, як отримає й заплатить.
+    Канали відрізняються лише тим, що додають зверху (заклад у тілі чи в адресі, нотатки персоналу)."""
     model_config = ConfigDict(extra='forbid')
 
-    location_id: Id
     customer: CustomerIn
     fulfillment_type: FulfillmentType
     delivery: DeliveryAddress | None = None      # обов'язково для доставки, заборонено для самовивозу
     items: Annotated[list[OrderItemCreate], Field(min_length=1, max_length=MAX_ITEM_LINES)]
     payment_method: PaymentMethod
-    staff_notes: Annotated[
-        Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)] | None, OptionalText,
+    # побажання гостя до всього замовлення; кухня бачить їх у картці й у списку
+    customer_comment: Annotated[
+        Annotated[str, StringConstraints(strip_whitespace=True, max_length=MAX_COMMENT_LENGTH)] | None,
+        OptionalText,
     ] = None
+    cutlery: bool = False                        # чи потрібні прибори
 
     @model_validator(mode='after')
     def _delivery_matches_fulfillment(self):
@@ -109,6 +114,19 @@ class OrderCreate(BaseModel):
         if self.fulfillment_type is FulfillmentType.pickup and self.delivery is not None:
             raise ValueError('Для самовивозу адреса (delivery) не потрібна')
         return self
+
+
+class OrderCreate(OrderBody):
+    """Замовлення від персоналу: заклад у тілі, є нотатки для кухні й залу."""
+    location_id: Id
+    staff_notes: Annotated[
+        Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)] | None, OptionalText,
+    ] = None
+
+
+class PublicOrderCreate(OrderBody):
+    """Замовлення з сайту без входу. Заклад у адресі запиту, а нотаток персоналу тут немає зовсім:
+    `extra='forbid'` відхилить `location_id`, `staff_notes`, `source` і будь-що інше зайве."""
 
 
 class StatusChange(BaseModel):
@@ -177,6 +195,12 @@ class ZoneRead(BaseModel):
     name: str
 
 
+class PublicOrderPlaced(BaseModel):
+    """Відповідь сайту на прийняте замовлення: лише номер і сума (без id, статусів, телефону й позицій)."""
+    order_number: str
+    total_price: Money
+
+
 class OrderRead(BaseModel):
     """Повна картка замовлення."""
     id: int
@@ -192,6 +216,8 @@ class OrderRead(BaseModel):
     delivery_price: Money
     total_price: Money
     staff_notes: str | None
+    customer_comment: str | None     # побажання гостя
+    cutlery: bool                    # чи потрібні прибори
     created_at: datetime
     updated_at: datetime
     customer: CustomerRead
@@ -216,4 +242,6 @@ class OrderListItem(BaseModel):
     delivery_address: str | None
     total_price: Money
     items_count: int            # скільки порцій усього (сума quantity)
+    customer_comment: str | None
+    cutlery: bool
     created_at: datetime

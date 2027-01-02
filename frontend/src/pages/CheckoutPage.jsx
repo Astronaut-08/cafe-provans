@@ -1,18 +1,23 @@
 import { FormikProvider, useFormik } from 'formik'
-import { useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import Icon from '../components/Shared/Icon/Icon'
 import CartLineItem from '../components/Website/CartLineItem/CartLineItem'
 import CheckoutField from '../components/Website/CheckoutField/CheckoutField'
 import MenuIntro from '../components/Website/MenuIntro/MenuIntro'
+import OrderPlaced from '../components/Website/OrderPlaced/OrderPlaced'
 import OrderSummary from '../components/Website/OrderSummary/OrderSummary'
 import PaymentOptions from '../components/Website/PaymentOptions/PaymentOptions'
-import { selectCartCount, selectCartTotal } from '../features/cart/cartSlice'
+import { cartCleared, itemsDeleted, pricesRefreshed, selectCartCount, selectCartTotal } from '../features/cart/cartSlice'
+import { buildOrderBody, createAttempt, describeOrderError } from '../features/checkout/orderRequest'
+import { clearPlaced, readPlaced, writePlaced } from '../features/checkout/placedOrder'
 import { parseAddress, validateCheckout } from '../features/checkout/validation'
 import { useCheckAddressMutation, useGetDeliveryQuery } from '../features/delivery/deliveryApi'
 import { useSelectedLocation } from '../features/location/useSelectedLocation'
 import { useDishes } from '../features/menu/useDishes'
+import { usePlaceOrderMutation } from '../features/orders/ordersApi'
 import { useGetPromotionsQuery } from '../features/promotions/promotionsApi'
 import { formatPrice, plural } from '../utils/format'
 import styles from './CheckoutPage.module.css'
@@ -26,15 +31,15 @@ const ADDRESS_HINTS = {
 
 const initialValues = {
   name: '', phone: '', fulfillment: 'delivery', city: '', cityOther: '', address: '',
-  flat: '', entrance: '', time: 'agree', comment: '', cutlery: false, consent: false,
+  flat: '', entrance: '', time: 'agree', payment: 'cash', comment: '', cutlery: false, consent: false,
 }
 
-// Фото та опис для рядка кошика беремо зі свіжого меню й акцій
+// Фото, опис і актуальна ціна для рядків кошика беруться зі свіжого меню й акцій
 function useLineDetails(locationId) {
   const { dishes } = useDishes()
   const { currentData: promotions = [] } = useGetPromotionsQuery(locationId, { skip: !locationId })
 
-  return (item) => {
+  const lineDetails = (item) => {
     if (item.type === 'dish') {
       const dish = dishes.find((d) => d.id === item.id)
       return dish && {
@@ -48,6 +53,14 @@ function useLineDetails(locationId) {
       text: promo.items.map((i) => i.name).join(' + '),
     }
   }
+
+  // Ціна рядка в чинному меню; undefined, якщо позиції в меню вже немає (про це скаже бекенд при відправці)
+  const livePrice = useCallback(
+    (item) => (item.type === 'dish' ? dishes : promotions).find((x) => x.id === item.id)?.price,
+    [dishes, promotions],
+  )
+
+  return { lineDetails, livePrice }
 }
 
 export default function CheckoutPage() {
@@ -55,10 +68,28 @@ export default function CheckoutPage() {
   const items = useSelector((state) => state.cart.items)
   const count = useSelector(selectCartCount)
   const subtotal = useSelector(selectCartTotal)
-  const lineDetails = useLineDetails(location?.id)
+  const dispatch = useDispatch()
+  const { lineDetails, livePrice } = useLineDetails(location?.id)
   const { currentData: deliveryInfo } = useGetDeliveryQuery(location?.id, { skip: !location })
   const [checkAddress, checkState] = useCheckAddressMutation()
-  const [sent, setSent] = useState(null)
+  const [placeOrder, orderState] = usePlaceOrderMutation()
+  const [attempt] = useState(createAttempt) // ключ від дубля: той самий, поки тіло запиту не змінилося
+  const inFlight = useRef(false)            // друге натискання до відповіді ігноруємо
+  const [failure, setFailure] = useState(null)
+  const pricesUpdated = useSelector((state) => state.cart.pricesChanged)
+  // Підтвердження прийнятого замовлення переживає оновлення сторінки; якщо в кошику вже нове, воно не потрібне
+  const [placed, setPlaced] = useState(() => (items.length === 0 ? readPlaced() : null))
+
+  // Кошик міг лежати в localStorage днями: беремо ціни з чинного меню. Сума, яку бачить гість, збігається з тією,
+  // що порахує бекенд (остаточна все одно його).
+  useEffect(() => {
+    const fresh = {}
+    for (const item of items) {
+      const price = livePrice(item)
+      if (price !== undefined && price !== item.price) fresh[item.key] = price
+    }
+    if (Object.keys(fresh).length > 0) dispatch(pricesRefreshed(fresh))
+  }, [items, livePrice, dispatch])
 
   const cities = [...new Set([
     location?.city,
@@ -91,14 +122,46 @@ export default function CheckoutPage() {
         city,
       })
     },
-    onSubmit: (values, helpers) => {
-      const { city, street, needsCheck } = resolve(values)
+    onSubmit: async (values, helpers) => {
+      const { city, street, needsCheck, fulfillment } = resolve(values)
       if (needsCheck) {
         helpers.setTouched({}, false)
         checkAddress({ locationId: location.id, city, street })
-      } else {
-        // TODO: коли з'явиться публічний ендпоінт замовлення, надсилати дані тут
-        setSent({ values, subtotal })
+        return
+      }
+      if (inFlight.current) return // подвійне натискання: запит уже летить
+      inFlight.current = true
+      setFailure(null)
+      try {
+        const body = buildOrderBody({ values, items, fulfillment, city })
+        const result = await placeOrder({
+          locationId: location.id,
+          idempotencyKey: attempt.keyFor(location.id, body),
+          body,
+        })
+        if (result.error) {
+          const problem = describeOrderError(result.error)
+          setFailure(problem)
+          // Адреса чи сума більше не підходять бекенду: перевіряємо адресу заново
+          if (['delivery_unavailable', 'below_minimum_order'].includes(problem.code)) checkState.reset()
+          // Ключ зайнятий іншим тілом: наступна спроба має бути з новим
+          if (problem.code === 'idempotency_key_reused') attempt.reset()
+          return
+        }
+        // Номер і суму віддав сервер
+        const confirmation = {
+          orderNumber: result.data.order_number,
+          total: result.data.total_price,
+          fulfillment,
+          paymentMethod: values.payment,
+        }
+        writePlaced(confirmation)
+        attempt.reset()
+        // Спершу екран підтвердження, потім порожній кошик: інакше на мить блимне «Кошик поки порожній»
+        flushSync(() => setPlaced(confirmation))
+        dispatch(cartCleared())
+      } finally {
+        inFlight.current = false
       }
     },
   })
@@ -112,6 +175,12 @@ export default function CheckoutPage() {
   const changeAddress = () => {
     checkState.reset()
     setFieldValue('address', '')
+  }
+
+  // Позиції, яких бекенд більше не бере, прибираємо з кошика одним натисканням
+  const removeUnavailable = () => {
+    dispatch(itemsDeleted(failure.unavailable.map((item) => item.key)))
+    setFailure(null)
   }
 
   const citySelect = (
@@ -130,6 +199,15 @@ export default function CheckoutPage() {
       )}
     </div>
   )
+
+  if (placed) {
+    return (
+      <div className="container">
+        <MenuIntro crumb="Замовлення прийнято" title="Ваше замовлення" />
+        <OrderPlaced placed={placed} location={location} onDone={clearPlaced} />
+      </div>
+    )
+  }
 
   return (
     <div className="container">
@@ -153,6 +231,9 @@ export default function CheckoutPage() {
                 <h2>У кошику</h2>
                 <p>{plural(count, ['страва', 'страви', 'страв'])}</p>
               </div>
+              {pricesUpdated && (
+                <p className={styles.warning} role="status">Ціни в кошику оновлено за чинним меню.</p>
+              )}
               <ul className={styles.lines}>
                 {items.map((item) => <CartLineItem key={item.key} item={item} details={lineDetails(item)} />)}
               </ul>
@@ -281,8 +362,9 @@ export default function CheckoutPage() {
                 needsCheck={needsCheck}
                 isChecking={checkState.isLoading}
                 isBelowMinimum={isBelowMinimum}
-                isSent={sent?.values === values && sent?.subtotal === subtotal}
-                phone={location?.phone}
+                isSending={orderState.isLoading}
+                error={failure}
+                onRemoveUnavailable={removeUnavailable}
               />
             </div>
           </form>

@@ -14,12 +14,19 @@ from app.dependencies import get_db
 from app.modules.locations.schemas import LocationCreate, LocationPublic, LocationUpdate
 
 
+def open_state(location: Location, now: datetime) -> bool | None:
+    """Чи відкрито заклад у момент `now` (за його місцевим часом). None, якщо години роботи не задані:
+    тоді невідомо, а не «зачинено» (сайт не має відмовляти в замовленні лише через порожній графік)."""
+    if location.opening_time is None or location.closing_time is None:
+        return None
+    local_time = to_local(now, location.timezone).time()
+    return in_time_window(location.opening_time, location.closing_time, local_time)
+
+
 def to_public(location: Location, now: datetime) -> LocationPublic:
     """ORM-заклад у публічну схему з обчисленим `is_open_now` (за місцевим часом закладу)."""
     public = LocationPublic.model_validate(location)
-    if location.opening_time is not None and location.closing_time is not None:
-        local_time = to_local(now, location.timezone).time()
-        public.is_open_now = in_time_window(location.opening_time, location.closing_time, local_time)
+    public.is_open_now = open_state(location, now)
     return public
 
 

@@ -22,6 +22,16 @@ export const ordersApi = baseApi.injectEndpoints({
       query: (body) => ({ url: '/orders', method: 'POST', body }),
       invalidatesTags: ['Order'],
     }),
+    // Замовлення гостя з сайту, без входу. Idempotency-Key захищає від дубля: повтор із тим самим ключем
+    // і тим самим тілом не створює друге замовлення, а повертає перше (див. features/checkout/orderRequest.js)
+    placeOrder: build.mutation({
+      query: ({ locationId, idempotencyKey, body }) => ({
+        url: `/locations/${locationId}/orders`,
+        method: 'POST',
+        body,
+        headers: { 'Idempotency-Key': idempotencyKey },
+      }),
+    }),
     changeOrderStatus: build.mutation({
       query: ({ id, status, comment }) => ({ url: `/orders/${id}/status`, method: 'POST', body: { status, comment } }),
       invalidatesTags: ['Order'],
@@ -41,6 +51,7 @@ export const {
   useGetOrdersQuery,
   useGetOrderQuery,
   useCreateOrderMutation,
+  usePlaceOrderMutation,
   useChangeOrderStatusMutation,
   useConfirmPaymentMutation,
   useUpdateOrderNotesMutation,

@@ -120,3 +120,22 @@ async def test_cors_is_off_when_not_configured():
     async with client:
         r = await request
     assert 'access-control-allow-origin' not in r.headers
+
+
+async def test_cors_lets_a_browser_site_send_the_order_key_and_read_the_replay_flag(monkeypatch):
+    """Сайт на іншому origin (наприклад, vite dev-сервер) має право надіслати Idempotency-Key і прочитати
+    Idempotent-Replay. Без цього браузер заблокує замовлення ще на preflight."""
+    import httpx
+    monkeypatch.setattr(settings, 'cors_origins', ['http://localhost:3000'])
+    transport = httpx.ASGITransport(app=create_app())
+    async with httpx.AsyncClient(transport=transport, base_url='http://test') as client:
+        preflight = await client.options('/api/v1/locations/1/orders', headers={
+            'Origin': 'http://localhost:3000', 'Access-Control-Request-Method': 'POST',
+            'Access-Control-Request-Headers': 'content-type, idempotency-key',
+        })
+        assert preflight.status_code == 200
+        assert 'idempotency-key' in preflight.headers['access-control-allow-headers'].lower()
+
+        actual = await client.get('/health', headers={'Origin': 'http://localhost:3000'})
+        exposed = actual.headers['access-control-expose-headers'].lower()
+        assert 'idempotent-replay' in exposed and 'x-request-id' in exposed

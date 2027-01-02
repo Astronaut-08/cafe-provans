@@ -55,6 +55,12 @@ export default function OrderDetails({ orderId, role, locations }) {
         <a href={telHref(order.customer.phone)}>{order.customer.phone}</a>
       </div>
 
+      <section className={styles.wishes} aria-label="Побажання гостя">
+        <h3>Побажання гостя</h3>
+        <p>{order.cutlery ? 'Потрібні прибори' : 'Прибори не потрібні'}</p>
+        {order.customer_comment ? <p className={styles.comment}>{order.customer_comment}</p> : <p className={styles.muted}>Коментаря немає.</p>}
+      </section>
+
       <section className={styles.block}>
         <h3>Склад замовлення · {plural(order.items.length, ['позиція', 'позиції', 'позицій'])}</h3>
         <ul className={styles.items}>

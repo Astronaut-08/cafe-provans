@@ -154,6 +154,27 @@
   resize: vertical;
 }
 
+.wishes {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 6px;
+  background: #f7ecdc;
+  font-size: 13px;
+  color: #6b4514;
+}
+
+.wishes .muted {
+  color: inherit;
+  opacity: 0.7;
+}
+
+/* Коментар зберігає переноси рядків, які написав гість */
+.comment {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .kitchenNote {
   padding: 12px;
   border-radius: 6px;

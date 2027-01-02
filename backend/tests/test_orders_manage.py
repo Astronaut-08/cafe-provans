@@ -125,7 +125,8 @@ async def test_list_row_content(client, w):
         'id': created['id'], 'order_number': created['order_number'], 'location_id': w.l1.id,
         'source': 'waiter', 'fulfillment_type': 'pickup', 'status': 'new', 'payment_status': 'pending',
         'customer_name': 'Марія', 'customer_phone': '+380671234567', 'delivery_address': None,
-        'total_price': 550.0, 'items_count': 5, 'created_at': created['created_at'],
+        'total_price': 550.0, 'items_count': 5, 'customer_comment': None, 'cutlery': False,
+        'created_at': created['created_at'],
     }
 
 

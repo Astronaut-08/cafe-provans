@@ -40,7 +40,11 @@ export default function AdminOrderRow({ order, to, isSelected, onClick }) {
         </span>
         <span className={styles.guest}>
           {order.customer_name ?? order.customer_phone}
-          <small>{FULFILLMENT[order.fulfillment_type]}</small>
+          <small>
+            {FULFILLMENT[order.fulfillment_type]}
+            {order.customer_comment && ' · є коментар'}
+            {order.cutlery && ' · прибори'}
+          </small>
         </span>
         <span className={styles.status}><StatusBadge tone={status.tone}>{status.label}</StatusBadge></span>
         <span className={styles.payment}>{PAYMENT_STATUS[order.payment_status]}</span>

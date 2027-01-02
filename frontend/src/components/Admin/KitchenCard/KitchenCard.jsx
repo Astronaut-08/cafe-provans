@@ -21,7 +21,15 @@ export default function KitchenCard({ orderId, promotions }) {
         <h3>{order.order_number}</h3>
         <StatusBadge tone={badge.tone}>{badge.label}</StatusBadge>
       </div>
-      <p className={styles.meta}>{formatTime(order.created_at)} · {FULFILLMENT[order.fulfillment_type]}</p>
+      <p className={styles.meta}>
+        {formatTime(order.created_at)} · {FULFILLMENT[order.fulfillment_type]} · {order.cutlery ? 'Прибори потрібні' : 'Без приборів'}
+      </p>
+      {order.customer_comment && (
+        <p className={styles.wish}>
+          <strong>Побажання гостя</strong>
+          {order.customer_comment}
+        </p>
+      )}
 
       <ul className={styles.items}>
         {order.items.map((item) => {

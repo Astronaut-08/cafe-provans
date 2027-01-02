@@ -104,16 +104,22 @@
   color: #a3432f;
 }
 
-.sent {
+.failed {
   order: 4;
   display: grid;
-  gap: 12px;
+  justify-items: start;
+  gap: 10px;
   margin-top: 18px;
-  padding: 16px;
+  padding: 14px 16px;
   border-radius: 8px;
-  background: var(--sand);
+  background: #f7e6e1;
   font-size: 13px;
-  color: var(--ink);
+  color: #7a2f20;
+}
+
+.failed ul {
+  margin: 0;
+  padding-left: 18px;
 }
 
 @media (max-width: 900px) {

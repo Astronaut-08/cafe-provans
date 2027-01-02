@@ -1,11 +1,12 @@
 import { useField } from 'formik'
-import { formatPrice, plural, telHref } from '../../../utils/format'
+import { formatPrice, plural } from '../../../utils/format'
 import Icon from '../../Shared/Icon/Icon'
 import styles from './OrderSummary.module.css'
 
-// Права колонка кошика: підсумок, згода та головна кнопка
+// Права колонка кошика: підсумок, згода та головна кнопка.
+// `error`: невдала відправка ({ message, unavailable }), `onRemoveUnavailable` прибирає з кошика те, чого вже немає.
 export default function OrderSummary({
-  lines, subtotal, fulfillment, check, needsCheck, isChecking, isBelowMinimum, isSent, phone,
+  lines, subtotal, fulfillment, check, needsCheck, isChecking, isBelowMinimum, isSending, error, onRemoveUnavailable,
 }) {
   const [consent, consentMeta] = useField({ name: 'consent', type: 'checkbox' })
   const isPickup = fulfillment === 'pickup'
@@ -51,23 +52,34 @@ export default function OrderSummary({
         )}
       </div>
 
-      <button type="submit" className={`btn btn-primary ${styles.submit}`} disabled={isChecking || isBelowMinimum}>
-        {isChecking ? 'Перевіряємо…' : needsCheck ? 'Перевірити адресу' : 'Надіслати офіціанту'}
+      {/* disabled під час відправки: друге натискання не створить друге замовлення */}
+      <button
+        type="submit"
+        className={`btn btn-primary ${styles.submit}`}
+        disabled={isChecking || isBelowMinimum || isSending}
+      >
+        {isSending ? 'Надсилаємо…' : isChecking ? 'Перевіряємо…' : needsCheck ? 'Перевірити адресу' : 'Надіслати офіціанту'}
         <Icon name="arrow-right" size={16} />
       </button>
 
       <p className={styles.fine}>
-        Оплата при отриманні. Прийом замовлень із сайту ще не підключено — після перевірки даних покажемо
-        номер, за яким передати замовлення.
+        Оплата при отриманні: готівкою або карткою через термінал. Після відправки покажемо номер замовлення.
       </p>
 
-      {isSent && (
-        <div className={styles.sent} role="status">
-          <p>Дані заповнено правильно, але сайт ще не надсилає замовлення. Кошик збережено.</p>
-          {phone && (
-            <a className="btn btn-outline" href={telHref(phone)}>
-              Зателефонувати: {phone}
-            </a>
+      {error && (
+        <div className={styles.failed} role="alert">
+          <p>{error.message}</p>
+          {error.unavailable.length > 0 && (
+            <>
+              <ul>
+                {error.unavailable.map((item) => (
+                  <li key={item.key}>{item.name ?? 'Позиція'}: {item.reason}</li>
+                ))}
+              </ul>
+              <button type="button" className="btn btn-outline" onClick={onRemoveUnavailable}>
+                Прибрати з кошика
+              </button>
+            </>
           )}
         </div>
       )}
